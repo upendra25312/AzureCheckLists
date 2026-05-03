@@ -295,6 +295,15 @@ function normalizeSeverity(raw) {
   return undefined;
 }
 
+function normalizeCategory(raw) {
+  if (!raw) return raw;
+  const categoryMap = {
+    // Cost Optimization Checklist uses "Cleanup" for orphaned-resource checks — remap to the WAF pillar
+    "Cleanup": "Cost Optimization",
+  };
+  return categoryMap[raw.trim()] ?? raw;
+}
+
 function normalizeWaf(raw) {
   const normalized = titleCase(raw);
 
@@ -1041,9 +1050,9 @@ function computeQuality(items, status) {
 }
 
 function normalizeItem(rawItem, technologySlug, family, sourceMeta) {
-  const category = cleanDisplayText(
+  const category = normalizeCategory(cleanDisplayText(
     rawItem.category ?? rawItem.recommendationControl ?? rawItem.checklist
-  );
+  ));
   const subcategory = cleanDisplayText(
     rawItem.subcategory ?? rawItem.recommendationResourceType ?? rawItem.type
   );
