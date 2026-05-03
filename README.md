@@ -28,15 +28,29 @@
 - CSV and JSON export of filtered findings
 - Browser persistence for theme, filters, and notes
 
-## Still intentionally out of scope
+## What is in scope for v1
 
-- Multi-user workflow orchestration
-- Shared saved views with collaboration features
-- Evidence upload services
-- Strong RBAC and audit trails
-- Formal approval workflows
+The live product delivers:
 
-These remain future enhancements so the product stays honest as a review support tool.
+- Single-tenant Microsoft Entra ID auth on the Static Web App
+- Upload and extract architecture documents (PDF, DOCX, PPTX, TXT, MD, spreadsheets, diagrams)
+- AI-assisted review: findings, scorecard, blockers, approval recommendation
+- Reviewer override of any AI-generated finding
+- Append-only audit trail of reviewer decisions
+- Markdown / CSV / HTML / JSON export of the full review package
+- Live Azure regional availability and retail pricing context
+- Pilot tier (under USD 60/month) and Production tier (USD 500–700/month) deployment paths
+
+See [`docs/internal/product-definition-2026-04-29.md`](./docs/internal/product-definition-2026-04-29.md) for the authoritative scope boundary and decision log.
+
+## Deferred to later phases
+
+- Multi-tenant / customer self-service portals
+- Multi-cloud assessment (AWS, GCP)
+- OCR by default (Production tier supports via Document Intelligence on demand; Pilot tier excludes)
+- Multi-reviewer collaboration with concurrent edits
+- Workflow approval routing beyond single-reviewer sign-off
+- GitHub / Azure DevOps PR-as-output
 
 ## Local setup
 

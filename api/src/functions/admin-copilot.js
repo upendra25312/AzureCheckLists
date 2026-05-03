@@ -25,14 +25,16 @@ app.http("admin-copilot", {
       501,
       {
         answer:
-          "The protected admin shell is live, but prompt execution is not enabled yet. The next pass will connect read-only Azure MCP tools for internal diagnostics.",
+          "The admin shell is live and protected. Prompt execution is a Milestone 2 feature — it will be enabled when read-only Azure MCP tooling (Resource Graph, Cost Management, Application Insights) is connected and validated end-to-end. Current status: shell authenticated, prompt execution not yet wired.",
         generatedAt: new Date().toISOString(),
         modelName: copilotConfiguration.modelName,
         modelDeployment: copilotConfiguration.deployment ?? null,
+        milestone: "M2 — Azure MCP read-only tooling",
+        milestoneStatus: "not-started",
         sources: [
           {
-            label: "Admin copilot shell",
-            note: "Prompt execution is intentionally disabled in this first protected release."
+            label: "Admin copilot shell — Milestone 2",
+            note: "Auth and route protection are complete (M1). Prompt execution with MCP tools is scoped to M2. Do not present as a current capability."
           }
         ],
         toolCalls: [
@@ -43,7 +45,7 @@ app.http("admin-copilot", {
           }
         ],
         promptExecutionEnabled: false,
-        error: "Admin copilot prompt execution is not enabled yet."
+        error: "Admin copilot prompt execution is a Milestone 2 feature and is not yet enabled."
       },
       {
         "Cache-Control": "no-store"

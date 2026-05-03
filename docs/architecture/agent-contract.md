@@ -9,6 +9,16 @@ This contract defines the review-agent surface for Azure Review Assistant. The a
 - UI owner: ARB review workspace.
 - Decision owner: human reviewer.
 
+## Milestone status (2026-05-03)
+
+| Milestone | Scope | Status |
+|---|---|---|
+| **M1 — ARB review core** | Upload, extract, AI-assisted findings, scorecard, export, reviewer override, audit trail, auth | **Live** |
+| **M2 — Azure MCP read-only tooling** | Admin copilot prompt execution wired to Resource Graph, Cost Management, Application Insights via MCP | **Not started** |
+| **M3 — Foundry multi-agent** | Multi-persona parallel review (Security, Reliability, Cost, Operations personas + consolidator pass) | **Roadmap** |
+
+The admin copilot shell (`/admin/copilot`, `/api/admin/copilot`) is live and protected (M1). Prompt execution is explicitly M2 scope. Do not reference MCP tooling or Foundry multi-agent as current capabilities in any external communication until the corresponding milestone is complete.
+
 ## Inputs
 
 ```ts

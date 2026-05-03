@@ -232,19 +232,29 @@ function supportsImageExtraction(fileName) {
   return IMAGE_EXTRACTABLE_EXTENSIONS.has(getFileExtension(fileName));
 }
 
-/**
- * Converts an Excel/ODS workbook buffer to readable plain text.
- * Each sheet is rendered as a TSV block labelled with the sheet name.
- */
-function extractSpreadsheetText(buffer) {
-  const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true });
-  const parts = [];
+const SPREADSHEET_MAX_BYTES = 10 * 1024 * 1024; // 10 MB hard cap before xlsx parse
+const SPREADSHEET_MAX_SHEETS = 20;
+const SPREADSHEET_MAX_CSV_CHARS = 500_000;
 
-  for (const sheetName of workbook.SheetNames) {
+// xlsx 0.18.5 (SheetJS CE) has known prototype-pollution advisories and no upstream
+// security fix on npm. Guard by rejecting oversized buffers before parsing and
+// limiting sheet count and output length so a crafted file cannot exhaust memory.
+function extractSpreadsheetText(buffer) {
+  if (buffer.length > SPREADSHEET_MAX_BYTES) {
+    throw new Error(
+      `Spreadsheet exceeds the ${SPREADSHEET_MAX_BYTES / (1024 * 1024)} MB limit and cannot be parsed.`
+    );
+  }
+
+  const workbook = XLSX.read(buffer, { type: "buffer", cellDates: true, dense: true });
+  const parts = [];
+  const sheetNames = workbook.SheetNames.slice(0, SPREADSHEET_MAX_SHEETS);
+
+  for (const sheetName of sheetNames) {
     const sheet = workbook.Sheets[sheetName];
     const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false });
     if (csv.trim()) {
-      parts.push(`=== Sheet: ${sheetName} ===\n${csv}`);
+      parts.push(`=== Sheet: ${sheetName} ===\n${csv.slice(0, SPREADSHEET_MAX_CSV_CHARS)}`);
     }
   }
 
