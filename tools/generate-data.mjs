@@ -297,11 +297,17 @@ function normalizeSeverity(raw) {
 
 function normalizeCategory(raw) {
   if (!raw) return raw;
+  const normalized = raw.trim();
   const categoryMap = {
     // Cost Optimization Checklist uses "Cleanup" for orphaned-resource checks — remap to the WAF pillar
-    "Cleanup": "Cost Optimization",
+    Cleanup: "Cost Optimization",
+    // Consolidate semantically equivalent resiliency labels into a single chip
+    "BC and DR": "Business Continuity and Disaster Recovery",
+    BCDR: "Business Continuity and Disaster Recovery",
+    "Business Continuity": "Business Continuity and Disaster Recovery",
+    "Business Continuity and Disaster Recovery": "Business Continuity and Disaster Recovery"
   };
-  return categoryMap[raw.trim()] ?? raw;
+  return categoryMap[normalized] ?? normalized;
 }
 
 function normalizeWaf(raw) {
@@ -1061,9 +1067,15 @@ function normalizeItem(rawItem, technologySlug, family, sourceMeta) {
   );
   const rawService =
     typeof rawItem.service === "string" ? cleanDisplayText(rawItem.service) : undefined;
+  const rawServiceNormalizedKey = typeof rawService === "string" ? rawService.trim().toLowerCase() : undefined;
+  const rawServiceAllowed =
+    Boolean(rawService) &&
+    Boolean(rawServiceNormalizedKey) &&
+    !ignoredServiceLabels.has(rawServiceNormalizedKey);
   const armService = inferArmService(rawItem);
   const serviceSource = rawService ?? armService;
   const serviceCanonical = normalizeServiceName(serviceSource);
+  const serviceDisplay = serviceCanonical ?? (rawServiceAllowed ? rawService : undefined) ?? armService;
   const severity = normalizeSeverity(rawItem.severity ?? rawItem.recommendationImpact);
   const waf = normalizeWaf(rawItem.waf);
   const link = rawItem.link ?? firstLearnMoreUrl(rawItem.learnMoreLink);
@@ -1086,7 +1098,7 @@ function normalizeItem(rawItem, technologySlug, family, sourceMeta) {
     description,
     severity,
     waf,
-    service: rawService ?? serviceCanonical ?? armService,
+    service: serviceDisplay,
     serviceCanonical,
     serviceSlug: serviceCanonical ? slugify(serviceCanonical) : undefined,
     armService,
