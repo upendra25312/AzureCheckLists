@@ -656,7 +656,9 @@ const IMAGE_MIME_TYPES = {
   ".webp": "image/webp",
   ".bmp": "image/bmp",
   ".tif": "image/tiff",
-  ".tiff": "image/tiff"
+  ".tiff": "image/tiff",
+  ".svg": "image/svg+xml",
+  ".svgz": "image/svg+xml"
 };
 
 /**

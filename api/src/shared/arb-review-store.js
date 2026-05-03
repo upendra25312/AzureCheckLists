@@ -63,13 +63,15 @@ const TEXT_EXTRACTABLE_EXTENSIONS = new Set([
   // Notebooks (JSON-based)
   ".ipynb",
   // Rich text
-  ".rtf"
+  ".rtf",
+  // Vector graphics (XML-based, fully readable as text)
+  ".svg", ".svgz"
 ]);
 const SPREADSHEET_EXTRACTABLE_EXTENSIONS = new Set([
   ".xlsx", ".xls", ".ods"
 ]);
 const IMAGE_EXTRACTABLE_EXTENSIONS = new Set([
-  ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff"
+  ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".svg", ".svgz"
 ]);
 const SUPPORTED_UPLOAD_EXTENSIONS = new Set([
   // Documents
