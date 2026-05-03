@@ -8916,14 +8916,19 @@ button.chip:disabled:hover {
 }
 
 .impact-section-hero {
-  background: radial-gradient(circle at 10% 0%, #e8f2ff 0%, #f6f9fc 48%), #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, #e8f2ff 0%, #f6f9fc 60%), #ffffff;
+  padding: 52px 40px 44px;
 }
 
 .hero-brand-mark {
-  width: 88px;
-  height: 88px;
+  width: 64px;
+  height: 64px;
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   object-fit: contain;
   border-radius: 12px;
   filter: drop-shadow(0 6px 24px rgba(0, 120, 212, 0.30));
@@ -9710,6 +9715,7 @@ button.chip:disabled:hover {
   justify-content: center;
   gap: 8px;
   width: 100%;
+  max-width: 680px;
   min-height: 180px;
   border: 2px dashed #93C5FD;
   border-radius: 16px;
@@ -9805,6 +9811,66 @@ button.chip:disabled:hover {
 .impact-auth-loading {
   font-size: 0.875rem;
   color: #6B7280;
+}
+
+.hero-continue-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: 1px solid #d0e8ff;
+  border-radius: 12px;
+  background: rgba(240, 249, 255, 0.7);
+  text-decoration: none;
+  color: inherit;
+  max-width: 680px;
+  width: 100%;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hero-continue-card:hover {
+  background: #dbeafe;
+  border-color: #0078D4;
+}
+.hero-continue-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0078D4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero-continue-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.hero-continue-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-continue-state {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  white-space: nowrap;
+}
+.hero-continue-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0078D4;
+  white-space: nowrap;
+  margin-left: auto;
 }
 
 @media (max-width: 980px) {

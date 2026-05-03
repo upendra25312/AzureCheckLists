@@ -25,6 +25,11 @@ const NAV_ITEMS: NavItem[] = [
     label: "Service Explorer",
     matchPrefixes: ["/services", "/technologies"],
   },
+  {
+    href: "/demo" as Route,
+    label: "Demo",
+    matchPrefixes: ["/demo"],
+  },
 ];
 
 function matchesNavItem(pathname: string, item: NavItem) {
@@ -55,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             {/* Spacer */}
             <div aria-hidden="true" />
 
-            {/* Primary nav — 2 links */}
+            {/* Primary nav */}
             <nav className="topbar-nav" aria-label="Primary sections">
               {NAV_ITEMS.map((item) => {
                 const active = matchesNavItem(pathname, item);

@@ -7,23 +7,6 @@ import { getArbStepHref } from "@/arb/routes";
 import type { ArbReviewSummary } from "@/arb/types";
 import { SUPPORTED_ARB_UPLOAD_EXTENSIONS } from "@/components/arb/upload-extensions";
 
-const WORKFLOW_STEPS = [
-  { id: 1, label: "Sign in", detail: "Use your supported account" },
-  { id: 2, label: "Create review", detail: "Name your project and customer" },
-  {
-    id: 3,
-    label: "Upload documents",
-    detail: "Documents, diagrams, spreadsheets, images, IaC, scripts, and archives"
-  },
-  {
-    id: 4,
-    label: "Automated assessment",
-    detail: "Framework validation across Security, Reliability, Cost, Operations, Architecture, Governance, and Delivery"
-  },
-  { id: 5, label: "Review findings", detail: "Scored 0–100, linked to Microsoft Learn" },
-  { id: 6, label: "Sign off & export", detail: "CSV, HTML, Markdown — board-ready pack" },
-];
-
 function getActiveStep(review: ArbReviewSummary): number {
   const s = review.workflowState;
   if (s === "Draft") return 2;
@@ -171,8 +154,18 @@ export default function HomeClientSection() {
             <span className="impact-auth-loading">Sign in to get started</span>
           </div>
         )}
+
+        {signedIn && latestReview && (
+          <a href={getStepHref(latestReview)} className="hero-continue-card">
+            <span className="hero-continue-label">Continue where you left off</span>
+            <span className="hero-continue-body">
+              <span className="hero-continue-name">{latestReview.projectName}</span>
+              <span className="hero-continue-state">{latestReview.workflowState}</span>
+            </span>
+            <span className="hero-continue-cta">Resume →</span>
+          </a>
+        )}
       </section>
-      {/* ...other sections can be added here... */}
     </main>
   );
 }
