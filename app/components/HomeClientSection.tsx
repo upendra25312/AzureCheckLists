@@ -111,6 +111,14 @@ export default function HomeClientSection() {
         <p className="impact-subline">
           Upload your architecture documents and receive scored, evidence-linked findings across Security, Reliability, Cost, Operations, Architecture, Governance, and Delivery — grounded in Microsoft Learn and ready for board review.
         </p>
+        {/* Demo link — always visible, no auth required */}
+        <p style={{ margin: "0 0 20px", fontSize: "0.9rem", color: "var(--t2, #6B7280)" }}>
+          No account?{" "}
+          <a href="/demo" style={{ color: "#0078D4", fontWeight: 600, textDecoration: "none" }}>
+            View the interactive demo →
+          </a>
+        </p>
+
         {/* Upload zone — the action IS the page */}
         {!resolved ? (
           <div className="hero-upload-zone hero-upload-zone--loading">
