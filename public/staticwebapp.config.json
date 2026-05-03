@@ -49,6 +49,13 @@
       "statusCode": 301
     },
     {
+      "route": "/demo",
+      "allowedRoles": [
+        "anonymous",
+        "authenticated"
+      ]
+    },
+    {
       "route": "/data-health",
       "allowedRoles": [
         "admin"

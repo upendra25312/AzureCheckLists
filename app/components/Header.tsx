@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { Route } from "next";
 import { useAuthSession } from "@/components/auth-session-provider";
 import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
 
@@ -17,6 +18,7 @@ export default function Header() {
         <nav className="home-link-nav" aria-label="Main navigation">
           <Link href="/arb" className="home-link-nav-item">Architecture Review</Link>
           <Link href="/services" className="home-link-nav-item">Service Explorer</Link>
+          <Link href={"/demo" as Route} className="home-link-nav-item">Demo</Link>
         </nav>
       </div>
       <div className="home-header-actions">
