@@ -96,37 +96,52 @@ export default function HomeClientSection() {
           </span>
         </div>
 
-        {/* Headline */}
+        {/* Headline + ARB definition */}
         <h1 className="impact-headline">
-          Your ARB review.<br />
-          <span className="hero-headline-accent">In under 10 minutes.</span>
+          Architecture Review Board<br />
+          <span className="hero-headline-accent">assessments, simplified.</span>
         </h1>
 
-        {/* Punchy tagline */}
+        {/* ARB definition — for first-time visitors */}
+        <p className="hero-arb-definition">
+          <span className="hero-arb-pill">ARB</span>
+          The <strong>Architecture Review Board</strong> is the governance checkpoint that validates
+          cloud designs against security, reliability, cost, and compliance standards — before
+          a solution goes into production.
+        </p>
+
+        {/* Tagline */}
         <p className="hero-tagline">
-          Draft findings &nbsp;·&nbsp; Human approval &nbsp;·&nbsp; No two-week wait
+          Evidence-grounded &nbsp;·&nbsp; Human-led decisions &nbsp;·&nbsp; Board-ready output
         </p>
 
         {/* Description */}
         <p className="impact-subline">
-          Upload your design pack and get scored, evidence-linked findings grounded in the Azure Well-Architected Framework — ready for human review and board sign-off.
+          Upload your design pack and receive scored, evidence-linked findings grounded in the
+          Azure Well-Architected Framework — ready for your reviewer to approve and present to the board.
         </p>
 
         {/* CTA row */}
         <div className="hero-cta-row">
           {signedIn ? (
             <a href="/arb" className="impact-btn impact-btn-primary hero-cta-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:6}}><path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-              Start a Review
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Get Started
             </a>
           ) : (
             <a href="/api/auth/login" className="impact-btn impact-btn-primary hero-cta-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:6}}><path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-              Get Started Free
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Get Started
             </a>
           )}
           <a href="/demo" className="impact-btn hero-cta-secondary">
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}><path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/></svg>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}>
+              <path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/>
+            </svg>
             View Live Demo
           </a>
         </div>
@@ -135,24 +150,6 @@ export default function HomeClientSection() {
         <div className="hero-framework-badges">
           {["Azure WAF", "CAF", "ALZ", "Microsoft Learn", "Zero Trust"].map((fw) => (
             <span key={fw} className="hero-fw-badge">{fw}</span>
-          ))}
-        </div>
-
-        {/* Stats strip */}
-        <div className="hero-stats-strip">
-          {[
-            { num: "< 10 min", label: "avg. review time" },
-            { num: "7",        label: "WAF domains" },
-            { num: "97/100",   label: "pilot ARB score" },
-            { num: "< $15",    label: "per month" },
-          ].map((s, i) => (
-            <div key={i} className="hero-stats-group">
-              {i > 0 && <div className="hero-stat-div" />}
-              <div className="hero-stat">
-                <span className="hero-stat-num">{s.num}</span>
-                <span className="hero-stat-label">{s.label}</span>
-              </div>
-            </div>
           ))}
         </div>
 
@@ -214,12 +211,57 @@ export default function HomeClientSection() {
       {/* ── HOW IT WORKS ── */}
       <section className="hero-how-section">
         <p className="hero-how-label">How it works</p>
+        <h2 className="hero-how-title">Four steps to a board-ready ARB assessment</h2>
         <div className="hero-steps">
           {[
-            { n: "01", icon: "📄", title: "Upload your design pack", desc: "PDF, DOCX, PPTX, diagrams, IaC, notebooks — drag and drop or browse." },
-            { n: "02", icon: "🤖", title: "AI drafts your findings", desc: "Evidence-linked findings across 7 WAF domains in under 10 minutes." },
-            { n: "03", icon: "✏️", title: "Reviewer edits and approves", desc: "Accept, override, or reject each finding. You own the decision." },
-            { n: "04", icon: "📋", title: "Export board-ready pack", desc: "Scorecard, findings, and actions exported as CSV, HTML, or Markdown." },
+            {
+              n: "01",
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="M14 2v6h6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M12 17v-5M9.5 15l2.5-2.5 2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              title: "Upload your design pack",
+              desc: "PDF, DOCX, PPTX, diagrams, IaC, notebooks — drag and drop or browse.",
+            },
+            {
+              n: "02",
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="m16.5 16.5 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  <path d="M8 11h6M11 8v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+              ),
+              title: "Automated analysis surfaces findings",
+              desc: "Evidence-linked findings across 7 WAF domains in under 10 minutes.",
+            },
+            {
+              n: "03",
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L3 7v5c0 5.25 3.9 10.2 9 11.4C17.1 22.2 21 17.25 21 12V7L12 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              title: "Reviewer edits and approves",
+              desc: "Accept, override, or reject each finding. You own the decision.",
+            },
+            {
+              n: "04",
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="M14 2v6h6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M9 12h6M9 16h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  <path d="M16 14l2 2-2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              title: "Export board-ready pack",
+              desc: "Scorecard, findings, and actions exported as CSV, HTML, or Markdown.",
+            },
           ].map((step) => (
             <div key={step.n} className="hero-step-card">
               <span className="hero-step-num">{step.n}</span>
