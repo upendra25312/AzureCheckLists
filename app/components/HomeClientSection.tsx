@@ -465,17 +465,17 @@ export default function HomeClientSection() {
       </section>
 
       <div className="home-cta-strip-actions">
-        <a href={getStartedHref} className="impact-btn impact-btn-primary hero-cta-primary">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          Get Started
-        </a>
-        <a href="/demo" className="impact-btn hero-cta-secondary">
+        <a href="/demo" className="impact-btn impact-btn-primary hero-cta-primary">
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}>
             <path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/>
           </svg>
           View Live Demo
+        </a>
+        <a href={getStartedHref} className="impact-btn hero-cta-secondary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Get Started
         </a>
       </div>
     </main>

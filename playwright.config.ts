@@ -1,8 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.PORT ?? 3000);
-const baseURL = `http://127.0.0.1:${port}`;
-const reuseExistingServer = !process.env.CI && process.env.PW_REUSE_SERVER === "1";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${port}`;
+const isCI = Boolean(process.env.CI);
+const reuseExistingServer = !isCI && process.env.PW_REUSE_SERVER === "1";
+// In CI the build runs as a separate workflow step before Playwright starts,
+// so the webServer only needs to serve the pre-built "out/" directory.
+const webServerCommand = isCI
+  ? `node scripts/serve-export.mjs ${port}`
+  : `npm run dev -- --port ${port}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -21,9 +27,9 @@ export default defineConfig({
     }
   ],
   webServer: {
-    command: `npm run build && node scripts/serve-export.mjs ${port}`,
+    command: webServerCommand,
     url: baseURL,
     reuseExistingServer,
-    timeout: 120000
+    timeout: isCI ? 600000 : 300000
   }
 });

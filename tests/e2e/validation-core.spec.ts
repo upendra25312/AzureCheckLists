@@ -86,7 +86,7 @@ const pricingResponse = {
 } as const;
 
 test.describe("core validation requirements", () => {
-  test("homepage keeps anonymous nav to Board Review and Service Explorer and shows required CTAs", async ({
+  test("homepage keeps anonymous nav to Architecture Review and Service Explorer", async ({
     page
   }) => {
     await page.route("**/.auth/me", async (route) => {
@@ -97,17 +97,17 @@ test.describe("core validation requirements", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Upload architecture docs. Get board-ready Azure findings in minutes."
+        name: "Architecture Review Board\nassessments, simplified."
       })
     ).toBeVisible();
 
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
-    await expect(navLinks).toHaveCount(2);
-    await expect(navLinks.nth(0)).toHaveText("Board Review");
+    await expect(navLinks).toHaveCount(3);
+    await expect(navLinks.nth(0)).toHaveText("Architecture Review");
     await expect(navLinks.nth(1)).toHaveText("Service Explorer");
+    await expect(navLinks.nth(2)).toHaveText("Demo");
 
-    await expect(page.getByRole("link", { name: "Start Board Review" }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore Azure Services" }).first()).toBeVisible();
+    await expect(page.getByText("Get Started")).toBeVisible();
   });
 
   test("service explorer uses Open service view for anonymous users", async ({ page }) => {
@@ -138,6 +138,10 @@ test.describe("core validation requirements", () => {
 
     await page.route("**/api/arb/reviews/demo-review/actions", async (route) => {
       await route.fulfill({ json: { reviewId: "demo-review", actions: [] } });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: { scorecard: null } });
     });
 
     await page.goto("/arb/demo-review/decision");

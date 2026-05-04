@@ -472,7 +472,25 @@ If the monthly cost exceeds $60:
 
 ---
 
-## 8. Weekly Monitoring Checklist
+## 8. Service Level Objectives (SLOs)
+
+These are the committed performance targets for the pilot deployment. App Insights alerts (configured in §7.2) should fire when any SLO is breached.
+
+| SLO | Target | Measurement | Alert threshold |
+|---|---|---|---|
+| **Document extraction p95 latency** | < 60 seconds | Time from upload submission to extraction complete event | > 90s for 5 consecutive requests |
+| **Finding generation p95 latency** | < 10 minutes | Time from extraction complete to findings available | > 12 min for any single review |
+| **API availability** | ≥ 99.5% / month | `/api/health` endpoint success rate | < 99% in any rolling 24h window |
+| **Homepage load time** | < 3 seconds | CDN-served static assets (SWA edge) | Not alertable — monitor in weekly check |
+| **Monthly cost** | < USD 60 | Azure Cost Management — resource group total | > USD 50 (warning), > USD 60 (critical) |
+| **Search index size** | < 40 MB | Azure AI Search index size (Free tier cap: 50 MB) | > 40 MB triggers upgrade review |
+| **Error rate** | < 1% of API requests | 5xx responses / total requests in App Insights | > 2% in any 1h window |
+
+**SLO breach response:** See §5 (Incident Response) for escalation steps.
+
+---
+
+## 9. Weekly Monitoring Checklist
 
 Perform the following checks every Monday before 10:00 AM local time.
 

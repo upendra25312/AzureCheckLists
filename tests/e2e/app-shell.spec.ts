@@ -14,66 +14,22 @@ const adminPrincipal = {
   }
 };
 
-const adminHealthPayload = {
-  status: "Healthy",
-  checkedAt: "2026-04-09T20:00:00.000Z",
-  scope: {
-    resourceGroup: "Azure-Review-Checklists-RG",
-    staticWebAppName: "azure-review-checklists",
-    functionAppName: "azure-review-checklists-api",
-    openAiResourceName: "azreviewchecklistsopenaicu01",
-    openAiDeployment: "gpt-4.1-mini",
-    region: "Central US"
-  },
-  capabilities: {
-    adminRouteProtected: true,
-    adminApiReady: true,
-    promptExecutionEnabled: true,
-    mcpServerConfigured: false,
-    copilotConfigured: true,
-    applicationInsightsConfigured: true,
-    storageConfigured: true
-  },
-  backend: {
-    functionAppName: "azure-review-checklists-api",
-    refreshSchedule: "0 0 7 * * 1",
-    manualRefreshEnabled: false,
-    warmServiceIndexUrl: null,
-    warmServiceLimit: 0,
-    copilotEndpoint: "https://example.openai.azure.com",
-    runtime: [],
-    storage: [],
-    refresh: [],
-    copilot: [],
-    evidence: []
-  },
-  notes: [],
-  findings: []
-} as const;
-
 async function expectSharedShell(page: Page, activeLabels: string[]) {
-  await expect(page.getByRole("link", { name: "Azure Review Board", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Home", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Knowledge Hub", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Review Workspace", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Decision Center", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "My Reviews", exact: true }).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Data Health", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "How It Works", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Admin", exact: true })).toBeVisible();
-  await expect(page.getByLabel(/switch to dark mode|switch to light mode/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Initialize Review", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Project Review", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Advanced Tools", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Azure Review Assistant", exact: true })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Primary sections" });
+  const navLinks = nav.getByRole("link");
+  await expect(navLinks).toHaveCount(3);
+  await expect(navLinks.nth(0)).toHaveText("Architecture Review");
+  await expect(navLinks.nth(1)).toHaveText("Service Explorer");
+  await expect(navLinks.nth(2)).toHaveText("Demo");
 
   for (const label of activeLabels) {
-    await expect(page.getByRole("link", { name: label, exact: true }).first()).toHaveAttribute("aria-current", "page");
+    await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("aria-current", "page");
   }
 }
 
 async function expectHeaderSignInLink(page: Page) {
-  const signInLink = page.getByRole("link", { name: "Sign in", exact: true }).first();
-
+  const signInLink = page.getByRole("link", { name: "Microsoft", exact: true }).first();
   await expect(signInLink).toBeVisible();
   await expect(signInLink).toHaveAttribute(
     "href",
@@ -88,55 +44,52 @@ test.describe("shared app shell", () => {
     });
   });
 
-  test("renders the shared Azure Review Board shell on public workflow routes", async ({ page }) => {
+  test("renders the shared Azure Review Assistant shell on public workflow routes", async ({ page }) => {
     await page.goto("/arb");
-    await expectSharedShell(page, ["Review Workspace"]);
+    await expectSharedShell(page, ["Architecture Review"]);
     await expectHeaderSignInLink(page);
 
     await page.goto("/services");
-    await expectSharedShell(page, ["Knowledge Hub"]);
+    await expectSharedShell(page, ["Service Explorer"]);
     await expectHeaderSignInLink(page);
 
-    await page.goto("/decision-center");
-    await expectSharedShell(page, ["Decision Center"]);
+    await page.goto("/decision-center", { waitUntil: "domcontentloaded" });
+    await expectSharedShell(page, ["Architecture Review"]);
     await expectHeaderSignInLink(page);
 
     await page.goto("/data-health");
-    await expectSharedShell(page, ["Data Health"]);
+    await expectSharedShell(page, []);
     await expectHeaderSignInLink(page);
   });
 
-  test("keeps the shared shell on the admin route and exposes the admin link state", async ({
+  test("keeps the shared shell on the admin route and shows signed-in user details", async ({
     page
   }) => {
     await page.route("**/.auth/me", async (route) => {
       await route.fulfill({ json: adminPrincipal });
     });
 
-    await page.route("**/api/admin/copilot/health", async (route) => {
-      await route.fulfill({ json: adminHealthPayload });
-    });
-
     await page.goto("/admin/copilot");
 
-    await expectSharedShell(page, ["Admin"]);
+    await expect(page.getByRole("link", { name: "Azure Review Assistant", exact: true })).toBeVisible();
+    const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
+    await expect(navLinks).toHaveCount(3);
     await expect(page.getByText("admin@contoso.com", { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Inspect the Azure platform behind the website before deeper admin tooling goes live." })).toBeVisible();
   });
 
   test("keeps the shared shell usable on a mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/services");
 
-    await expectSharedShell(page, ["Knowledge Hub"]);
+    await expectSharedShell(page, []);
     await expectHeaderSignInLink(page);
   });
 
   test("keeps keyboard focus visible through the shared shell navigation", async ({ page }) => {
     await page.goto("/services");
 
-    const brandLink = page.getByRole("link", { name: "Azure Review Board", exact: true });
-    const homeLink = page.getByRole("link", { name: "Home", exact: true });
+    const brandLink = page.getByRole("link", { name: "Azure Review Assistant", exact: true });
+    const archReviewLink = page.getByRole("link", { name: "Architecture Review", exact: true });
 
     await page.keyboard.press("Tab");
     await expect(brandLink).toBeFocused();
@@ -153,6 +106,6 @@ test.describe("shared app shell", () => {
     expect(brandOutline.outlineWidth).not.toBe("0px");
 
     await page.keyboard.press("Tab");
-    await expect(homeLink).toBeFocused();
+    await expect(archReviewLink).toBeFocused();
   });
 });

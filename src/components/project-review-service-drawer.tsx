@@ -672,7 +672,7 @@ export function ProjectReviewServiceDrawer({
                   const packageDecision = review?.packageDecision ?? "Needs Review";
 
                   return (
-                    <div className="item-row" key={item.guid}>
+                    <div className="item-row" key={`${item.guid}_${item.technologySlug}`}>
                       <div>
                         <div className="item-topline">
                           <span className="pill">{packageDecision}</span>

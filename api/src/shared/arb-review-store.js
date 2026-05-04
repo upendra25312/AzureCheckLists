@@ -2058,7 +2058,7 @@ async function startArbExtraction(principal, reviewId) {
         nextFiles.push({ ...file, extractionStatus: "Completed", extractionError: null });
 
         if (searchIndexed) {
-          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch(() => {});
+          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch((err) => { console.warn(`[search-index] Failed to index "${file.fileName}" (review ${reviewId}):`, err?.message ?? err); });
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown spreadsheet extraction error.";
@@ -2109,7 +2109,7 @@ async function startArbExtraction(principal, reviewId) {
         nextFiles.push({ ...file, extractionStatus: "Completed", extractionError: null });
 
         if (searchIndexed) {
-          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch(() => {});
+          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch((err) => { console.warn(`[search-index] Failed to index "${file.fileName}" (review ${reviewId}):`, err?.message ?? err); });
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown image analysis error.";
@@ -2181,7 +2181,7 @@ async function startArbExtraction(principal, reviewId) {
         nextFiles.push({ ...file, extractionStatus: "Completed", extractionError: null });
 
         if (searchIndexed) {
-          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch(() => {});
+          indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch((err) => { console.warn(`[search-index] Failed to index "${file.fileName}" (review ${reviewId}):`, err?.message ?? err); });
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown Document Intelligence error.";
@@ -2225,7 +2225,7 @@ async function startArbExtraction(principal, reviewId) {
 
       // Index text chunks into Azure AI Search (best-effort)
       if (searchIndexed) {
-        indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch(() => {});
+        indexArbDocumentChunks(reviewId, file.fileId, file.fileName, file.logicalCategory, text).catch((err) => { console.warn(`[search-index] Failed to index "${file.fileName}" (review ${reviewId}):`, err?.message ?? err); });
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown extraction error.";

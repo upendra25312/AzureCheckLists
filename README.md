@@ -54,11 +54,14 @@ Shows a complete Contoso Financial Services — Azure Landing Zone review with s
 | Azure Static Web Apps | Hosting + Entra ID auth | Standard |
 | Azure Document Intelligence | Document extraction | S0 |
 | Azure Computer Vision | OCR fallback | S1 |
+| Azure AI Search | Review corpus indexing | Free |
 | Azure Storage | Review file staging (7-day auto-deletion) | LRS |
 | Azure Functions | API backend | Consumption |
 | Application Insights | Observability *(coming W1)* | Pay-per-use |
 
-**Cost:** Confirmed < USD 15/month at pilot scale. Hard cap: USD 60/month.
+**Cost (current live deployment):** < USD 15/month. SWA Standard plan dominates; Azure AI Search on Free tier ($0); AI services provisioned but not yet metered at scale. Confirmed against Azure Cost Management 2026-05-03.
+
+> The two deployments share the same codebase. Full breakdown: [`docs/internal/cost-narrative-reconciliation-2026-04-29.md`](./docs/internal/cost-narrative-reconciliation-2026-04-29.md)
 
 ---
 

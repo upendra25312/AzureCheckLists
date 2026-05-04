@@ -94,7 +94,7 @@ test.describe("route theme rollout smoke", () => {
 
     await page.goto("/how-to-use");
     await expect(page.locator(".review-command-panel")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Use the review board to prepare decisions, not to issue approval." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Understand the product, the workflows, and the outputs without reading internal product language." })).toBeVisible();
 
     await page.goto("/this-route-does-not-exist");
     await expect(page.locator(".review-command-panel")).toBeVisible();

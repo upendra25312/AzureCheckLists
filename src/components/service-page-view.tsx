@@ -390,7 +390,7 @@ export function ServicePageView({ payload }: { payload: ServicePayload }) {
 
                   return (
                     <tr
-                      key={item.guid}
+                      key={`${item.guid}_${item.technologySlug}`}
                       className={selectedGuid === item.guid ? "svc-detail-table-row-active" : undefined}
                     >
                       <td>

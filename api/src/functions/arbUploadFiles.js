@@ -2,6 +2,7 @@ const { app } = require("@azure/functions");
 const { getBoundary, parse } = require("parse-multipart-data");
 const { jsonResponse, requireAuthenticated, safeErrorResponse } = require("../shared/auth");
 const { uploadArbFiles } = require("../shared/arb-review-store");
+const { rateLimitResponse, UPLOAD_LIMIT } = require("../shared/rate-limiter");
 
 // 64 MB is generous for live document review. Larger uploads should be staged
 // via chunked/resumable upload rather than a single HTTP POST to a Consumption
@@ -82,6 +83,9 @@ async function handleArbUploadFiles(request, context) {
   if (auth.response) {
     return auth.response;
   }
+
+  const limited = rateLimitResponse(request, auth.principal, UPLOAD_LIMIT);
+  if (limited) return limited;
 
   // Emit a synchronous entry trace so App Insights has proof we reached user
   // code even if a subsequent await exhausts worker memory and kills the process.

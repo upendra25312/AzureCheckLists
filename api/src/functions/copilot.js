@@ -1,5 +1,6 @@
 const { app } = require("@azure/functions");
 const { getClientPrincipal, jsonResponse } = require("../shared/auth");
+const { rateLimitResponse, COPILOT_LIMIT } = require("../shared/rate-limiter");
 const { normalizeCopilotContext } = require("../shared/project-review-state");
 const { loadProjectReviewState } = require("../shared/project-review-store");
 const { runCopilot } = require("../shared/copilot");
@@ -33,6 +34,10 @@ app.http("copilot", {
   methods: ["POST"],
   authLevel: "anonymous",
   handler: async (request) => {
+    const principal = getClientPrincipal(request);
+    const limited = rateLimitResponse(request, principal, COPILOT_LIMIT);
+    if (limited) return limited;
+
     try {
       const body = await request.json();
       const question = String(body?.question ?? "").trim();

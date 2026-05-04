@@ -119,7 +119,47 @@ flowchart LR
     R["Azure/review-checklists source repo"] --> T
 ```
 
-## 7. Deployment Model
+## 7. AI Retrieval Trust Tier Model
+
+When the ARB Agent generates findings, it draws from four retrieval sources ranked by trust. Each source is weighed differently when evidence conflicts. This hierarchy answers the #1 question from alliance and pre-sales reviewers: *"How does the AI decide what to trust?"*
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    RETRIEVAL TRUST HIERARCHY                    │
+│                  (highest → lowest trust)                       │
+├────┬────────────────────────────────────────────────────────────┤
+│ T1 │ Customer-uploaded evidence                                  │
+│    │ What the customer actually submitted (HLD, SOW, IaC,       │
+│    │ diagrams). Extracted via DI → Vision → plain text pipeline. │
+│    │ HIGHEST TRUST — overrides all other sources.               │
+├────┼────────────────────────────────────────────────────────────┤
+│ T2 │ Azure review-checklists catalog                             │
+│    │ Microsoft-maintained, versioned WAF/CAF/ALZ checklist       │
+│    │ items from Azure/review-checklists (GitHub). Built into     │
+│    │ the static site at build time. HIGH TRUST.                  │
+├────┼────────────────────────────────────────────────────────────┤
+│ T3 │ Microsoft Learn (live grounding via MCP)                    │
+│    │ Real-time documentation fetched during finding generation.  │
+│    │ Quality varies by query — always cited with URL.            │
+│    │ MODERATE TRUST — supplemental, not authoritative.           │
+├────┼────────────────────────────────────────────────────────────┤
+│ T4 │ Model parametric knowledge                                  │
+│    │ Azure architecture patterns learned during LLM pre-training. │
+│    │ May be stale (knowledge cutoff applies). LOWEST TRUST —     │
+│    │ used only when T1–T3 produce no relevant content.           │
+└────┴────────────────────────────────────────────────────────────┘
+```
+
+| Tier | Source | Trust level | When used |
+|---|---|---|---|
+| T1 | Customer-uploaded documents | Highest | Always — primary evidence base |
+| T2 | Azure/review-checklists catalog | High | Always — framework mapping |
+| T3 | Microsoft Learn (MCP, live) | Moderate | When T1+T2 leave gaps |
+| T4 | Model parametric knowledge | Lowest | Last resort; always flagged in output |
+
+**Human reviewer authority supersedes all tiers.** Every finding can be accepted, overridden, or rejected by the reviewer before the review is submitted.
+
+## 8. Deployment Model
 
 ### Frontend
 

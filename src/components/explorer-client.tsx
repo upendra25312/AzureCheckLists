@@ -522,7 +522,7 @@ export function ExplorerClient({ summary }: { summary: CatalogSummary }) {
                 );
 
                 return (
-                  <div className="item-row" key={item.guid}>
+                  <div className="item-row" key={`${item.guid}_${item.technologySlug}`}>
                     <button type="button" onClick={() => setSelectedItem(item)}>
                       <div className="item-topline">
                         {item.severity ? <span className="pill">{item.severity}</span> : null}

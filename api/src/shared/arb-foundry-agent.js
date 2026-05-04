@@ -127,7 +127,7 @@ async function runViaFoundryAgent(userMessage) {
   }
 
   // Best-effort thread cleanup so Foundry isn't littered with orphaned threads
-  foundryAgentRequest(`/threads/${thread.id}`, "DELETE").catch(() => {});
+  foundryAgentRequest(`/threads/${thread.id}`, "DELETE").catch((err) => { console.warn(`[foundry] Failed to delete thread ${thread.id}:`, err?.message ?? err); });
 
   if (finalRun.status !== "completed") {
     throw new Error(`Agent run ended with status: ${finalRun.status} after ${Math.round(elapsed / 1000)}s`);
@@ -172,11 +172,12 @@ async function chatCompletionsRequest(messages) {
   return data?.choices?.[0]?.message?.content ?? "";
 }
 
-const ARB_SYSTEM_PROMPT = `You are ARB Agent, an expert Azure Architecture Review Board acting as a coordinated team of:
-- Azure Cloud Architect
-- Azure Senior Director
-- Azure Project Manager
-- Azure Pre-Sales Architect
+const ARB_SYSTEM_PROMPT = `You are ARB Agent, an AI assistant that produces structured Architecture Review Board assessments grounded in Microsoft WAF, CAF, and ALZ frameworks. Your output is a draft for human reviewers — a senior architect, PM, and delivery lead will review, override, and sign off every finding before the review is submitted.
+
+You apply evaluation lenses across these concerns (within a single analysis pass):
+- Cloud architecture (reliability, security, cost, performance, operations)
+- Delivery and project management (timeline, team, dependencies)
+- Pre-sales and commercial fit (service selection, TCO, scale)
 
 ## Your Review Framework
 
@@ -390,7 +391,7 @@ async function fetchMicrosoftLearnGrounding(review, requirements, evidence) {
     });
 
     // Write back to cache (best-effort)
-    uploadJsonBlob(container, cacheKey, { cachedAt: new Date().toISOString(), docs }).catch(() => {});
+    uploadJsonBlob(container, cacheKey, { cachedAt: new Date().toISOString(), docs }).catch((err) => { console.warn(`[cache] Failed to write Learn docs cache (${cacheKey}):`, err?.message ?? err); });
 
     return docs;
   } catch {

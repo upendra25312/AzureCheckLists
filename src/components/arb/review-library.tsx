@@ -291,6 +291,11 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
           </div>
           <p className="arb-preview-footer">23 findings &nbsp;·&nbsp; 5 framework domains &nbsp;·&nbsp; Board-ready sign-off</p>
         </div>
+        <p className="arb-signin-demo-link">
+          Not ready to sign in?{" "}
+          <a href="/demo" className="arb-signin-demo-anchor">View the live demo →</a>
+          {" "}No account required.
+        </p>
       </div>
     );
   }

@@ -2,16 +2,14 @@ import { expect, test } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
 
-const signedInPrincipal = [
-  {
-    clientPrincipal: {
-      identityProvider: "aad",
-      userId: "user-1",
-      userDetails: "test-user@example.com",
-      userRoles: ["anonymous", "authenticated"]
-    }
+const signedInPrincipal = {
+  clientPrincipal: {
+    identityProvider: "aad",
+    userId: "user-1",
+    userDetails: "test-user@example.com",
+    userRoles: ["anonymous", "authenticated"]
   }
-];
+};
 
 const restoredPackage = {
   id: "pkg-1775313682696-t2knsf",
@@ -245,12 +243,12 @@ test.describe("cloud-backed project review flows", () => {
 
     await page.goto("/my-project-reviews");
 
-    await expect(page.getByRole("heading", { name: "Resume the Azure project reviews you already saved." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start, resume, and manage saved Azure reviews." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Checking your sign-in state and saved project reviews." })).toBeHidden({ timeout: 15000 });
     await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(`Signed in with Microsoft. The active saved review is ${restoredPackage.id}.`)).toBeVisible();
 
-    await page.getByRole("button", { name: "Open this review" }).click();
+    await page.getByRole("button", { name: "Open review" }).click();
     await expect
       .poll(() => telemetryEvents.length)
       .toBe(1);
