@@ -10600,3 +10600,18 @@ button.chip:disabled:hover {
     font-size: 1.3rem;
   }
 }
+
+/* ── How-it-works ARB footnote (moved from hero) ───────────────── */
+.hero-how-arb-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #9CA3AF;
+  margin: -20px auto 28px;
+  max-width: 520px;
+  line-height: 1.5;
+}
+
+.hero-how-arb-note strong {
+  color: #6B7280;
+  font-weight: 700;
+}

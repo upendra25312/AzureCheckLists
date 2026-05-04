@@ -143,13 +143,6 @@ export default function HomeClientSection() {
           <span className="hero-headline-accent">assessments, simplified.</span>
         </h1>
 
-        {/* ARB definition — for first-time visitors */}
-        <p className="hero-arb-definition">
-          <span className="hero-arb-pill">ARB</span>
-          The governance checkpoint that validates cloud designs against security, reliability,
-          cost, and compliance — before a solution goes to production.
-        </p>
-
         {/* Tagline */}
         <p className="hero-tagline">
           Evidence-grounded &nbsp;·&nbsp; Human-led decisions &nbsp;·&nbsp; Board-ready output
@@ -242,6 +235,9 @@ export default function HomeClientSection() {
       <section className="hero-how-section">
         <p className="hero-how-label">How it works</p>
         <h2 className="hero-how-title">Four steps to a board-ready ARB assessment</h2>
+        <p className="hero-how-arb-note">
+          <strong>ARB</strong> — Architecture Review Board, the governance checkpoint that validates cloud designs before they reach production.
+        </p>
         <div className="hero-steps">
           {[
             {
