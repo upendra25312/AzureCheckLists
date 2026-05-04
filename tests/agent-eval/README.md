@@ -24,10 +24,11 @@ the document.
 tests/agent-eval/
   README.md          — this file
   cases.json         — 20 test case definitions
+  generate-synthetic-fixtures.mjs
+                     — deterministic generator for committed synthetic fixtures
   runner.ts          — TypeScript evaluation runner
   fixtures/
-    README.md        — instructions for fixture files
-    *.pdf / *.docx   — architecture fixture documents (NOT committed to git)
+    *.pdf / *.docx   — architecture fixture documents
 ```
 
 ---
@@ -63,6 +64,16 @@ npm run eval -- --case eval-001
 ```bash
 npm run eval:dry-run
 ```
+
+### Generate committed synthetic fixtures
+
+```bash
+npm run eval:fixtures
+```
+
+The repository commits the first five synthetic, non-customer fixtures used by
+`eval-001` through `eval-005`. Additional real or customer-derived fixtures
+remain ignored by default and should be stored through a secured fixture source.
 
 ### Environment overrides
 
@@ -146,8 +157,9 @@ The step will fail the pipeline if any case regresses.
 
 ## Notes
 
-- Fixture files are **not committed to this repository** — see
-  `tests/agent-eval/fixtures/README.md` for instructions on obtaining them.
+- Only synthetic, non-customer fixtures are committed. Customer-derived
+  fixtures remain ignored by default and should be stored in a secured fixture
+  source.
 - Severity distribution checks use a tolerance of +/- 1 to accommodate minor
   non-determinism in finding generation. Tighten the bounds in `runner.ts`
   (`SEVERITY_TOLERANCE`) if stricter determinism is required.
