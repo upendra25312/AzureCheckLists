@@ -258,6 +258,7 @@ export default function HomeClientSection() {
               <circle cx="34" cy="22" r="5" fill="#FFBD2E"/>
               <circle cx="50" cy="22" r="5" fill="#28CA41"/>
               <rect x="68" y="13" width="240" height="18" rx="5" fill="#1A3050"/>
+              <text x="188" y="25" fill="#8CA3BF" fontSize="7" textAnchor="middle" fontFamily="Segoe UI, sans-serif">Rackspace · Healthcare Platform v2 · ARB Review</text>
               <rect x="316" y="13" width="60" height="18" rx="5" fill="#0078D4" opacity="0.9"/>
               <rect x="382" y="13" width="60" height="18" rx="5" fill="#1A3050"/>
               <rect x="448" y="13" width="56" height="18" rx="5" fill="#1A3050"/>
@@ -268,11 +269,11 @@ export default function HomeClientSection() {
               <text x="87" y="73" fill="#506A85" fontSize="7" fontWeight="700" textAnchor="middle" letterSpacing="1" fontFamily="Segoe UI, sans-serif">WAF ASSESSMENT</text>
               {/* Score ring track */}
               <circle cx="87" cy="138" r="48" stroke="#1E3A5A" strokeWidth="11"/>
-              {/* Score ring 78% — circumference ≈289, 78%=225, gap=64 */}
+              {/* Score ring 82% — circumference ≈289, 82%=237, gap=52 */}
               <circle cx="87" cy="138" r="48" stroke="url(#ringGrad)" strokeWidth="11"
-                strokeDasharray="225 64" strokeLinecap="round"
+                strokeDasharray="237 52" strokeLinecap="round"
                 transform="rotate(-90 87 138)"/>
-              <text x="87" y="131" fill="white" fontSize="28" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">78</text>
+              <text x="87" y="131" fill="white" fontSize="28" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">82</text>
               <text x="87" y="147" fill="#8CA3BF" fontSize="7.5" textAnchor="middle" letterSpacing="1" fontFamily="Segoe UI, sans-serif">WAF SCORE</text>
               {/* Status badge */}
               <rect x="51" y="198" width="72" height="20" rx="10" fill="#00B7C3" opacity="0.18"/>

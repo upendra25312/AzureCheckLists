@@ -1,278 +1,173 @@
 # Azure Review Assistant
 
-**Project-scoped review workspace for Azure architects.** It does two things: (1) scopes a customer solution against the Azure review-checklists catalog with live regional availability and retail-pricing context, and (2) takes uploaded architecture documents (HLD, LLD, diagrams, SOW) and produces a draft Architecture Review Board review — findings, scorecard, blockers, approval recommendation — that a human reviewer edits, overrides, or approves. The aim is to compress pre-ARB review time from weeks to under an hour while keeping the human in authority of the final decision.
+> **AI-powered Architecture Review Board assistant** — upload design docs, get WAF/CAF/ALZ findings, export a board-ready scorecard in minutes.
 
-> Built on Azure Static Web Apps with a dedicated Azure Function App backend. Static-first frontend; selective AI; deterministic scoring. See [`docs/internal/product-definition-2026-04-29.md`](./docs/internal/product-definition-2026-04-29.md) for the canonical product definition and scope boundaries; the operational shape ("Why this shape") follows below.
+[![Live site](https://img.shields.io/badge/Live%20Site-Azure%20SWA-0078D4?style=flat-square&logo=microsoft-azure)](https://jolly-sea-014792b10.6.azurestaticapps.net/)
+[![Demo](https://img.shields.io/badge/Demo-No%20sign--in%20required-00B7C3?style=flat-square)](https://jolly-sea-014792b10.6.azurestaticapps.net/demo)
+[![Release](https://img.shields.io/github/v/release/upendra25312/AzureCheckLists?style=flat-square&color=28CA41)](https://github.com/upendra25312/AzureCheckLists/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/upendra25312/AzureCheckLists/azure-static-web-apps-jolly-sea-014792b10.yml?style=flat-square&label=Deploy)](https://github.com/upendra25312/AzureCheckLists/actions)
 
-## Why this shape
+---
 
-- Build-time normalization keeps the frontend fast and cheap.
-- A dedicated Azure Function App provides visible, monitorable live APIs for regional availability, pricing, and health.
-- The dedicated backend uses scheduled blob-backed cache so pricing and availability do not need to hit Microsoft sources on every request.
-- Static JSON outputs still keep the catalog fast, traceable, and resilient when live APIs are unavailable.
+## What it does
 
-## Phase 1 delivered
+Upload your architecture documents (HLD, SOW, PPTX, IaC, diagrams). The assistant reads them, produces evidence-grounded findings across **7 Azure WAF pillars**, and generates a scorecard your reviewer edits and approves — all in under 10 minutes.
 
-- Build-time ingestion from `source-repo/checklists` and `source-repo/checklists-ext`
-- Schema normalization with sparse-field handling and field provenance
-- Executive overview with severity, maturity, and source distributions
-- Checklist explorer with browser-side filtering
-- Technology detail pages generated as static routes
-- Item detail drawer with local review notes and source traceability
-- Project-scoped review workspace with selected services, package decisions, and CSV/Markdown/Text export
-- Service-level regional fit using Microsoft region availability data, including restricted-region markers and non-regional service callouts
-- Dedicated Azure Function App routes for live availability, live pricing, and backend health
-- Weekly timer-trigger refresh plus cache-first HTTP APIs for low-cost commercial data
-- Optional Azure-backed structured review record save and CSV export through the live UI
-- Light and dark mode
-- CSV and JSON export of filtered findings
-- Browser persistence for theme, filters, and notes
+| Without Azure Review Assistant | With Azure Review Assistant |
+|---|---|
+| ARB review takes 2–3 days of manual work | Analysis completes in under 10 minutes |
+| Findings live in emails and spreadsheets | One place, exportable as CSV / HTML / Markdown |
+| May miss ALZ, HA/DR, or Zero Trust checks | All 7 WAF pillars checked every single time |
+| Output reformatted per audience | Executive summary, action list, or full ARB pack |
 
-## What is in scope for v1
+**How it's different from alternatives:**
+- **vs Azure Advisor** — Advisor analyses deployed resources; this reviews design documents *before* deployment
+- **vs WAF Assessment tool** — That's a questionnaire you fill; this reads your docs and finds gaps for you
+- **vs a generic AI chat** — Purpose-built for Azure architecture governance, grounded in live Microsoft Learn docs, structured scorecard output
 
-The live product delivers:
+---
 
-- Single-tenant Microsoft Entra ID auth on the Static Web App
-- Upload and extract architecture documents (PDF, DOCX, PPTX, TXT, MD, spreadsheets, diagrams)
-- AI-assisted review: findings, scorecard, blockers, approval recommendation
-- Reviewer override of any AI-generated finding
-- Append-only audit trail of reviewer decisions
-- Markdown / CSV / HTML / JSON export of the full review package
-- Live Azure regional availability and retail pricing context
-- Pilot tier (under USD 60/month) and Production tier (USD 500–700/month) deployment paths
+## Live demo
 
-See [`docs/internal/product-definition-2026-04-29.md`](./docs/internal/product-definition-2026-04-29.md) for the authoritative scope boundary and decision log.
+**No sign-in required:** https://jolly-sea-014792b10.6.azurestaticapps.net/demo
 
-## Deferred to later phases
+Shows a complete Contoso Financial Services — Azure Landing Zone review with score, findings, conditions to close, and export.
 
-- Multi-tenant / customer self-service portals
-- Multi-cloud assessment (AWS, GCP)
-- OCR by default (Production tier supports via Document Intelligence on demand; Pilot tier excludes)
-- Multi-reviewer collaboration with concurrent edits
-- Workflow approval routing beyond single-reviewer sign-off
-- GitHub / Azure DevOps PR-as-output
+---
 
-## Local setup
+## Key features
 
-1. Install dependencies:
+- **Document upload** — PDF, DOCX, PPTX, XLSX, images, IaC, Jupyter notebooks, archives
+- **7 WAF pillars** — Reliability, Security, Performance Efficiency, Cost Optimization, Operational Excellence, Experience, Sustainability
+- **Evidence-linked findings** — every finding references the specific framework principle and a `learn.microsoft.com` URL
+- **Human-led decisions** — reviewer accepts, overrides, or rejects each finding; the tool never decides
+- **Export formats** — CSV, HTML, Markdown (board-ready scorecard pack)
+- **Service Explorer** — browse 100+ Azure services for instant WAF findings, no sign-in needed
+- **Public demo** — full ARB workflow demonstrable without an account
 
-   ```powershell
-   npm install
-   ```
+---
 
-2. Ensure the Azure source repo is available at `./source-repo`.
+## Azure services used
 
-3. Start the app:
+| Service | Role | SKU |
+|---|---|---|
+| Azure Static Web Apps | Hosting + Entra ID auth | Standard |
+| Azure Document Intelligence | Document extraction | S0 |
+| Azure Computer Vision | OCR fallback | S1 |
+| Azure Storage | Review file staging (7-day auto-deletion) | LRS |
+| Azure Functions | API backend | Consumption |
+| Application Insights | Observability *(coming W1)* | Pay-per-use |
 
-   ```powershell
-   npm run dev
-   ```
+**Cost:** Confirmed < USD 15/month at pilot scale. Hard cap: USD 60/month.
 
-## Build and deploy
+---
 
-```powershell
-npm run build
+## Run locally
+
+```bash
+# Prerequisites: Node 20+, Azure Functions Core Tools v4, Azure CLI
+
+git clone https://github.com/upendra25312/AzureCheckLists.git
+cd AzureCheckLists
+
+# Install dependencies
+npm install
+
+# Copy environment template and fill in your Azure resource values
+cp .env.example .env.local
+# Edit .env.local — set AZURE_DI_ENDPOINT, AZURE_DI_KEY, STORAGE_CONNECTION_STRING
+
+# Start Next.js dev server
+npm run dev
+# → http://localhost:3000
+
+# Start Functions backend (separate terminal)
+cd api && func start
+# → http://localhost:7071
 ```
 
-## Local e2e testing
+### Environment variables
 
-The most reliable local Playwright path in this repo is to test the exported site instead of `next dev`.
+| Variable | Description |
+|---|---|
+| `AZURE_DI_ENDPOINT` | Azure Document Intelligence endpoint URL |
+| `AZURE_DI_KEY` | Azure Document Intelligence API key |
+| `AZURE_VISION_ENDPOINT` | Azure Computer Vision endpoint (OCR fallback) |
+| `AZURE_VISION_KEY` | Azure Computer Vision API key |
+| `AZURE_STORAGE_CONNECTION_STRING` | Azure Storage connection string |
+| `NEXT_PUBLIC_APPINSIGHTS_CONNECTION_STRING` | Application Insights (optional for local) |
 
-1. Build the static output:
+See [`infrastructure/ENVIRONMENT_VARIABLES.md`](./infrastructure/ENVIRONMENT_VARIABLES.md) for full details.
 
-   ```powershell
-   npm run build
-   ```
+---
 
-2. Start the export-aware local server on a fixed port:
+## Project structure
 
-   ```powershell
-   npm run serve:export -- 3046
-   ```
-
-3. In another terminal, reuse that running server for Playwright:
-
-   ```powershell
-   $env:PORT=3046
-   $env:PW_REUSE_SERVER=1
-   npm run test:e2e:review-cloud
-   ```
-
-   Or for the admin diagnostics coverage:
-
-   ```powershell
-   $env:PORT=3046
-   $env:PW_REUSE_SERVER=1
-   npm run test:e2e:admin-copilot
-   ```
-
-Why this path is preferred:
-
-- it avoids stale `next dev` chunk and module state
-- it serves exported routes like `/review-package` through the same clean URLs used in production
-- it avoids the flaky Windows teardown path seen when Playwright tries to own the web server lifecycle itself
-
-## Local backend tests
-
-The dedicated Functions package now includes a small Node built-in test suite for backend lifecycle regressions.
-
-Run it from the repo root:
-
-```powershell
-npm run test:api
+```
+AzureCheckLists/
+├── app/                    # Next.js 16 app router pages
+│   ├── arb/                # ARB review workflow routes
+│   ├── demo/               # Public demo (no auth)
+│   └── services/           # Service Explorer
+├── src/
+│   ├── components/         # React components
+│   │   └── arb/            # ARB-specific components (findings, scorecard, evidence…)
+│   └── lib/                # Auth, API helpers
+├── api/                    # Azure Functions backend
+├── docs/
+│   ├── specs/              # Engineering contracts and data models
+│   ├── architecture/       # Architecture diagrams and decisions
+│   ├── security/           # Threat model (STRIDE)
+│   └── operations/         # Runbook, KQL queries
+├── infrastructure/         # Bicep IaC
+│   ├── pilot.bicep         # Pilot environment (in progress)
+│   └── DEPLOYMENT_GUIDE.md
+└── tests/
+    ├── e2e/                # Playwright end-to-end tests
+    └── agent-eval/         # Agent determinism evaluation (in progress)
 ```
 
-Current coverage includes the saved-review lifecycle edge case where an archived and then purged review must not resurface through the legacy Azure fallback state blob.
+---
 
-Recommended Static Web Apps build settings:
+## Documentation
 
-- App location: `/`
-- Output location: `out`
-- API location: leave blank when the Static Web App is linked to the dedicated Function App backend
+| Document | Description |
+|---|---|
+| [Product Definition](./docs/internal/product-definition-2026-04-29.md) | Canonical scope, naming, two-surface framing |
+| [Architecture](./docs/architecture/architecture-design.md) | Technical architecture overview |
+| [ARB API Contract](./docs/specs/arb-api-contract.md) | Backend API specification |
+| [Scoring Model](./docs/specs/arb-scoring-model.md) | How WAF scores are calculated |
+| [Deployment Guide](./infrastructure/DEPLOYMENT_GUIDE.md) | How to deploy to Azure |
+| [Wiki](https://github.com/upendra25312/AzureCheckLists/wiki) | Team notes, reviews, sprint tracker |
 
-## GitHub Actions deployment
+---
 
-This repo includes:
+## Roadmap
 
-- [azure-static-web-apps-jolly-sea-014792b10.yml](./.github/workflows/azure-static-web-apps-jolly-sea-014792b10.yml) for the frontend
-- [azure-functions-api.yml](./.github/workflows/azure-functions-api.yml) for the dedicated backend
+| Quarter | Focus |
+|---|---|
+| Q2 2026 | Production readiness: observability, IaC, agent eval framework, branch protection |
+| Q3 2026 | Shared review persistence, audience-based export presets |
+| Q4 2026 | Executive summary exports, portfolio-level reporting |
+| 2027 | Collaboration, approval workflow, governance extensions |
 
-Required repository secrets:
+Full roadmap: [`docs/architecture/future-roadmap.md`](./docs/architecture/future-roadmap.md)
 
-- `AZURE_STATIC_WEB_APPS_API_TOKEN_JOLLY_SEA_014792B10`
-- `AZURE_FUNCTIONAPP_PUBLISH_PROFILE_AZURE_REVIEW_CHECKLISTS_API`
+---
 
-If deployment fails with `No matching Static Web App was found or the api key was invalid`, refresh that secret from the target Azure Static Web App deployment token in the Azure portal.
+## Security
 
-The frontend workflow intentionally checks out the upstream `Azure/review-checklists` repository into `source-repo/` during CI so the dashboard can regenerate normalized data at build time without committing the upstream source into this repo.
+- Authentication via Microsoft Entra ID (Azure Static Web Apps built-in)
+- Files auto-deleted after 7 days — no long-term data retention
+- Security policy: [SECURITY.md](./SECURITY.md)
+- Threat model (STRIDE): [`docs/security/threat-model.md`](./docs/security/threat-model.md) *(in progress)*
 
-The backend workflow deploys the `api/` Azure Functions package directly to the linked Function App. It currently uses the Azure Functions GitHub Action with a publish profile secret and enables remote build for the Flex Consumption plan.
+---
 
-## Dedicated backend deployment
+## Contributing
 
-The dedicated backend is designed to run as:
+See [CONTRIBUTING.md](./CONTRIBUTING.md). All changes via pull request — CI must pass before merge.
 
-- Azure Function App
-- Flex Consumption plan
-- `512 MB` instance memory
-- `0` always-ready instances
-- Application Insights enabled
-- Blob-backed commercial cache
-- Weekly timer-trigger refresh by default
+---
 
-Use [deploy-dedicated-function-backend.ps1](./scripts/deploy-dedicated-function-backend.ps1) to:
-
-- upgrade the target Static Web App to `Standard`
-- create the storage account
-- ensure the `arb-inputfiles` and `arb-outputfiles` blob containers exist
-- create the Function App
-- link the Function App to the Static Web App
-- configure the low-cost cache and refresh settings
-- configure the ARB Azure Table Storage setting used by `/api/arb/*`
-- configure the ARB upload and reviewed-output container settings used by `/api/arb/*`
-
-For Flex Consumption, the most reliable deployment path is currently Azure Functions Core Tools:
-
-```powershell
-cd api
-func azure functionapp publish azure-review-checklists-api --javascript --no-build --force
-```
-
-## Azure-backed review records
-
-The public UI is local-first and does not require sign-in. The dedicated backend can also persist review records and CSV artifacts. Configure these application settings in the Azure Function App:
-
-- `AZURE_STORAGE_CONNECTION_STRING`
-- `AZURE_STORAGE_REVIEW_CONTAINER_NAME`
-- `AZURE_STORAGE_REVIEW_ARTIFACT_CONTAINER_NAME`
-- `AZURE_STORAGE_COMMERCIAL_CACHE_CONTAINER_NAME`
-- `AZURE_STORAGE_ARB_INPUT_CONTAINER_NAME`
-- `AZURE_STORAGE_ARB_OUTPUT_CONTAINER_NAME`
-- `AZURE_COMMERCIAL_REFRESH_SCHEDULE`
-- `AZURE_COMMERCIAL_CACHE_TTL_HOURS`
-- `AZURE_AVAILABILITY_CACHE_TTL_HOURS`
-- `AZURE_PRICING_CACHE_TTL_HOURS`
-- `AZURE_COMMERCIAL_WARM_SERVICE_INDEX_URL`
-- `AZURE_COMMERCIAL_WARM_SERVICE_LIMIT`
-- `AZURE_COMMERCIAL_REFRESH_KEY` for the optional admin refresh endpoint
-- `AZURE_OPENAI_ENDPOINT`
-- `AZURE_OPENAI_API_KEY`
-- `AZURE_OPENAI_DEPLOYMENT`
-- `AZURE_OPENAI_MODEL_NAME`
-- `AZURE_OPENAI_API_VERSION`
-
-Optional frontend environment variables (set in the Azure Static Web App configuration or a `.env.local` file for local development):
-
-- `NEXT_PUBLIC_ENABLE_GITHUB_AUTH` — GitHub sign-in is **enabled by default**; set to `false` to hide it from all sign-in prompts.
-
-Recommended defaults:
-
-- `AZURE_STORAGE_REVIEW_CONTAINER_NAME=review-notes`
-- `AZURE_STORAGE_REVIEW_ARTIFACT_CONTAINER_NAME=review-artifacts`
-- `AZURE_STORAGE_COMMERCIAL_CACHE_CONTAINER_NAME=commercial-data-cache`
-- `AZURE_STORAGE_ARB_INPUT_CONTAINER_NAME=arb-inputfiles`
-- `AZURE_STORAGE_ARB_OUTPUT_CONTAINER_NAME=arb-outputfiles`
-- `AZURE_COMMERCIAL_REFRESH_SCHEDULE=0 0 7 * * 1`
-- `AZURE_COMMERCIAL_CACHE_TTL_HOURS=168`
-
-The dedicated backend stores structured review records as JSON in Blob Storage, keeps commercial data in a separate blob-backed cache, writes uploaded ARB input files into `arb-inputfiles`, and writes reviewed output artifacts into `arb-outputfiles`. The ARB experience now lets users regenerate the reviewed output package after findings, actions, scorecard posture, or reviewer decision changes so the downloaded `.md`, `.csv`, and `.html` files stay current.
-
-## Architecture
-
-- `tools/generate-data.mjs` compiles source JSON into normalized artifacts under `public/data`.
-- The homepage renders summary data at build time and loads the full catalog as static JSON.
-- Technology pages are generated statically from `public/data/technology-index.json`.
-- Review state edits stay in `localStorage` by default and can optionally be saved to Azure Blob Storage through the dedicated Function App.
-- Live data routes are served from the dedicated backend:
-  - `/api/availability`
-- `/api/pricing`
-- `/api/health`
-- `/api/copilot`
-- `/api/refresh` for optional admin-triggered cache warm-up
-
-See [docs/architecture.md](./docs/architecture.md) for the deployment and migration model.
-See [docs/project-package-commercial-fit.md](./docs/project-package-commercial-fit.md) for the combined package workflow and the planned regional plus pricing extension.
-See [Architecture/README.md](./Architecture/README.md) for the architecture pack, diagrams, roadmap, and exact implementation design.
-
-## Admin role assignment
-
-The `/admin/copilot` route and `/api/admin*` APIs are protected by the `admin` role in `public/staticwebapp.config.json`.
-
-Important operational detail:
-
-- a normal signed-in user only has the built-in `anonymous` and `authenticated` roles
-- route protection returning `403` does not prove admin access is fully configured
-- an internal user must be explicitly granted the `admin` role in the target Static Web App before `/admin/copilot` can be validated end to end
-
-Recommended validation sequence:
-
-1. Sign in to the deployed site and confirm `/.auth/me` shows the expected account.
-2. Open `/admin/copilot` and confirm the route is blocked with `403` before role assignment.
-3. Assign the `admin` role to the internal user in the Static Web App.
-4. Sign out and sign back in.
-5. Re-open `/admin/copilot` and confirm the page loads and `/api/admin-copilot-health` returns `200`.
-
-Portal path:
-
-1. Open the target Static Web App in the Azure portal.
-2. Go to `Settings` > `Role Management`.
-3. Create an invitation for the internal Microsoft Entra account.
-4. Enter the custom role name `admin`.
-5. Have the recipient accept the invitation and sign in again.
-
-Azure CLI option:
-
-```powershell
-az staticwebapp users invite \
-   --name <static-web-app-name> \
-   --resource-group <resource-group-name> \
-   --authentication-provider AAD \
-   --user-details <admin-user-email> \
-   --roles admin \
-   --domain <static-web-app-domain> \
-   --invitation-expiration-in-hours 24
-```
-
-For GitHub-authenticated users, use `--authentication-provider GitHub` and supply the GitHub username as `--user-details`.
-
-This role-assignment behavior matches Azure Static Web Apps role management guidance: signed-in users are only `authenticated` by default, and custom roles like `admin` must be granted explicitly.
+*Built by the Rackspace Azure architecture team. Internal tool for Rackspace employees.*
