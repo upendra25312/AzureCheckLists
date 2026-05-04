@@ -95,6 +95,7 @@ Below those triggers, Tier 1 is the correct choice and the cost narrative should
 ## Decision log
 
 - **2026-04-29:** Both architectures recognised as intentional alternatives rather than competing claims. Authoritative cost framing is "Pilot Tier 1: USD 25–60/month" and "Production Tier 2: USD 500–700/month." Cross-reference notes added to the four conflicting documents on the same date.
+- **2026-05-04:** Azure AI Search confirmed at **Free tier** (50 MB index cap, 3 index limit, $0/month) for the current live deployment. AI Search upgrade trigger: reassess SKU when indexed corpus reaches **40 MB** or **20 completed reviews**, whichever comes first. Any upgrade from Free to Basic (~$73/month) would exceed the $60/month budget cap and requires explicit budget-increase approval before proceeding.
 - **Next review:** when the first of the trigger points above is hit, or 2026-07-29, whichever is earlier.
 
 ## References

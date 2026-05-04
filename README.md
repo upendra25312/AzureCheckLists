@@ -1,5 +1,7 @@
 # Azure Review Assistant
 
+> **Internal tool — Rackspace employees only.** This tool is built for Rackspace Azure architecture teams. It is not a public product and is not intended for external customers or third parties.
+
 > **AI-powered Architecture Review Board assistant** — upload design docs, get WAF/CAF/ALZ findings, export a board-ready scorecard in minutes.
 
 [![Live site](https://img.shields.io/badge/Live%20Site-Azure%20SWA-0078D4?style=flat-square&logo=microsoft-azure)](https://jolly-sea-014792b10.6.azurestaticapps.net/)

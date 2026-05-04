@@ -9,6 +9,7 @@ import type { ArbReviewSummary } from "@/arb/types";
 import { useAuthSession } from "@/components/auth-session-provider";
 import { SUPPORTED_ARB_UPLOAD_EXTENSIONS } from "@/components/arb/upload-extensions";
 import { ENABLED_AUTH_PROVIDERS, buildLoginUrl } from "@/lib/review-cloud";
+import { trackArbEvent } from "@/lib/telemetry";
 
 type ArbReviewLibraryFocus = "workspace" | "decision";
 
@@ -202,6 +203,10 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
       setSaving(true);
       setError(null);
       const review = await createArbReview({ projectName, customerName });
+      trackArbEvent({
+        name: "arb_review_started",
+        properties: { projectName, customerName: customerName || undefined },
+      });
       const uploadHref = getArbStepHref(review.reviewId, "upload", "upload-documents");
 
       if (selectedFiles.length === 0) {
@@ -259,7 +264,7 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
           </a>
         ))}
         <ul className="arb-signin-bullets">
-          <li>PDF, Word, PowerPoint, or Markdown — drag and drop your documents</li>
+          <li>PDF, Word, PowerPoint (.pptx), or Markdown — drag and drop your documents</li>
           <li>Automated coverage across WAF · CAF · ALZ · HA/DR · Security · Networking · Monitoring</li>
           <li>Every finding scored 0–100 and linked to a Microsoft Learn source</li>
           <li>Sign in is required to save uploads, findings, exports, and final sign-off</li>
@@ -367,7 +372,7 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
             Optional but recommended. If you select files here, the new review opens with those files already staged and ready for analysis.
           </p>
           <p className="microcopy">
-            Accepted: PDF, Word, PowerPoint, Excel, diagrams, images, Markdown, text, IaC, and archive files.
+            Accepted: PDF, Word, PowerPoint (.ppt or .pptx), Excel, diagrams, images, Markdown, text, IaC, and archive files. Convert legacy .ppt to .pptx for AI extraction.
           </p>
           {selectedFiles.length > 0 ? (
             <div className="arb-selected-files">

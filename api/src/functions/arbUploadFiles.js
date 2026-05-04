@@ -4,10 +4,41 @@ const { jsonResponse, requireAuthenticated, safeErrorResponse } = require("../sh
 const { uploadArbFiles } = require("../shared/arb-review-store");
 const { rateLimitResponse, UPLOAD_LIMIT } = require("../shared/rate-limiter");
 
-// 64 MB is generous for live document review. Larger uploads should be staged
-// via chunked/resumable upload rather than a single HTTP POST to a Consumption
-// plan Function. Reject early rather than letting the worker OOM silently.
 const BODY_SIZE_LIMIT_BYTES = 64 * 1024 * 1024;
+const FILE_SIZE_LIMIT_BYTES = 50 * 1024 * 1024;
+
+// Documents the extraction pipeline can actually process. Reject anything else
+// before it reaches Document Intelligence or Azure AI — saves quota and latency.
+const ALLOWED_MIME_TYPES = new Set([
+  // Office / PDF
+  "application/pdf",
+  "application/msword",
+  "application/vnd.ms-excel",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  // Images (OCR path)
+  "image/jpeg", "image/png", "image/gif",
+  "image/webp", "image/tiff", "image/bmp", "image/svg+xml",
+  // Text / code / IaC (plain-text path)
+  "text/plain", "text/markdown", "text/csv",
+  "text/html", "text/xml", "text/x-yaml",
+  "application/json", "application/xml",
+  "application/x-yaml", "application/yaml",
+  // Notebooks
+  "application/x-ipynb+json",
+  // Archives
+  "application/zip", "application/x-zip-compressed",
+  "application/gzip", "application/x-gzip", "application/x-tar",
+  // Generic binary — IaC files (Bicep, Terraform, etc.) are often sent as this
+  "application/octet-stream",
+]);
+
+// Extensions that must be rejected even when the browser sends a permissive MIME.
+const BLOCKED_EXTENSIONS = new Set([
+  ".exe", ".dll", ".so", ".bat", ".cmd", ".msi", ".scr", ".vbs", ".com", ".pif",
+]);
 
 async function parseMultipartFiles(request, context) {
   const contentType = request.headers.get("content-type") || "";
@@ -67,15 +98,40 @@ async function parseMultipartFiles(request, context) {
     }
   }
 
-  return parts
-    .filter((part) => part.name === "files" && part.filename)
-    .map((part) => ({
-      fileName: part.filename,
-      contentType: part.type,
-      logicalCategory: fields.get(`logicalCategory:${part.filename}`),
-      sourceRole: fields.get(`sourceRole:${part.filename}`),
-      contentBuffer: part.data
-    }));
+  const fileParts = parts.filter((part) => part.name === "files" && part.filename);
+
+  for (const part of fileParts) {
+    const mime = (part.type || "").toLowerCase().split(";")[0].trim();
+    const ext = (part.filename.match(/(\.[^.]+)$/) || [])[1]?.toLowerCase() ?? "";
+
+    if (BLOCKED_EXTENSIONS.has(ext)) {
+      const err = new Error(`File "${part.filename}" has a blocked extension (${ext}). Executable file types are not accepted.`);
+      err.statusCode = 415;
+      throw err;
+    }
+
+    if (mime && !ALLOWED_MIME_TYPES.has(mime)) {
+      const err = new Error(`File "${part.filename}" has an unsupported type (${mime}). Accepted types: PDF, Office documents, images, text, JSON, YAML, archives.`);
+      err.statusCode = 415;
+      throw err;
+    }
+
+    if (part.data.byteLength > FILE_SIZE_LIMIT_BYTES) {
+      const limitMb = Math.round(FILE_SIZE_LIMIT_BYTES / (1024 * 1024));
+      const sizeMb = (part.data.byteLength / (1024 * 1024)).toFixed(1);
+      const err = new Error(`File "${part.filename}" is ${sizeMb} MB, which exceeds the ${limitMb} MB per-file limit.`);
+      err.statusCode = 413;
+      throw err;
+    }
+  }
+
+  return fileParts.map((part) => ({
+    fileName: part.filename,
+    contentType: part.type,
+    logicalCategory: fields.get(`logicalCategory:${part.filename}`),
+    sourceRole: fields.get(`sourceRole:${part.filename}`),
+    contentBuffer: part.data
+  }));
 }
 
 async function handleArbUploadFiles(request, context) {
