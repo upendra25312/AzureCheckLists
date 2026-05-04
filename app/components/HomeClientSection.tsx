@@ -6,6 +6,7 @@ import { createArbReview, listArbReviews, uploadArbFiles } from "@/arb/api";
 import { getArbStepHref } from "@/arb/routes";
 import type { ArbReviewSummary } from "@/arb/types";
 import { SUPPORTED_ARB_UPLOAD_EXTENSIONS } from "@/components/arb/upload-extensions";
+import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
 
 function getActiveStep(review: ArbReviewSummary): number {
   const s = review.workflowState;
@@ -41,6 +42,7 @@ export default function HomeClientSection() {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const getStartedHref = signedIn ? "/arb" : buildPrimaryLoginUrl("/arb");
 
   useEffect(() => {
     let active = true;
@@ -113,31 +115,6 @@ export default function HomeClientSection() {
         <p className="hero-tagline">
           Evidence-grounded &nbsp;·&nbsp; Human-led decisions &nbsp;·&nbsp; Board-ready output
         </p>
-
-        {/* CTA row */}
-        <div className="hero-cta-row">
-          {signedIn ? (
-            <a href="/arb" className="impact-btn impact-btn-primary hero-cta-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              Get Started
-            </a>
-          ) : (
-            <a href="/api/auth/login" className="impact-btn impact-btn-primary hero-cta-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              Get Started
-            </a>
-          )}
-          <a href="/demo" className="impact-btn hero-cta-secondary">
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}>
-              <path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/>
-            </svg>
-            View Live Demo
-          </a>
-        </div>
 
         {/* Framework trust badges */}
         <div className="hero-framework-badges">
@@ -265,6 +242,21 @@ export default function HomeClientSection() {
           ))}
         </div>
       </section>
+
+      <div className="home-cta-strip-actions">
+        <a href={getStartedHref} className="impact-btn impact-btn-primary hero-cta-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Get Started
+        </a>
+        <a href="/demo" className="impact-btn hero-cta-secondary">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}>
+            <path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/>
+          </svg>
+          View Live Demo
+        </a>
+      </div>
     </main>
   );
 }
