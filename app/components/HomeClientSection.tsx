@@ -130,7 +130,6 @@ export default function HomeClientSection() {
 
         {/* Brand mark + kicker */}
         <div className="hero-brand-row">
-          <img src="/logo.png" alt="Azure Review Assistant" className="hero-brand-mark" />
           <span className="impact-kicker">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" fill="#00B7C3" opacity="0.9"/><circle cx="6" cy="6" r="2.5" fill="#fff"/></svg>
             Architecture Reviews, Accelerated
@@ -229,6 +228,169 @@ export default function HomeClientSection() {
             <span className="hero-continue-cta">Resume →</span>
           </a>
         )}
+      </section>
+
+      {/* ── ARB SHOWCASE STRIP ── */}
+      <section className="arb-showcase-strip">
+        <div className="arb-showcase-inner">
+
+          {/* Left — live dashboard mockup */}
+          <div className="arb-showcase-visual">
+            <svg className="arb-mock-ui" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#0078D4"/>
+                  <stop offset="100%" stopColor="#00B7C3"/>
+                </linearGradient>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#0D1B2E"/>
+                  <stop offset="100%" stopColor="#091525"/>
+                </linearGradient>
+              </defs>
+
+              {/* Card bg */}
+              <rect width="520" height="320" rx="14" fill="url(#bgGrad)"/>
+
+              {/* Top chrome bar */}
+              <rect width="520" height="44" rx="14" fill="#0F1E35"/>
+              <rect y="30" width="520" height="14" fill="#0F1E35"/>
+              <circle cx="18" cy="22" r="5" fill="#FF5F57"/>
+              <circle cx="34" cy="22" r="5" fill="#FFBD2E"/>
+              <circle cx="50" cy="22" r="5" fill="#28CA41"/>
+              <rect x="68" y="13" width="240" height="18" rx="5" fill="#1A3050"/>
+              <rect x="316" y="13" width="60" height="18" rx="5" fill="#0078D4" opacity="0.9"/>
+              <rect x="382" y="13" width="60" height="18" rx="5" fill="#1A3050"/>
+              <rect x="448" y="13" width="56" height="18" rx="5" fill="#1A3050"/>
+
+              {/* === Left panel: Score === */}
+              <rect x="12" y="52" width="150" height="256" rx="10" fill="#0F1E35"/>
+              {/* Section label */}
+              <text x="87" y="73" fill="#506A85" fontSize="7" fontWeight="700" textAnchor="middle" letterSpacing="1" fontFamily="Segoe UI, sans-serif">WAF ASSESSMENT</text>
+              {/* Score ring track */}
+              <circle cx="87" cy="138" r="48" stroke="#1E3A5A" strokeWidth="11"/>
+              {/* Score ring 78% — circumference ≈289, 78%=225, gap=64 */}
+              <circle cx="87" cy="138" r="48" stroke="url(#ringGrad)" strokeWidth="11"
+                strokeDasharray="225 64" strokeLinecap="round"
+                transform="rotate(-90 87 138)"/>
+              <text x="87" y="131" fill="white" fontSize="28" fontWeight="800" textAnchor="middle" fontFamily="Segoe UI, sans-serif">78</text>
+              <text x="87" y="147" fill="#8CA3BF" fontSize="7.5" textAnchor="middle" letterSpacing="1" fontFamily="Segoe UI, sans-serif">WAF SCORE</text>
+              {/* Status badge */}
+              <rect x="51" y="198" width="72" height="20" rx="10" fill="#00B7C3" opacity="0.18"/>
+              <text x="87" y="212" fill="#00C8D5" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="Segoe UI, sans-serif">APPROVED</text>
+              <text x="87" y="232" fill="#8CA3BF" fontSize="7" textAnchor="middle" fontFamily="Segoe UI, sans-serif">3 conditions to close</text>
+              <text x="87" y="252" fill="#506A85" fontSize="7" textAnchor="middle" fontFamily="Segoe UI, sans-serif">14 findings · 7 WAF pillars</text>
+              {/* Export button */}
+              <rect x="22" y="270" width="130" height="26" rx="7" fill="#0078D4" opacity="0.85"/>
+              <text x="87" y="287" fill="white" fontSize="8" fontWeight="600" textAnchor="middle" fontFamily="Segoe UI, sans-serif">Export Board Pack →</text>
+
+              {/* === Middle panel: Findings === */}
+              <rect x="170" y="52" width="175" height="256" rx="10" fill="#0F1E35"/>
+              <text x="182" y="73" fill="#506A85" fontSize="7" fontWeight="700" letterSpacing="1" fontFamily="Segoe UI, sans-serif">FINDINGS  14</text>
+              {/* F1 HIGH */}
+              <rect x="180" y="80" width="155" height="28" rx="6" fill="#1A3050"/>
+              <circle cx="192" cy="94" r="4" fill="#FF6B6B"/>
+              <text x="203" y="90" fill="#D4E4F7" fontSize="7.5" fontFamily="Segoe UI, sans-serif">No geo-redundant backup</text>
+              <text x="203" y="102" fill="#8CA3BF" fontSize="6.5" fontFamily="Segoe UI, sans-serif">Reliability · HIGH</text>
+              {/* F2 HIGH */}
+              <rect x="180" y="113" width="155" height="28" rx="6" fill="#1A3050"/>
+              <circle cx="192" cy="127" r="4" fill="#FF6B6B"/>
+              <text x="203" y="123" fill="#D4E4F7" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Overprivileged identities</text>
+              <text x="203" y="135" fill="#8CA3BF" fontSize="6.5" fontFamily="Segoe UI, sans-serif">Security · HIGH</text>
+              {/* F3 MEDIUM */}
+              <rect x="180" y="146" width="155" height="28" rx="6" fill="#1A3050"/>
+              <circle cx="192" cy="160" r="4" fill="#FFB347"/>
+              <text x="203" y="156" fill="#D4E4F7" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Missing cost budget alerts</text>
+              <text x="203" y="168" fill="#8CA3BF" fontSize="6.5" fontFamily="Segoe UI, sans-serif">Cost Optimization · MED</text>
+              {/* F4 MEDIUM */}
+              <rect x="180" y="179" width="155" height="28" rx="6" fill="#1A3050"/>
+              <circle cx="192" cy="193" r="4" fill="#FFB347"/>
+              <text x="203" y="189" fill="#D4E4F7" fontSize="7.5" fontFamily="Segoe UI, sans-serif">No APM instrumentation</text>
+              <text x="203" y="201" fill="#8CA3BF" fontSize="6.5" fontFamily="Segoe UI, sans-serif">Operational Excellence · MED</text>
+              {/* F5 PASS */}
+              <rect x="180" y="212" width="155" height="28" rx="6" fill="#0D2A1A"/>
+              <circle cx="192" cy="226" r="4" fill="#28CA41"/>
+              <text x="203" y="222" fill="#A8F0BE" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Private endpoints enabled</text>
+              <text x="203" y="234" fill="#5DBE7E" fontSize="6.5" fontFamily="Segoe UI, sans-serif">Security · PASS</text>
+              <text x="257" y="263" fill="#506A85" fontSize="7" textAnchor="middle" fontFamily="Segoe UI, sans-serif">+ 9 more findings</text>
+              {/* Approve / Override buttons */}
+              <rect x="180" y="273" width="74" height="22" rx="6" fill="#0078D4" opacity="0.8"/>
+              <text x="217" y="288" fill="white" fontSize="7.5" fontWeight="600" textAnchor="middle" fontFamily="Segoe UI, sans-serif">Accept All</text>
+              <rect x="260" y="273" width="74" height="22" rx="6" fill="#1A3050"/>
+              <text x="297" y="288" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Override</text>
+
+              {/* === Right panel: WAF Domains === */}
+              <rect x="353" y="52" width="155" height="256" rx="10" fill="#0F1E35"/>
+              <text x="365" y="73" fill="#506A85" fontSize="7" fontWeight="700" letterSpacing="1" fontFamily="Segoe UI, sans-serif">WAF DOMAINS</text>
+              {/* Reliability 65 */}
+              <text x="365" y="96" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Reliability</text>
+              <rect x="365" y="100" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="100" width="68" height="7" rx="3.5" fill="#FF6B6B" opacity="0.75"/>
+              <text x="472" y="108" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">65</text>
+              {/* Security 88 */}
+              <text x="365" y="126" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Security</text>
+              <rect x="365" y="130" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="130" width="92" height="7" rx="3.5" fill="#28CA41" opacity="0.75"/>
+              <text x="472" y="138" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">88</text>
+              {/* Performance 72 */}
+              <text x="365" y="156" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Performance</text>
+              <rect x="365" y="160" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="160" width="75" height="7" rx="3.5" fill="#0078D4" opacity="0.8"/>
+              <text x="472" y="168" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">72</text>
+              {/* Cost 81 */}
+              <text x="365" y="186" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Cost Optimization</text>
+              <rect x="365" y="190" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="190" width="84" height="7" rx="3.5" fill="#0078D4" opacity="0.8"/>
+              <text x="472" y="198" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">81</text>
+              {/* Operations 74 */}
+              <text x="365" y="216" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Operational Excellence</text>
+              <rect x="365" y="220" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="220" width="77" height="7" rx="3.5" fill="#00B7C3" opacity="0.8"/>
+              <text x="472" y="228" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">74</text>
+              {/* Experience 83 */}
+              <text x="365" y="246" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Experience</text>
+              <rect x="365" y="250" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="250" width="86" height="7" rx="3.5" fill="#00B7C3" opacity="0.8"/>
+              <text x="472" y="258" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">83</text>
+              {/* Sustainability 70 */}
+              <text x="365" y="276" fill="#8CA3BF" fontSize="7.5" fontFamily="Segoe UI, sans-serif">Sustainability</text>
+              <rect x="365" y="280" width="104" height="7" rx="3.5" fill="#1A3050"/>
+              <rect x="365" y="280" width="73" height="7" rx="3.5" fill="#28CA41" opacity="0.6"/>
+              <text x="472" y="288" fill="#D4E4F7" fontSize="7.5" textAnchor="end" fontFamily="Segoe UI, sans-serif">70</text>
+            </svg>
+          </div>
+
+          {/* Right — impact headline + metrics */}
+          <div className="arb-showcase-stats">
+            <p className="arb-showcase-eyebrow">ARB IN ACTION</p>
+            <h2 className="arb-showcase-headline">
+              From design pack to<br/>board-ready in minutes.
+            </h2>
+            <p className="arb-showcase-sub">
+              Upload architecture documents. Receive evidence-grounded findings across all seven Azure WAF pillars. Reviewers decide. The board gets a scorecard.
+            </p>
+
+            <div className="arb-stat-grid">
+              {[
+                { value: "<10", label: "Minutes per review cycle" },
+                { value: "7",   label: "WAF pillars auto-assessed" },
+                { value: "100%", label: "Evidence-linked findings" },
+                { value: "3",   label: "Export formats: CSV · HTML · MD" },
+              ].map((s) => (
+                <div key={s.label} className="arb-stat-item">
+                  <span className="arb-stat-value">{s.value}</span>
+                  <span className="arb-stat-label">{s.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="arb-waf-chips">
+              {["Reliability","Security","Performance","Cost","Operations","Experience","Sustainability"].map((p) => (
+                <span key={p} className="arb-waf-chip">{p}</span>
+              ))}
+            </div>
+          </div>
+
+        </div>
       </section>
 
       {/* ── HOW IT WORKS ── */}
