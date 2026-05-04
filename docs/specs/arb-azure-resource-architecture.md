@@ -1,6 +1,31 @@
 # ARB Azure Resource Architecture
 
-Last updated: April 10, 2026
+Last updated: May 4, 2026
+
+## Infrastructure as Code
+
+The pilot environment is fully provisioned by:
+
+```
+infrastructure/pilot.bicep
+```
+
+That file deploys all eight resources required for a sub-60 USD/month pilot:
+Static Web App (Standard), Document Intelligence (S0), Computer Vision (S1),
+Storage Account with a 7-day lifecycle policy on the `arb-reviews` container,
+Azure Functions on a Consumption plan (Node 20) with a dedicated storage account,
+Log Analytics Workspace (PerGB2018, 30-day retention), Application Insights
+(linked workspace-based), and Key Vault (Standard, 7-day soft-delete).
+
+The production environment is provisioned by `infrastructure/main.bicep`.
+
+> NOTE: The Application Insights daily data cap cannot be set via Bicep.
+> After deploying pilot.bicep, set it manually in the portal:
+> Application Insights > Usage and estimated costs > Daily cap > 0.1 GB/day.
+
+---
+
+_Previously last updated: April 10, 2026_
 
 ## Purpose
 

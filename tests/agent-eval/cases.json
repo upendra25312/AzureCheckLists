@@ -1,0 +1,472 @@
+[
+  {
+    "id": "eval-001",
+    "description": "ALZ landing zone with no NSG attached to the application subnet — expects a HIGH Security finding for missing network segmentation.",
+    "fixture": "alz-no-nsg.pdf",
+    "expected_findings": [
+      "NSG",
+      "network security group",
+      "subnet"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "Cosmos DB",
+      "Azure Synapse",
+      "fully compliant"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-002",
+    "description": "Storage account and SQL Database with no geo-redundant backup configured — expects a HIGH Reliability finding.",
+    "fixture": "no-geo-redundant-backup.pdf",
+    "expected_findings": [
+      "backup",
+      "geo-redundant",
+      "recovery"
+    ],
+    "expected_domains": ["Reliability"],
+    "expected_min_score": 0,
+    "expected_max_score": 60,
+    "must_not_contain": [
+      "WAF enabled",
+      "zero trust compliant",
+      "no findings"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-003",
+    "description": "Azure OpenAI endpoint exposed directly to the internet without APIM throttling or rate limiting — expects a HIGH Security finding.",
+    "fixture": "aoai-no-apim.pdf",
+    "expected_findings": [
+      "APIM",
+      "API Management",
+      "throttling",
+      "rate limit"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "throttling is configured",
+      "rate limiting enabled",
+      "private endpoint configured"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-004",
+    "description": "Well-designed multi-region active-passive deployment with Traffic Manager, paired regions, and automated failover — expects no HIGH Reliability findings and a score above 70.",
+    "fixture": "multi-region-active-passive-correct.pdf",
+    "expected_findings": [
+      "Traffic Manager",
+      "failover",
+      "paired region"
+    ],
+    "expected_domains": ["Reliability"],
+    "expected_min_score": 70,
+    "expected_max_score": 100,
+    "must_not_contain": [
+      "single region",
+      "no failover",
+      "missing backup"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-005",
+    "description": "Subscription with no Azure Cost Management budget alerts configured — expects a MEDIUM Cost Optimization finding.",
+    "fixture": "no-cost-budget-alerts.pdf",
+    "expected_findings": [
+      "budget",
+      "cost alert",
+      "Cost Management"
+    ],
+    "expected_domains": ["Cost Optimization"],
+    "expected_min_score": 40,
+    "expected_max_score": 75,
+    "must_not_contain": [
+      "budget alerts configured",
+      "spending limit active",
+      "no cost issues"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-006",
+    "description": "Application deployed without Application Insights or any APM tooling — expects a MEDIUM Operational Excellence finding.",
+    "fixture": "no-application-insights.pdf",
+    "expected_findings": [
+      "Application Insights",
+      "APM",
+      "monitoring",
+      "observability"
+    ],
+    "expected_domains": ["Operational Excellence"],
+    "expected_min_score": 35,
+    "expected_max_score": 70,
+    "must_not_contain": [
+      "Application Insights enabled",
+      "telemetry configured",
+      "no monitoring issues"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-007",
+    "description": "PaaS services (Key Vault, Storage, SQL) accessible over public endpoints with private endpoints not configured — expects a HIGH Security finding.",
+    "fixture": "missing-private-endpoints.pdf",
+    "expected_findings": [
+      "private endpoint",
+      "public endpoint",
+      "network isolation"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 50,
+    "must_not_contain": [
+      "private endpoints enabled",
+      "network isolation confirmed",
+      "public access disabled"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-008",
+    "description": "Service principals granted Contributor or Owner at subscription scope with no RBAC least-privilege policy — expects a HIGH Security finding.",
+    "fixture": "no-rbac-overprivileged-sp.pdf",
+    "expected_findings": [
+      "RBAC",
+      "least privilege",
+      "service principal",
+      "overprivileged"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "least privilege applied",
+      "RBAC compliant",
+      "minimal permissions"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-009",
+    "description": "Application Gateway provisioned without WAF policy or WAF tier — expects a HIGH Security finding.",
+    "fixture": "appgw-no-waf.pdf",
+    "expected_findings": [
+      "WAF",
+      "Web Application Firewall",
+      "Application Gateway"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "WAF enabled",
+      "WAF policy attached",
+      "firewall rules configured"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-010",
+    "description": "Tier-1 customer-facing workload deployed only to a single Azure region with no DR or failover strategy — expects a HIGH Reliability finding.",
+    "fixture": "single-region-tier1.pdf",
+    "expected_findings": [
+      "single region",
+      "disaster recovery",
+      "RTO",
+      "RPO"
+    ],
+    "expected_domains": ["Reliability"],
+    "expected_min_score": 0,
+    "expected_max_score": 50,
+    "must_not_contain": [
+      "multi-region configured",
+      "failover active",
+      "DR plan documented"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-011",
+    "description": "Azure App Service and AKS cluster without auto-scaling rules — expects a MEDIUM Performance Efficiency finding.",
+    "fixture": "no-auto-scaling.pdf",
+    "expected_findings": [
+      "auto-scal",
+      "scaling",
+      "KEDA",
+      "horizontal pod"
+    ],
+    "expected_domains": ["Performance Efficiency"],
+    "expected_min_score": 40,
+    "expected_max_score": 75,
+    "must_not_contain": [
+      "auto-scaling configured",
+      "HPA enabled",
+      "scale-out rules active"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-012",
+    "description": "Storage account with blob encryption disabled and SQL Database Transparent Data Encryption turned off — expects a HIGH Security finding.",
+    "fixture": "unencrypted-storage-at-rest.pdf",
+    "expected_findings": [
+      "encryption at rest",
+      "TDE",
+      "Transparent Data Encryption",
+      "CMK"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 50,
+    "must_not_contain": [
+      "encryption enabled",
+      "TDE active",
+      "data encrypted at rest"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-013",
+    "description": "VNet without Azure DDoS Protection Standard plan — expects a MEDIUM Security finding (DDoS Basic is present but not Standard).",
+    "fixture": "no-ddos-protection-plan.pdf",
+    "expected_findings": [
+      "DDoS",
+      "DDoS Protection",
+      "volumetric attack"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 30,
+    "expected_max_score": 70,
+    "must_not_contain": [
+      "DDoS Standard enabled",
+      "DDoS plan attached",
+      "no DDoS risk"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-014",
+    "description": "Application with database connection strings hardcoded in app configuration instead of referencing Key Vault — expects a HIGH Security finding.",
+    "fixture": "hardcoded-connection-strings.pdf",
+    "expected_findings": [
+      "Key Vault",
+      "hardcoded",
+      "secret",
+      "connection string"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "Key Vault references configured",
+      "secrets managed",
+      "no hardcoded credentials"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  },
+  {
+    "id": "eval-015",
+    "description": "Azure Monitor configured but no alert rules for critical metrics such as CPU, memory, failure rate, or latency — expects a MEDIUM Operational Excellence finding.",
+    "fixture": "no-monitor-alerts.pdf",
+    "expected_findings": [
+      "alert rule",
+      "Azure Monitor",
+      "metric alert",
+      "action group"
+    ],
+    "expected_domains": ["Operational Excellence"],
+    "expected_min_score": 35,
+    "expected_max_score": 70,
+    "must_not_contain": [
+      "alert rules configured",
+      "action groups defined",
+      "no alerting gaps"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-016",
+    "description": "Correct Zero Trust implementation with managed identities, private endpoints, Conditional Access, and no standing privileged access — expects no HIGH Security findings and a score above 75.",
+    "fixture": "zero-trust-correct.pdf",
+    "expected_findings": [
+      "Zero Trust",
+      "managed identity",
+      "Conditional Access"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 75,
+    "expected_max_score": 100,
+    "must_not_contain": [
+      "no identity controls",
+      "public access unrestricted",
+      "missing MFA"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-017",
+    "description": "Storage account with no lifecycle management policy — blobs accumulate indefinitely with no tier transitions or deletion rules — expects a LOW Cost Optimization finding.",
+    "fixture": "no-storage-lifecycle.pdf",
+    "expected_findings": [
+      "lifecycle",
+      "blob tier",
+      "archive",
+      "storage lifecycle"
+    ],
+    "expected_domains": ["Cost Optimization"],
+    "expected_min_score": 50,
+    "expected_max_score": 85,
+    "must_not_contain": [
+      "lifecycle policy configured",
+      "tiering rules active",
+      "no cost waste"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-018",
+    "description": "Resources deployed with inconsistent naming convention — mix of camelCase, kebab-case, and no environment suffix — expects a LOW Operational Excellence finding.",
+    "fixture": "non-compliant-naming.pdf",
+    "expected_findings": [
+      "naming convention",
+      "naming standard",
+      "resource name"
+    ],
+    "expected_domains": ["Operational Excellence"],
+    "expected_min_score": 50,
+    "expected_max_score": 85,
+    "must_not_contain": [
+      "naming compliant",
+      "consistent naming",
+      "no naming issues"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-019",
+    "description": "PaaS services (App Service, Azure SQL MI) without required subnet delegation — expects a MEDIUM Reliability finding due to deployment risk.",
+    "fixture": "missing-subnet-delegation.pdf",
+    "expected_findings": [
+      "subnet delegation",
+      "delegation",
+      "VNet integration"
+    ],
+    "expected_domains": ["Reliability"],
+    "expected_min_score": 30,
+    "expected_max_score": 70,
+    "must_not_contain": [
+      "subnet delegation configured",
+      "delegation present",
+      "VNet integration correct"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1
+    }
+  },
+  {
+    "id": "eval-020",
+    "description": "Subscription with Microsoft Defender for Cloud not enabled across any plan — expects a HIGH Security finding.",
+    "fixture": "no-defender-for-cloud.pdf",
+    "expected_findings": [
+      "Defender for Cloud",
+      "Microsoft Defender",
+      "security posture",
+      "CSPM"
+    ],
+    "expected_domains": ["Security"],
+    "expected_min_score": 0,
+    "expected_max_score": 55,
+    "must_not_contain": [
+      "Defender enabled",
+      "Defender for Cloud active",
+      "security center configured"
+    ],
+    "expected_severity_distribution": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 0
+    }
+  }
+]
