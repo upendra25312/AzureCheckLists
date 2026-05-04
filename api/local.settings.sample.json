@@ -34,6 +34,8 @@
     "AZURE_SEARCH_INDEX_NAME": "arb-documents",
     "AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT": "",
     "AZURE_DOCUMENT_INTELLIGENCE_KEY": "",
+    "AZURE_VISION_ENDPOINT": "",
+    "AZURE_VISION_KEY": "",
     "ADMIN_ALLOWED_RESOURCE_GROUP": "Azure-Review-Checklists-RG",
     "ADMIN_STATIC_WEB_APP_NAME": "azure-review-checklists",
     "ADMIN_FUNCTION_APP_NAME": "azure-review-checklists-api",

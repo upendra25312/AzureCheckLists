@@ -20,6 +20,11 @@ const {
   extractDocumentText
 } = require("./arb-document-intelligence");
 const {
+  getVisionServiceConfiguration,
+  supportsVisionExtraction,
+  extractTextWithVision
+} = require("./arb-vision-service");
+const {
   ARB_REVIEW_TABLE_NAME,
   encodeTableKey,
   getTableClient
@@ -2115,11 +2120,14 @@ async function startArbExtraction(principal, reviewId) {
     }
 
     // ── Azure AI Document Intelligence (PDF, DOCX, PPTX, DOC, PPT) ─────────
+    // Fallback: when DI is unavailable or returns no text, Azure Vision Service
+    // OCR is attempted for PDF and image formats before marking Limited Evidence.
     if (supportsDocumentIntelligenceExtraction(file.fileName)) {
       const diConfig = getDocumentIntelligenceConfiguration();
+      const visionConfig = getVisionServiceConfiguration();
+      const canUseVisionFallback = visionConfig.configured && supportsVisionExtraction(file.fileName);
 
-      if (!diConfig.configured) {
-        // DI not configured — mark as Limited Evidence with a helpful message
+      if (!diConfig.configured && !canUseVisionFallback) {
         nextFiles.push({
           ...file,
           extractionStatus: "Limited Evidence",
@@ -2143,15 +2151,29 @@ async function startArbExtraction(principal, reviewId) {
           continue;
         }
 
-        const text = await extractDocumentText(buffer, file.contentType, file.fileName);
+        let text = null;
+        let extractionSource = "Document Intelligence";
+
+        if (diConfig.configured) {
+          text = await extractDocumentText(buffer, file.contentType, file.fileName);
+        }
+
+        // Vision Service OCR fallback — used when DI is not configured or returned no text.
+        // Only applies to formats Vision Read API accepts (PDF, JPEG, PNG, TIFF, BMP, GIF).
+        if ((!text || !text.trim()) && canUseVisionFallback) {
+          text = await extractTextWithVision(buffer, file.contentType, file.fileName);
+          extractionSource = "Azure Vision Service (OCR fallback)";
+        }
 
         if (!text || !text.trim()) {
           nextFiles.push({
             ...file,
             extractionStatus: "Failed",
-            extractionError: "Azure AI Document Intelligence returned no text for this document."
+            extractionError: diConfig.configured
+              ? "Azure AI Document Intelligence returned no text for this document."
+              : "Document Intelligence is not configured and Azure Vision Service OCR returned no text."
           });
-          extractionErrors.push(`${file.fileName}: Document Intelligence returned no text.`);
+          extractionErrors.push(`${file.fileName}: ${extractionSource} returned no text.`);
           continue;
         }
 

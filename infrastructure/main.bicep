@@ -8,6 +8,7 @@ param functionAppName string = '${appName}-api-${uniqueString(resourceGroup().id
 param storageAccountName string = '${appName}storage${uniqueString(resourceGroup().id)}'
 param searchServiceName string = '${appName}-search-${uniqueString(resourceGroup().id)}'
 param keyVaultName string = '${appName}-kv-${uniqueString(resourceGroup().id)}'
+param visionServiceName string = '${appName}-vision-${uniqueString(resourceGroup().id)}'
 
 @minLength(3)
 @maxLength(24)
@@ -140,6 +141,22 @@ resource searchIndex 'Microsoft.Search/searchServices/indexes@2023-11-01' = {
   }
 }
 
+// Azure Computer Vision (OCR fallback for DI pipeline)
+resource visionService 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
+  name: visionServiceName
+  location: location
+  kind: 'ComputerVision'
+  sku: {
+    name: 'S1'
+  }
+  properties: {
+    publicNetworkAccess: 'Enabled'
+    networkAcls: {
+      defaultAction: 'Allow'
+    }
+  }
+}
+
 // Key Vault
 resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: keyVaultName
@@ -243,6 +260,14 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
           name: 'KEY_VAULT_ENDPOINT'
           value: keyVault.properties.vaultUri
         }
+        {
+          name: 'AZURE_VISION_ENDPOINT'
+          value: visionService.properties.endpoint
+        }
+        {
+          name: 'AZURE_VISION_KEY'
+          value: visionService.listKeys().key1
+        }
       ]
       linuxFxVersion: 'node|${functionNodeVersion}'
       http20Enabled: true
@@ -264,3 +289,5 @@ output searchServiceName string = searchService.name
 output searchServiceEndpoint string = 'https://${searchServiceName}.search.windows.net'
 output keyVaultUri string = keyVault.properties.vaultUri
 output functionAppPrincipalId string = functionApp.identity.principalId
+output visionServiceEndpoint string = visionService.properties.endpoint
+output visionServiceName string = visionService.name
