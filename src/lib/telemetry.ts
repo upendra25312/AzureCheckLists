@@ -30,7 +30,7 @@ function getAppInsights(): ApplicationInsights | null {
 }
 
 export type ArbEvent =
-  | { name: "arb_review_started"; properties?: { projectName?: string; customerName?: string } }
+  | { name: "arb_review_started"; properties?: Record<string, string | undefined> }
   | { name: "arb_document_uploaded"; properties?: { reviewId?: string; fileCount?: string; totalSizeKb?: string } }
   | { name: "arb_extraction_completed"; properties?: { reviewId?: string; state?: string; evidenceReadiness?: string } }
   | { name: "arb_findings_generated"; properties?: { reviewId?: string; findingCount?: string; scorecardScore?: string } }

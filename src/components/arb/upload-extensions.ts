@@ -12,3 +12,19 @@ export const SUPPORTED_ARB_UPLOAD_EXTENSIONS = [
   ".ipynb",
   ".zip", ".7z", ".tar", ".tgz"
 ] as const;
+
+export const SUPPORTED_ARB_ANALYZE_EXTENSIONS = [
+  ".pdf",
+  ".docx",
+  ".pptx",
+  ".xlsx",
+  ".txt",
+  ".html",
+  ".htm",
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".bmp",
+  ".tif",
+  ".tiff",
+] as const;

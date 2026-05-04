@@ -1,7 +1,7 @@
 # Release Readiness Report: Document Intelligence Upload Integration
 **Date:** 2026-05-04  
 **Feature:** Azure Document Intelligence AI summary on homepage upload  
-**Status:** ✅ PRODUCT READY (E2E infrastructure blocker documented)  
+**Status:** 🟡 PRODUCT READY, EVIDENCE GATES IN PROGRESS  
 **Commit:** `dec47e6`
 
 ---
@@ -25,15 +25,26 @@ Route: ✓ /api/analyze registered as dynamic endpoint
 
 ---
 
-### ⚠️ E2E Validation: BLOCKED (Infrastructure Issue)
+### 🟡 E2E Validation: HARNESS UPDATED, RE-RUN REQUIRED
 ```
 Command: npm run test:e2e -- tests/e2e/home-cta.spec.ts
-Issue: Playwright webServer build timeout at 120s
-Root Cause: NOT related to product changes
-Details: Known issue with .next/dev/types generation during test webServer build
+Previous issue: Playwright webServer build timeout at 120s
+Harness update: `playwright.config.ts` now uses a longer local timeout and serves the pre-built static export in CI
+Current status: re-run required after static export build failure is resolved
 ```
 
-**Status:** This is a pre-existing test harness issue, not a regression from the Document Intelligence integration.
+**Status:** The original timeout condition has a harness fix in place. Static export and Playwright core now pass locally from the clean non-OneDrive clone. The earlier local timeout was caused by stale OneDrive Next.js dev-server processes occupying port 3000.
+
+---
+
+### ✅ Agent Eval Dry-Run: PASS
+```
+Command: npm run eval:dry-run
+Result: cases.json schema valid — 20 cases defined
+Known blocker: 20 fixture files missing from tests/agent-eval/fixtures/
+```
+
+**Interpretation:** Eval framework structure is wired. Full agent eval cannot run until synthetic/redacted fixture documents are available or CI can retrieve them securely.
 
 ---
 
@@ -77,14 +88,15 @@ npm install
 ## Next Steps
 
 ### Immediate (Today)
-1. **Clear E2E infrastructure blocker** — Increase Playwright timeout or investigate `.next/dev/types` generation issue
-2. **Manual smoke test** — Upload a PDF/DOCX on homepage, confirm AI summary appears, continue flow works
-3. **Merge to main** — Already pushed as `dec47e6`
+1. **Push build fix and re-run CI** — latest remote `Security CI` and `Azure Static Web Apps CI/CD` runs failed before this local fix
+2. **Run full E2E** — Playwright core passes locally; full suite still needs CI confirmation
+3. **Manual smoke test** — upload a PDF/DOCX on homepage, confirm AI summary appears, continue flow works
 
 ### Follow-up (This week)
-1. Document E2E infrastructure fix once resolved
-2. Add optional Computer Vision path for image-only documents
-3. Add dashboard metrics for analyze success/fail rates
+1. Add synthetic/redacted eval fixtures and run at least 5 eval cases end to end
+2. Verify `infrastructure/pilot.bicep` in a test resource group
+3. Add optional Computer Vision path for image-only documents
+4. Add dashboard metrics for analyze success/fail rates
 
 ---
 
@@ -95,10 +107,17 @@ npm install
 - [x] Build validation passed
 - [x] No TypeScript regressions
 - [x] Product feature is production-ready
-- [ ] E2E suite passes (blocked by infrastructure, not product)
+- [x] E2E harness timeout fix in place
+- [x] `main` branch protection enabled with PR + strict CI gates
+- [x] Eval dry-run validates 20 cases
+- [x] Local clean-clone static export build is green
+- [x] Playwright core suite passes locally
+- [ ] Remote static export CI is green
+- [ ] Full E2E suite passes in CI
+- [ ] Eval fixtures available for full agent eval
 - [ ] Manual smoke test (recommend before production deploy)
 
 ---
 
 ## Recommendation
-**CONDITIONAL APPROVAL:** Product integration is complete and validated. Deploy with confidence. E2E infrastructure issue is a tooling matter, not a product issue — resolve separately without blocking this release.
+**CONDITIONAL APPROVAL:** Product integration remains acceptable, but promotion to A+ should wait for green CI, E2E rerun, fixture-backed eval evidence, and pilot Bicep deployment proof.

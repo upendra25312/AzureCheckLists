@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ExplorerAuthCta from "./ExplorerAuthCta";
 import { ExplorerClient } from "@/components/explorer-client";
 import { readSummary } from "@/lib/catalog";
 
@@ -34,6 +35,7 @@ export default async function ExplorerPage() {
             <Link href="/services" className="ghost-button">
               Browse services
             </Link>
+            <ExplorerAuthCta />
           </div>
         </div>
       </section>

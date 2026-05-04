@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   icons: {
-    icon: "/logo.png"
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/logo.png", sizes: "any" }
+    ],
+    apple: "/favicon-32.png"
   },
   openGraph: {
     type: "website",
@@ -43,6 +47,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Preload the header logo (LCP candidate on every page) */}
+        <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
+      </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>

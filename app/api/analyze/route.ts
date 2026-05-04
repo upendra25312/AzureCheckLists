@@ -3,26 +3,34 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
 const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
 
-const ALLOWED_MIME_TYPES = new Set([
+const ANALYZE_SUPPORTED_MIME_TYPES = new Set([
   "application/pdf",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "application/vnd.ms-powerpoint",
-  "application/msword",
   "image/jpeg",
   "image/png",
-  "image/gif",
   "image/tiff",
   "image/bmp",
   "image/heif",
   "text/plain",
   "text/html",
-  "application/zip",
-  "application/x-zip-compressed",
 ]);
+
+const LEGACY_POWERPOINT_MIME_TYPES = new Set([
+  "application/vnd.ms-powerpoint",
+  "application/mspowerpoint",
+  "application/powerpoint",
+]);
+
+function getFileExtension(fileName: string): string {
+  const dotIndex = fileName.lastIndexOf(".");
+  return dotIndex >= 0 ? fileName.slice(dotIndex).toLowerCase() : "";
+}
 
 function buildSummary(text: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
@@ -50,6 +58,19 @@ export async function POST(request: Request) {
     );
   }
 
+  const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip) ?? { count: 0, resetAt: now + 60_000 };
+  if (now > entry.resetAt) { entry.count = 0; entry.resetAt = now + 60_000; }
+  entry.count++;
+  rateLimitMap.set(ip, entry);
+  if (entry.count > 5) {
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((entry.resetAt - now) / 1000)) } },
+    );
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get("file");
@@ -65,9 +86,18 @@ export async function POST(request: Request) {
       );
     }
 
-    if (file.type && !ALLOWED_MIME_TYPES.has(file.type)) {
+    const fileExtension = getFileExtension(file.name);
+
+    if (fileExtension === ".ppt" || LEGACY_POWERPOINT_MIME_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: `Unsupported file type: ${file.type}. Please upload a PDF, Office document, or image.` },
+        { error: "Legacy .ppt files are not supported for AI summary extraction. Convert the deck to .pptx and try again." },
+        { status: 415 },
+      );
+    }
+
+    if (file.type && !ANALYZE_SUPPORTED_MIME_TYPES.has(file.type)) {
+      return NextResponse.json(
+        { error: `Unsupported file type: ${file.type}. Please upload a PDF, DOCX, PPTX, XLSX, text file, HTML file, or supported image.` },
         { status: 415 },
       );
     }
