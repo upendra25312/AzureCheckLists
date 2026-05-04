@@ -39,8 +39,12 @@ export default function HomeClientSection() {
   const { principal, resolved, signedIn } = useAuthSession();
   const [latestReview, setLatestReview] = useState<ArbReviewSummary | null>(null);
   const [dropActive, setDropActive] = useState(false);
+  const [analyzing, setAnalyzing] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [analysisSummary, setAnalysisSummary] = useState<string | null>(null);
+  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const getStartedHref = signedIn ? "/arb" : buildPrimaryLoginUrl("/arb");
 
@@ -69,14 +73,49 @@ export default function HomeClientSection() {
     return () => { active = false; };
   }, [principal, resolved]);
 
+  async function analyzeForSummary(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      body: formData,
+    });
+
+    const payload = (await response.json().catch(() => ({}))) as { summary?: string; error?: string };
+    if (!response.ok) {
+      throw new Error(payload.error || "AI analysis failed. Please try again.");
+    }
+    return (payload.summary || "").trim();
+  }
+
   async function handleFiles(fileList: FileList | null) {
     if (!fileList || fileList.length === 0) return;
+    const selectedFiles = Array.from(fileList);
+    try {
+      setAnalyzing(true);
+      setUploadError(null);
+      setAnalysisError(null);
+      setAnalysisSummary(null);
+      setPendingFiles(selectedFiles);
+
+      const summary = await analyzeForSummary(selectedFiles[0]);
+      setAnalysisSummary(summary || "No readable text was found in the uploaded file.");
+    } catch (err) {
+      setAnalysisError(err instanceof Error ? err.message : "AI analysis failed — please try again.");
+    } finally {
+      setAnalyzing(false);
+    }
+  }
+
+  async function continueWithUpload() {
+    if (pendingFiles.length === 0) return;
     try {
       setUploading(true);
       setUploadError(null);
-      const firstName = fileList[0].name.replace(/\.[^.]+$/, "").slice(0, 80);
+      const firstName = pendingFiles[0].name.replace(/\.[^.]+$/, "").slice(0, 80);
       const review = await createArbReview({ projectName: firstName || "Architecture Review", customerName: "" });
-      await uploadArbFiles({ reviewId: review.reviewId, files: Array.from(fileList) });
+      await uploadArbFiles({ reviewId: review.reviewId, files: pendingFiles });
       window.location.href = getArbStepHref(review.reviewId, "upload", "upload-documents");
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : "Upload failed — please try again.");
@@ -150,6 +189,12 @@ export default function HomeClientSection() {
                 <p className="hero-upload-title">Creating review and uploading…</p>
                 <p className="hero-upload-sub">Taking you to the analysis workspace automatically.</p>
               </>
+            ) : analyzing ? (
+              <>
+                <span className="hero-upload-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5"/><path d="M8 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span>
+                <p className="hero-upload-title">Analyzing document with Azure AI…</p>
+                <p className="hero-upload-sub">Generating an extraction summary before creating your review.</p>
+              </>
             ) : (
               <>
                 <span className="hero-upload-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 4a2 2 0 0 1 2-2h8.586a1 1 0 0 1 .707.293l4.414 4.414a1 1 0 0 1 .293.707V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4Z" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M14 2v5h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M9 15l3-3 3 3M12 12v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
@@ -159,6 +204,21 @@ export default function HomeClientSection() {
                   <br />
                   <span className="arb-upload-helper-text">PDF · DOCX · PPTX · XLSX · Images · IaC · Notebooks · Archives</span>
                 </p>
+                {analysisError && <p className="arb-upload-error">{analysisError}</p>}
+                {analysisSummary && (
+                  <div style={{ marginTop: 16 }}>
+                    <p className="hero-upload-title" style={{ marginBottom: 8 }}>AI summary</p>
+                    <p className="hero-upload-sub" style={{ marginBottom: 12 }}>{analysisSummary}</p>
+                    <button
+                      type="button"
+                      className="impact-btn impact-btn-primary"
+                      onClick={() => { void continueWithUpload(); }}
+                      disabled={uploading || pendingFiles.length === 0}
+                    >
+                      Continue with review
+                    </button>
+                  </div>
+                )}
                 {uploadError && <p className="arb-upload-error">{uploadError}</p>}
               </>
             )}

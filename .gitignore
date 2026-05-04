@@ -43,3 +43,6 @@ local-azure-exports/
 
 # Azure Functions local settings (may contain secrets)
 api/local.settings.json
+
+# Next.js local secrets
+.env.local

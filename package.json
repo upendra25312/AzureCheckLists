@@ -21,6 +21,7 @@
     "test:e2e:admin-copilot": "playwright test tests/e2e/admin-copilot.spec.ts --workers=1 --reporter=line"
   },
   "dependencies": {
+    "@azure/ai-form-recognizer": "^5.1.0",
     "next": "^16.2.4",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
