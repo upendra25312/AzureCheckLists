@@ -105,20 +105,13 @@ export default function HomeClientSection() {
         {/* ARB definition — for first-time visitors */}
         <p className="hero-arb-definition">
           <span className="hero-arb-pill">ARB</span>
-          The <strong>Architecture Review Board</strong> is the governance checkpoint that validates
-          cloud designs against security, reliability, cost, and compliance standards — before
-          a solution goes into production.
+          The governance checkpoint that validates cloud designs against security, reliability,
+          cost, and compliance — before a solution goes to production.
         </p>
 
         {/* Tagline */}
         <p className="hero-tagline">
           Evidence-grounded &nbsp;·&nbsp; Human-led decisions &nbsp;·&nbsp; Board-ready output
-        </p>
-
-        {/* Description */}
-        <p className="impact-subline">
-          Upload your design pack and receive scored, evidence-linked findings grounded in the
-          Azure Well-Architected Framework — ready for your reviewer to approve and present to the board.
         </p>
 
         {/* CTA row */}
