@@ -9959,6 +9959,12 @@ button.chip:disabled:hover {
   text-align: center;
 }
 
+.hero-upload-cta {
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
 .impact-auth-loading {
   font-size: 0.875rem;
   color: #6B7280;
@@ -10807,7 +10813,7 @@ button.chip:disabled:hover {
 .impact-section-hero .impact-subline   { animation: heroSlideIn 0.5s ease both; animation-delay: 0.17s; }
 .impact-section-hero .hero-cta-row     { animation: heroSlideIn 0.5s ease both; animation-delay: 0.21s; }
 .impact-section-hero .hero-framework-badges { animation: heroSlideIn 0.5s ease both; animation-delay: 0.25s; }
-.impact-section-hero .hero-upload-zone { animation: heroSlideIn 0.5s ease both; animation-delay: 0.29s; }
+.impact-section-hero .hero-upload-zone { animation: none; }
 .impact-section-hero .hero-continue-card { animation: heroSlideIn 0.5s ease both; animation-delay: 0.33s; }
 
 /* ══════════════════════════════════════════════════════════════════

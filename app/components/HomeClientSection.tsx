@@ -49,6 +49,14 @@ export default function HomeClientSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pageViewTrackedRef = useRef(false);
   const getStartedHref = signedIn ? "/arb" : buildPrimaryLoginUrl("/arb");
+  const canUpload = resolved && signedIn;
+  const uploadZoneClassName = [
+    "hero-upload-zone",
+    !resolved ? "hero-upload-zone--loading" : "",
+    resolved && !signedIn ? "hero-upload-zone--signin" : "",
+    dropActive ? "hero-upload-zone--active" : "",
+    uploading ? "hero-upload-zone--uploading" : "",
+  ].filter(Boolean).join(" ");
 
   useEffect(() => {
     let active = true;
@@ -162,15 +170,39 @@ export default function HomeClientSection() {
           ))}
         </div>
 
-        {/* Upload zone — signed-in users */}
-        {resolved && signedIn && (
-          <div
-            className={`hero-upload-zone${dropActive ? " hero-upload-zone--active" : ""}${uploading ? " hero-upload-zone--uploading" : ""}`}
-            onDragOver={(e) => { e.preventDefault(); setDropActive(true); }}
-            onDragLeave={() => setDropActive(false)}
-            onDrop={(e) => { e.preventDefault(); setDropActive(false); void handleFiles(e.dataTransfer.files); }}
-            aria-label="Upload architecture documents"
-          >
+        {/* Upload zone */}
+        <div
+          className={uploadZoneClassName}
+          onDragOver={(e) => {
+            if (!canUpload || uploading || analyzing) return;
+            e.preventDefault();
+            setDropActive(true);
+          }}
+          onDragLeave={() => setDropActive(false)}
+          onDrop={(e) => {
+            if (!canUpload || uploading || analyzing) return;
+            e.preventDefault();
+            setDropActive(false);
+            void handleFiles(e.dataTransfer.files);
+          }}
+          aria-busy={!resolved || uploading || analyzing}
+          aria-label={canUpload ? "Upload architecture documents" : "Architecture document upload"}
+        >
+          {!resolved ? (
+            <>
+              <span className="hero-upload-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5"/><path d="M8 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span>
+              <p className="hero-upload-title">Preparing secure upload…</p>
+              <p className="hero-upload-sub">Checking your session before document intake opens.</p>
+            </>
+          ) : !signedIn ? (
+            <>
+              <span className="hero-upload-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6.5v5.25c0 4.25 3.35 8.2 8 9.25 4.65-1.05 8-5 8-9.25V6.5L12 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+              <p className="hero-upload-title">Sign in to upload architecture docs</p>
+              <p className="hero-upload-sub">Secure upload, extraction, findings, and board exports require a signed-in workspace.</p>
+              <a href={getStartedHref} className="impact-btn impact-btn-primary hero-upload-cta">Sign in to upload</a>
+            </>
+          ) : (
+            <>
             <label htmlFor="file-upload" className="arb-upload-label">
               <span className="arb-upload-icon">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4a2 2 0 0 1 2-2h4.586a1 1 0 0 1 .707.293l4.414 4.414a1 1 0 0 1 .293.707V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4Z" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M10 2v5h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 13l2-2 2 2M10 11v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -222,8 +254,9 @@ export default function HomeClientSection() {
                 {uploadError && <p className="arb-upload-error">{uploadError}</p>}
               </>
             )}
-          </div>
-        )}
+            </>
+          )}
+        </div>
 
         {/* Guest explainer - unauthenticated visitors */}
         {resolved && !signedIn && (
