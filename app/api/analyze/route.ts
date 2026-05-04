@@ -3,6 +3,26 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
+
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/msword",
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/tiff",
+  "image/bmp",
+  "image/heif",
+  "text/plain",
+  "text/html",
+  "application/zip",
+  "application/x-zip-compressed",
+]);
+
 function buildSummary(text: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return "No readable text was extracted from the file.";
@@ -35,6 +55,20 @@ export async function POST(request: Request) {
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Please upload a file." }, { status: 400 });
+    }
+
+    if (file.size > MAX_FILE_BYTES) {
+      return NextResponse.json(
+        { error: `File too large. Maximum allowed size is 50 MB. Received: ${(file.size / 1024 / 1024).toFixed(1)} MB.` },
+        { status: 413 },
+      );
+    }
+
+    if (file.type && !ALLOWED_MIME_TYPES.has(file.type)) {
+      return NextResponse.json(
+        { error: `Unsupported file type: ${file.type}. Please upload a PDF, Office document, or image.` },
+        { status: 415 },
+      );
     }
 
     const bytes = new Uint8Array(await file.arrayBuffer());

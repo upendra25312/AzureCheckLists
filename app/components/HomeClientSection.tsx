@@ -7,6 +7,7 @@ import { getArbStepHref } from "@/arb/routes";
 import type { ArbReviewSummary } from "@/arb/types";
 import { SUPPORTED_ARB_UPLOAD_EXTENSIONS } from "@/components/arb/upload-extensions";
 import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
+import { trackArbEvent } from "@/lib/telemetry";
 
 function getActiveStep(review: ArbReviewSummary): number {
   const s = review.workflowState;
@@ -98,6 +99,7 @@ export default function HomeClientSection() {
       setAnalysisError(null);
       setAnalysisSummary(null);
       setPendingFiles(selectedFiles);
+      trackArbEvent({ name: "arb_review_started", properties: { fileCount: String(selectedFiles.length), fileName: selectedFiles[0]?.name ?? "" } });
 
       const summary = await analyzeForSummary(selectedFiles[0]);
       setAnalysisSummary(summary || "No readable text was found in the uploaded file.");

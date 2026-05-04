@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { AuthSessionProvider } from "@/components/auth-session-provider";
 import { AuthStatusChip } from "@/components/auth-status-chip";
+import { TelemetryInit } from "@/components/telemetry-init";
 import { SITE_NAME } from "@/lib/site";
 
 type NavItem = {
@@ -48,6 +49,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthSessionProvider>
+      <TelemetryInit />
       <div className={`page-shell${isHome ? " page-shell-home" : ""}`}>
         <header className="topbar">
           <div className="topbar-inner">
