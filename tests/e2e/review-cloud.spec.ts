@@ -386,7 +386,7 @@ test.describe("cloud-backed project review flows", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Create or activate the project review that should receive notes."
+        name: "Set up the review basics before you scope services."
       })
     ).toBeVisible({ timeout: 15000 });
     await page.getByRole("textbox", { name: "Project review name" }).fill("Starter bundle test review");
