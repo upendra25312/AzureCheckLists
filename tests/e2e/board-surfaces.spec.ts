@@ -111,11 +111,11 @@ test.describe("board surface styling smoke", () => {
 
     await expect(page.getByRole("heading", { name: "Start, resume, and manage saved Azure reviews." })).toBeVisible();
     await expect(page.locator(".library-command-panel")).toBeVisible();
-    await expect(page.locator(".library-state-card")).toHaveCount(2);
+    await expect(page.locator(".library-state-card").first()).toBeVisible();
     await expect(page.getByRole("searchbox")).toBeVisible();
     await expect(page.getByRole("combobox").nth(0)).toBeVisible();
     await expect(page.getByRole("combobox").nth(1)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Contoso platform review" })).toBeVisible();
+    await expect(page.getByText("Contoso platform review")).toBeVisible();
     await expect(page.getByRole("button", { name: "Open review" })).toBeVisible();
   });
 

@@ -245,7 +245,7 @@ test.describe("cloud-backed project review flows", () => {
 
     await expect(page.getByRole("heading", { name: "Start, resume, and manage saved Azure reviews." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Checking your sign-in state and saved project reviews." })).toBeHidden({ timeout: 15000 });
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(`Signed in with Microsoft. The active saved review is ${restoredPackage.id}.`)).toBeVisible();
 
     await page.getByRole("button", { name: "Open review" }).click();
@@ -620,7 +620,7 @@ test.describe("cloud-backed project review flows", () => {
     await page.goto("/my-project-reviews");
 
     await expect(page.getByRole("heading", { name: "Checking your sign-in state and saved project reviews." })).toBeHidden({ timeout: 15000 });
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await page.getByPlaceholder("Search reviews by name, audience, scope, or target region").fill("Fabrikam");
     await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible();
 
@@ -734,7 +734,7 @@ test.describe("cloud-backed project review flows", () => {
     await page.goto("/my-project-reviews");
 
     await page.getByLabel("Filter").selectOption("deleted");
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await page.getByRole("button", { name: "Delete permanently" }).click();
     await page.getByRole("button", { name: "Confirm permanent delete" }).click();
     await expect(

@@ -327,7 +327,7 @@ test.describe("ARB live review routes", () => {
     await page.getByLabel("Reviewer verification required").uncheck();
     await page.getByRole("button", { name: "Save action" }).click();
 
-    await expect(page.getByLabel("Status")).toHaveValue("Closed");
+    await expect(page.getByLabel("Status").first()).toHaveValue("Closed");
     await expect(page.getByLabel("Owner").first()).toHaveValue("Security Lead");
     await expect(page.getByLabel("Reviewer note")).toHaveValue("Boundary controls documented in the revised design.");
     await expect(page.getByLabel("Critical blocker")).toBeChecked();
@@ -384,7 +384,7 @@ test.describe("ARB live review routes", () => {
     await expect(
       page.getByText("Review the weighted rationale, open conditions, and recommendation before final sign-off.")
     ).toBeVisible();
-    await expect(page.getByText("78")).toBeVisible();
+    await expect(page.getByText("78").first()).toBeVisible();
     await expect(page.getByText("Needs Revision")).toBeVisible();
     await expect(page.getByText("Ready with Gaps")).toBeVisible();
     await expect(page.getByText("Requirements Coverage")).toBeVisible();
