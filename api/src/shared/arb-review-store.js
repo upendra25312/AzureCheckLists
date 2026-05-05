@@ -29,6 +29,7 @@ const {
   encodeTableKey,
   getTableClient
 } = require("./table-storage");
+const { checkAndReserveQuota } = require("./arb-extraction-quota");
 
 const SUMMARY_ROW_KEY = "SUMMARY";
 const FINDINGS_ROW_KEY = "FINDINGS";
@@ -2002,6 +2003,15 @@ async function startArbExtraction(principal, reviewId) {
 
   if (files.length === 0) {
     throw createHttpError(400, "Upload files before starting extraction.");
+  }
+
+  // STRIDE REC-07: reserve per-user hourly DI quota before the extraction loop.
+  // Only counts files that will actually hit Document Intelligence.
+  if (getDocumentIntelligenceConfiguration().configured) {
+    const diEligibleCount = files.filter(
+      (f) => supportsDocumentIntelligenceExtraction(f.fileName)
+    ).length;
+    await checkAndReserveQuota(principal, diEligibleCount);
   }
 
   const inputContainer = await getContainerClient(ARB_INPUT_CONTAINER_NAME);

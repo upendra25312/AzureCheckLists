@@ -79,6 +79,12 @@ resource exportsTable 'Microsoft.Storage/storageAccounts/tableServices/tables@20
   name: 'arbexports'
 }
 
+// STRIDE REC-07: per-user Document Intelligence hourly quota tracking
+resource diUsageTable 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-01-01' = {
+  parent: storageAccountTables
+  name: 'arbdiusage'
+}
+
 // Azure Search Service
 resource searchService 'Microsoft.Search/searchServices@2023-11-01' = {
   name: searchServiceName
