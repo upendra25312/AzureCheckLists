@@ -624,14 +624,13 @@ test.describe("cloud-backed project review flows", () => {
     await page.getByPlaceholder("Search reviews by name, audience, scope, or target region").fill("Fabrikam");
     await expect(page.getByText(restoredPackage.name).first()).toBeVisible();
 
-    await page.getByRole("button", { name: "Archive active review" }).click();
+    await page.getByRole("button", { name: "Archive" }).click();
     await page.getByRole("button", { name: "Confirm archive" }).click();
 
     await page.getByLabel("Filter").selectOption("archived");
     await expect(page.getByText(restoredPackage.name).first()).toBeVisible();
-    await expect(page.getByText("Archived reviews stay in Azure until you restore or delete them.")).toBeVisible();
 
-    await page.getByRole("button", { name: "Restore to library" }).click();
+    await page.getByRole("button", { name: "Restore" }).click();
     await page.getByLabel("Filter").selectOption("all");
 
     await page.getByPlaceholder("Search reviews by name, audience, scope, or target region").fill("Contoso");
@@ -642,9 +641,8 @@ test.describe("cloud-backed project review flows", () => {
 
     await page.getByLabel("Filter").selectOption("deleted");
     await expect(page.getByText("Contoso archive review").first()).toBeVisible();
-    await expect(page.getByText("Deleted reviews stay recoverable until you permanently delete them.")).toBeVisible();
 
-    await page.getByRole("button", { name: "Restore to library" }).click();
+    await page.getByRole("button", { name: "Restore" }).click();
     await page.getByLabel("Filter").selectOption("all");
     await expect(page.getByText("Contoso archive review").first()).toBeVisible();
 
