@@ -143,7 +143,7 @@ test.describe("ARB findings page crash fix", () => {
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
 
     // Findings should be rendered
-    await expect(page.getByText("No boundary control pattern documented")).toBeVisible();
+    await expect(page.getByText("No boundary control pattern documented").first()).toBeVisible();
 
     // No "Cannot read properties of undefined" errors
     expect(pageCrashed).toBe(false);
@@ -177,7 +177,7 @@ test.describe("ARB findings page crash fix", () => {
     await page.goto("/arb/demo-review/findings");
 
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
-    await expect(page.getByText("No boundary control pattern documented")).toBeVisible();
+    await expect(page.getByText("No boundary control pattern documented").first()).toBeVisible();
 
     // Missing evidence section should render
     await expect(page.getByText("No WAF or APIM configuration found")).toBeVisible();

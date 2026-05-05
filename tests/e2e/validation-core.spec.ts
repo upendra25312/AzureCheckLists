@@ -107,7 +107,7 @@ test.describe("core validation requirements", () => {
     await expect(navLinks.nth(1)).toHaveText("Service Explorer");
     await expect(navLinks.nth(2)).toHaveText("Demo");
 
-    await expect(page.getByText("Get Started")).toBeVisible();
+    await expect(page.getByText("Get Started", { exact: true })).toBeVisible();
   });
 
   test("service explorer uses Open service view for anonymous users", async ({ page }) => {

@@ -385,7 +385,7 @@ test.describe("ARB live review routes", () => {
       page.getByText("Review the weighted rationale, open conditions, and recommendation before final sign-off.")
     ).toBeVisible();
     await expect(page.getByText("78").first()).toBeVisible();
-    await expect(page.getByText("Needs Revision")).toBeVisible();
+    await expect(page.getByText("Needs Revision").first()).toBeVisible();
     await expect(page.getByText("Ready with Gaps")).toBeVisible();
     await expect(page.getByText("Requirements Coverage")).toBeVisible();
     await expect(page.getByText("80% (16/20)")).toBeVisible();
