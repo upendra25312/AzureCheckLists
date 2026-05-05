@@ -1,0 +1,37 @@
+# Copy this file to terraform.tfvars and fill in any values you want to override.
+# Values below match the existing Azure deployment — change only what differs.
+
+subscription_id     = "f609eb5b-df3e-4fab-9a1b-9a8fea2f157f"
+resource_group_name = "Azure-Review-Checklists-RG"
+location            = "centralus"
+foundry_location    = "swedencentral"
+environment         = "prod"
+
+storage_account_name  = "azreviewcheckapi01"
+input_container_name  = "arb-inputfiles"
+output_container_name = "arb-outputfiles"
+
+# STRIDE REC-02: retention period for WORM policy on export container
+export_immutability_days = 30
+
+function_app_name     = "azure-review-checklists-api"
+app_service_plan_name = "ASP-AzureReviewChecklistsRG-70d1"
+search_service_name   = "arb-review-search"
+
+vision_service_name          = "arb-vision-service"
+doc_intelligence_name        = "arb-document-intelligence"
+doc_intelligence_legacy_name = "arb-doc-intelligence"
+openai_account_name          = "azreviewchecklistsopenaicu01"
+
+foundry_hub_name     = "upend-mnkmx38y-swedencentral"
+foundry_project_name = "azure-review-checklists-admin"
+key_vault_name       = "arb-kv-checklists"   # Adjust if a KV already exists
+
+static_web_app_name = "azure-review-checklists"
+
+tags = {
+  environment = "prod"
+  application = "AzureReviewAssistant"
+  owner       = "CloudArchitectureTeam"
+  managed_by  = "terraform"
+}
