@@ -20,6 +20,12 @@ const SEVERITY_CLASS: Record<string, string> = {
   Low: styles.severityLow,
 };
 
+const CONFIDENCE_CLASS: Record<string, string> = {
+  High: styles.confidenceHigh,
+  Medium: styles.confidenceMedium,
+  Low: styles.confidenceLow,
+};
+
 export function FindingsListPanel({
   findings,
   selectedFindingId,
@@ -88,6 +94,11 @@ export function FindingsListPanel({
               <div className={styles.findingItemMeta}>
                 <span className={styles.domainTag}>{finding.domain}</span>
                 <span>{finding.status}</span>
+                {finding.confidence && (
+                  <span className={`${styles.confidenceBadge} ${CONFIDENCE_CLASS[finding.confidence] ?? ""}`}>
+                    {finding.confidence}
+                  </span>
+                )}
               </div>
             </div>
           );

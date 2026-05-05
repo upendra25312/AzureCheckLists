@@ -28,6 +28,20 @@ function toSeverityLevel(value: string | undefined): "High" | "Medium" | "Low" |
   return undefined;
 }
 
+const CONFIDENCE_CLASS: Record<string, string> = {
+  High: styles.confidenceHigh,
+  Medium: styles.confidenceMedium,
+  Low: styles.confidenceLow,
+};
+
+function isLowCoverage(finding: ArbFinding): boolean {
+  const thinEvidence =
+    (!finding.evidenceFound || finding.evidenceFound.length === 0) &&
+    finding.missingEvidence &&
+    finding.missingEvidence.length > 0;
+  return finding.confidence === "Low" || thinEvidence;
+}
+
 export function FindingDetailPanel({
   finding,
   action,
@@ -59,8 +73,20 @@ export function FindingDetailPanel({
           <SeverityBadge severity={toSeverityLevel(finding.severity)} />
           <span className={styles.domainTag}>{finding.domain}</span>
           <span className={styles.referenceRelevance}>{finding.findingType}</span>
+          {finding.confidence && (
+            <span className={`${styles.confidenceBadge} ${CONFIDENCE_CLASS[finding.confidence] ?? ""}`}>
+              {finding.confidence} confidence
+            </span>
+          )}
         </div>
       </div>
+
+      {/* Low-coverage warning */}
+      {isLowCoverage(finding) && (
+        <div className={styles.lowCoverageBanner} role="alert">
+          ⚠ This finding has thin evidence backing. Verify the assessment against uploaded documents before treating it as a hard blocker.
+        </div>
+      )}
 
       {/* Assessment Finding */}
       <section className={styles.detailSection}>
