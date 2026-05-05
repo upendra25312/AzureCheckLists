@@ -335,7 +335,6 @@ test.describe("cloud-backed project review flows", () => {
       restoredPackage.name,
       { timeout: 15000 }
     );
-    await page.getByRole("button", { name: "Show extra setup fields" }).click();
     await expect(page.getByRole("textbox", { name: "Architecture notes" })).toHaveValue(restoredPackage.businessScope);
     await expect(page.getByText(`Loaded "${restoredPackage.name}" from Azure and made it the active project review.`)).toBeVisible();
 

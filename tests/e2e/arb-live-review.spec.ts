@@ -386,7 +386,7 @@ test.describe("ARB live review routes", () => {
     ).toBeVisible();
     await expect(page.getByText("78").first()).toBeVisible();
     await expect(page.getByText("Needs Revision").first()).toBeVisible();
-    await expect(page.getByText("Ready with Gaps")).toBeVisible();
+    await expect(page.getByText("Ready with Gaps").first()).toBeVisible();
     await expect(page.getByText("Requirements Coverage")).toBeVisible();
     await expect(page.getByText("80% (16/20)")).toBeVisible();
     await expect(page.getByRole("button", { name: /Security/ })).toBeVisible();
