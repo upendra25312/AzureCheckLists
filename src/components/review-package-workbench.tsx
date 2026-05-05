@@ -2929,7 +2929,7 @@ export function ReviewPackageWorkbench({
               </label>
 
               <label>
-                <span className="microcopy">Review name</span>
+                <span className="microcopy">Project review name</span>
                 <input
                   className="field-input"
                   value={form.name}
