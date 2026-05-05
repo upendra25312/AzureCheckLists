@@ -47,5 +47,11 @@ api/local.settings.json
 # Next.js local secrets
 .env.local
 
-# Agent evaluation fixture files (may contain Rackspace architecture details)
-tests/agent-eval/fixtures/
+# Agent evaluation fixture files may contain Rackspace architecture details.
+# Only explicitly allowlisted synthetic fixtures are committed.
+tests/agent-eval/fixtures/*
+!tests/agent-eval/fixtures/alz-no-nsg.pdf
+!tests/agent-eval/fixtures/no-geo-redundant-backup.pdf
+!tests/agent-eval/fixtures/aoai-no-apim.pdf
+!tests/agent-eval/fixtures/multi-region-active-passive-correct.pdf
+!tests/agent-eval/fixtures/no-cost-budget-alerts.pdf

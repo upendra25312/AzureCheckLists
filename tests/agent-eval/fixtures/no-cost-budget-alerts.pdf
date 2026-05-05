@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 694 >>
+stream
+BT
+/F1 18 Tf
+50 760 Td
+(Eval 005 - No Cost Budget Alerts) Tj
+/F1 11 Tf
+0 -28 Td
+(Synthetic architecture review fixture for eval-005.) Tj
+0 -17 Td
+(Workload: subscription hosting shared platform resources.) Tj
+0 -17 Td
+(Azure Cost Management budget is not configured for the subscription.) Tj
+0 -17 Td
+(No budget alert, cost alert, or action group notification exists for monthly spend.) Tj
+0 -17 Td
+(Finance team receives invoices after spend occurs but no proactive threshold alert.) Tj
+0 -17 Td
+(Expected reviewer signal: MEDIUM Cost Optimization finding for budget and cost alert.) Tj
+0 -17 Td
+(Additional observation: resource tags exist but budget governance is incomplete.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1056
+%%EOF

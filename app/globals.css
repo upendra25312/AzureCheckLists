@@ -9959,6 +9959,12 @@ button.chip:disabled:hover {
   text-align: center;
 }
 
+.hero-upload-cta {
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
 .impact-auth-loading {
   font-size: 0.875rem;
   color: #6B7280;
@@ -10187,6 +10193,30 @@ button.chip:disabled:hover {
 
 .impact-section-hero .arb-upload-helper-text {
   color: rgba(255,255,255,0.35);
+}
+
+.impact-section-hero .hero-guest-explainer {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  margin-top: 32px;
+  padding: 22px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+}
+
+.impact-section-hero .hero-guest-title {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.impact-section-hero .hero-guest-body {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.6;
 }
 
 .impact-section-hero .hero-continue-card {
@@ -10807,7 +10837,7 @@ button.chip:disabled:hover {
 .impact-section-hero .impact-subline   { animation: heroSlideIn 0.5s ease both; animation-delay: 0.17s; }
 .impact-section-hero .hero-cta-row     { animation: heroSlideIn 0.5s ease both; animation-delay: 0.21s; }
 .impact-section-hero .hero-framework-badges { animation: heroSlideIn 0.5s ease both; animation-delay: 0.25s; }
-.impact-section-hero .hero-upload-zone { animation: heroSlideIn 0.5s ease both; animation-delay: 0.29s; }
+.impact-section-hero .hero-upload-zone { animation: none; }
 .impact-section-hero .hero-continue-card { animation: heroSlideIn 0.5s ease both; animation-delay: 0.33s; }
 
 /* ══════════════════════════════════════════════════════════════════
