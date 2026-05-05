@@ -266,9 +266,6 @@ export default function HomeClientSection() {
               The Architecture Review Board validates cloud designs against the Azure Well-Architected
               Framework before production - ensuring security, reliability, and cost efficiency.
             </p>
-            <a href={getStartedHref} className="impact-btn impact-btn-primary">
-              Sign in to get started
-            </a>
           </div>
         )}
 
