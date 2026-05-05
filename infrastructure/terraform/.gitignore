@@ -1,0 +1,23 @@
+# Terraform state and plan files — never commit these
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+# Local variable overrides — contain secrets
+terraform.tfvars
+*.auto.tfvars
+
+# Terraform working directory
+.terraform/
+.terraform.lock.hcl
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Generated overrides (for workspace-local testing)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
