@@ -10195,6 +10195,30 @@ button.chip:disabled:hover {
   color: rgba(255,255,255,0.35);
 }
 
+.impact-section-hero .hero-guest-explainer {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  margin-top: 32px;
+  padding: 22px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+}
+
+.impact-section-hero .hero-guest-title {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.impact-section-hero .hero-guest-body {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.6;
+}
+
 .impact-section-hero .hero-continue-card {
   background: rgba(255,255,255,0.06);
   border-color: rgba(255,255,255,0.12);
