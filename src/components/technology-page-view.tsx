@@ -404,7 +404,7 @@ export function TechnologyPageView({ payload }: { payload: TechnologyPayload }) 
           <article className="list-card review-list-card">
             <div className="item-list">
               {filtered.map((item) => (
-                <div className="item-row" key={item.guid}>
+                <div className="item-row" key={`${item.guid}_${item.technologySlug}`}>
                   <button type="button" onClick={() => setSelectedGuid(item.guid)}>
                     <div className="item-topline">
                       {item.severity ? <span className="pill">{item.severity}</span> : null}

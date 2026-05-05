@@ -44,17 +44,14 @@ test.describe("ARB review library", () => {
 
     await page.goto("/arb");
 
-    await expect(page.getByRole("heading", { name: "AI Architecture Review" })).toBeVisible();
-    await expect(
-      page.getByText("Upload your design documents and get findings checked against all Azure frameworks.")
-    ).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Your reviews" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Review findings →" })).toHaveAttribute(
+    await expect(page.getByRole("heading", { name: "Resume an active review" })).toBeVisible();
+    await expect(page.getByText("Contoso HA/DR")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open findings" })).toHaveAttribute(
       "href",
-      "/arb/arb-contoso-hadr/findings"
+      "/arb?reviewId=arb-contoso-hadr&step=findings"
     );
     await expect(page.getByText("Review In Progress")).toBeVisible();
-    await expect(page.getByText("Score: 78")).toBeVisible();
+    await expect(page.getByText("78/100")).toBeVisible();
   });
 
   test("creates a new ARB review from the landing page", async ({ page }) => {
@@ -97,8 +94,8 @@ test.describe("ARB review library", () => {
     await page.goto("/arb");
     await page.getByLabel("Project name").fill("Fabrikam data platform");
     await page.getByLabel("Customer name").fill("Fabrikam");
-    await page.getByRole("button", { name: "Create review and upload documents →" }).click();
+    await page.getByRole("button", { name: "Start Architecture Review →" }).click();
 
-    await expect(page).toHaveURL(/\/arb\/fabrikam-data-platform\/upload$/);
+    await expect(page).toHaveURL(/reviewId=fabrikam-data-platform/);
   });
 });

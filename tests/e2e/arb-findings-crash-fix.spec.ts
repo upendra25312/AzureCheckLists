@@ -20,6 +20,10 @@ const mockReview = {
   assignedReviewer: null
 } as const;
 
+const mockScorecard = {
+  scorecard: null
+} as const;
+
 // Findings that mimic what the agent used to return BEFORE the fix:
 // missing missingEvidence, references, confidence, criticalBlocker, etc.
 const incompleteAgentFindings = [
@@ -115,6 +119,10 @@ test.describe("ARB findings page crash fix", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: mockScorecard });
+    });
+
     // Listen for console errors
     const consoleErrors: string[] = [];
     page.on("console", (msg) => {
@@ -135,7 +143,7 @@ test.describe("ARB findings page crash fix", () => {
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
 
     // Findings should be rendered
-    await expect(page.getByText("No boundary control pattern documented")).toBeVisible();
+    await expect(page.getByText("No boundary control pattern documented").first()).toBeVisible();
 
     // No "Cannot read properties of undefined" errors
     expect(pageCrashed).toBe(false);
@@ -162,10 +170,14 @@ test.describe("ARB findings page crash fix", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: mockScorecard });
+    });
+
     await page.goto("/arb/demo-review/findings");
 
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
-    await expect(page.getByText("No boundary control pattern documented")).toBeVisible();
+    await expect(page.getByText("No boundary control pattern documented").first()).toBeVisible();
 
     // Missing evidence section should render
     await expect(page.getByText("No WAF or APIM configuration found")).toBeVisible();
@@ -191,11 +203,15 @@ test.describe("ARB findings page crash fix", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: mockScorecard });
+    });
+
     await page.goto("/arb/demo-review/findings");
 
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
     await expect(
-      page.getByText("No findings yet")
+      page.getByText("No findings yet", { exact: false })
     ).toBeVisible();
   });
 });

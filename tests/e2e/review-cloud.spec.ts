@@ -2,16 +2,14 @@ import { expect, test } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
 
-const signedInPrincipal = [
-  {
-    clientPrincipal: {
-      identityProvider: "aad",
-      userId: "user-1",
-      userDetails: "test-user@example.com",
-      userRoles: ["anonymous", "authenticated"]
-    }
+const signedInPrincipal = {
+  clientPrincipal: {
+    identityProvider: "aad",
+    userId: "user-1",
+    userDetails: "test-user@example.com",
+    userRoles: ["anonymous", "authenticated"]
   }
-];
+};
 
 const restoredPackage = {
   id: "pkg-1775313682696-t2knsf",
@@ -245,12 +243,12 @@ test.describe("cloud-backed project review flows", () => {
 
     await page.goto("/my-project-reviews");
 
-    await expect(page.getByRole("heading", { name: "Resume the Azure project reviews you already saved." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start, resume, and manage saved Azure reviews." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Checking your sign-in state and saved project reviews." })).toBeHidden({ timeout: 15000 });
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await expect(page.getByText(`Signed in with Microsoft. The active saved review is ${restoredPackage.id}.`)).toBeVisible();
 
-    await page.getByRole("button", { name: "Open this review" }).click();
+    await page.getByRole("button", { name: "Open review" }).click();
     await expect
       .poll(() => telemetryEvents.length)
       .toBe(1);
@@ -337,7 +335,7 @@ test.describe("cloud-backed project review flows", () => {
       restoredPackage.name,
       { timeout: 15000 }
     );
-    await expect(page.getByRole("textbox", { name: "Business scope" })).toHaveValue(restoredPackage.businessScope);
+    await expect(page.getByRole("textbox", { name: "Architecture notes" })).toHaveValue(restoredPackage.businessScope);
     await expect(page.getByText(`Loaded "${restoredPackage.name}" from Azure and made it the active project review.`)).toBeVisible();
 
     await page.getByRole("button", { name: "Save review details" }).click();
@@ -388,7 +386,7 @@ test.describe("cloud-backed project review flows", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Create or activate the project review that should receive notes."
+        name: "Set up the review basics before you scope services."
       })
     ).toBeVisible({ timeout: 15000 });
     await page.getByRole("textbox", { name: "Project review name" }).fill("Starter bundle test review");
@@ -622,33 +620,31 @@ test.describe("cloud-backed project review flows", () => {
     await page.goto("/my-project-reviews");
 
     await expect(page.getByRole("heading", { name: "Checking your sign-in state and saved project reviews." })).toBeHidden({ timeout: 15000 });
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await page.getByPlaceholder("Search reviews by name, audience, scope, or target region").fill("Fabrikam");
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible();
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible();
 
-    await page.getByRole("button", { name: "Archive active review" }).click();
+    await page.getByRole("button", { name: "Archive" }).click();
     await page.getByRole("button", { name: "Confirm archive" }).click();
 
     await page.getByLabel("Filter").selectOption("archived");
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible();
-    await expect(page.getByText("Archived reviews stay in Azure until you restore or delete them.")).toBeVisible();
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible();
 
-    await page.getByRole("button", { name: "Restore to library" }).click();
+    await page.getByRole("button", { name: "Restore" }).click();
     await page.getByLabel("Filter").selectOption("all");
 
     await page.getByPlaceholder("Search reviews by name, audience, scope, or target region").fill("Contoso");
-    await expect(page.getByRole("heading", { name: "Contoso archive review" })).toBeVisible();
+    await expect(page.getByText("Contoso archive review").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Move to deleted" }).click();
     await page.getByRole("button", { name: "Confirm delete" }).click();
 
     await page.getByLabel("Filter").selectOption("deleted");
-    await expect(page.getByRole("heading", { name: "Contoso archive review" })).toBeVisible();
-    await expect(page.getByText("Deleted reviews stay recoverable until you permanently delete them.")).toBeVisible();
+    await expect(page.getByText("Contoso archive review").first()).toBeVisible();
 
-    await page.getByRole("button", { name: "Restore to library" }).click();
+    await page.getByRole("button", { name: "Restore" }).click();
     await page.getByLabel("Filter").selectOption("all");
-    await expect(page.getByRole("heading", { name: "Contoso archive review" })).toBeVisible();
+    await expect(page.getByText("Contoso archive review").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Move to deleted" }).click();
     await page.getByRole("button", { name: "Confirm delete" }).click();
@@ -736,11 +732,11 @@ test.describe("cloud-backed project review flows", () => {
     await page.goto("/my-project-reviews");
 
     await page.getByLabel("Filter").selectOption("deleted");
-    await expect(page.getByRole("heading", { name: restoredPackage.name })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(restoredPackage.name).first()).toBeVisible({ timeout: 15000 });
     await page.getByRole("button", { name: "Delete permanently" }).click();
     await page.getByRole("button", { name: "Confirm permanent delete" }).click();
     await expect(
-      page.getByRole("heading", { name: "Save your first project review from the main workspace." })
+      page.getByRole("heading", { name: "Your saved review queue will appear here after the first sync." })
     ).toBeVisible();
 
     await page.goto("/review-package");

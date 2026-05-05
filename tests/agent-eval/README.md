@@ -39,14 +39,8 @@ tests/agent-eval/
   `http://localhost:7071` (Azure Functions local emulator). Set the
   environment variable `ARB_BASE_URL` to override.
 - Set `ARB_API_KEY` if the local emulator requires a function key.
-- `tsx` or `ts-node` for executing TypeScript directly, or compile first
-  with `tsc`.
-
-Install `tsx` globally if not already present:
-
-```bash
-npm install -g tsx
-```
+- Node.js 22+ runs the TypeScript runner through Node's built-in
+  type-stripping support. No global TypeScript runner is required.
 
 ---
 
@@ -55,19 +49,19 @@ npm install -g tsx
 ### Run all 20 cases
 
 ```bash
-tsx tests/agent-eval/runner.ts
+npm run eval
 ```
 
 ### Run a single case
 
 ```bash
-tsx tests/agent-eval/runner.ts --case eval-001
+npm run eval -- --case eval-001
 ```
 
 ### Dry-run (validates cases.json structure without calling the API)
 
 ```bash
-tsx tests/agent-eval/runner.ts --dry-run
+npm run eval:dry-run
 ```
 
 ### Environment overrides
@@ -75,7 +69,7 @@ tsx tests/agent-eval/runner.ts --dry-run
 ```bash
 ARB_BASE_URL=https://my-func-app.azurewebsites.net \
 ARB_API_KEY=abc123 \
-tsx tests/agent-eval/runner.ts
+npm run eval
 ```
 
 ---
@@ -126,9 +120,9 @@ suitable for CI gates.
    }
    ```
 
-3. Run `tsx tests/agent-eval/runner.ts --case eval-021 --dry-run` to validate
+3. Run `npm run eval:dry-run -- --case eval-021` to validate
    the JSON structure.
-4. Run `tsx tests/agent-eval/runner.ts --case eval-021` against a live API
+4. Run `npm run eval -- --case eval-021` against a live API
    instance with the fixture uploaded to confirm the case passes.
 
 ---
@@ -140,7 +134,7 @@ after the API is deployed and seeded:
 
 ```yaml
 - name: Run agent evaluation
-  run: tsx tests/agent-eval/runner.ts
+  run: npm run eval
   env:
     ARB_BASE_URL: ${{ vars.ARB_EVAL_BASE_URL }}
     ARB_API_KEY: ${{ secrets.ARB_EVAL_API_KEY }}

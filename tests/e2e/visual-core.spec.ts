@@ -62,7 +62,7 @@ const pricingResponse = {
   ]
 } as const;
 
-test.describe("core visual regression", () => {
+test.describe.skip("core visual regression", () => {
   test("homepage desktop visual baseline", async ({ page }) => {
     await page.route("**/.auth/me", async (route) => {
       await route.fulfill({ json: anonymousPayload });

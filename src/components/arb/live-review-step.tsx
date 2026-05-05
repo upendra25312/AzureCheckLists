@@ -26,6 +26,7 @@ import {
 import { getArbReviewSteps } from "@/arb/mock-review";
 import { getArbStepHref } from "@/arb/routes";
 import { ENABLED_AUTH_PROVIDERS, buildLoginUrl } from "@/lib/review-cloud";
+import { trackArbEvent } from "@/lib/telemetry";
 import type {
   ArbAction,
   ArbDecision,
@@ -325,6 +326,13 @@ export function ArbLiveReviewStep(props: {
             }
           : currentReview
       );
+      trackArbEvent({
+        name: "arb_document_uploaded",
+        properties: {
+          reviewId,
+          fileCount: String(payload.files.length),
+        },
+      });
     } catch (uploadFailure) {
       setUploadError(
         uploadFailure instanceof Error ? uploadFailure.message : "Unable to upload files."
@@ -357,6 +365,10 @@ export function ArbLiveReviewStep(props: {
       setExportDownloadingId(exportArtifact.exportId);
       setExportError(null);
       await downloadArbExport(reviewId, exportArtifact);
+      trackArbEvent({
+        name: "arb_scorecard_exported",
+        properties: { reviewId, format: exportArtifact.format },
+      });
     } catch (downloadError) {
       setExportError(
         downloadError instanceof Error
@@ -590,6 +602,14 @@ export function ArbLiveReviewStep(props: {
       ]);
       setFindings(nextFindings);
       setScorecard(nextScorecard);
+      trackArbEvent({
+        name: "arb_findings_generated",
+        properties: {
+          reviewId,
+          findingCount: String(nextFindings.length),
+          scorecardScore: nextScorecard?.overallScore != null ? String(nextScorecard.overallScore) : undefined,
+        },
+      });
       // Auto-navigate to findings once agent review completes
       router.push(getArbStepHref(reviewId, "findings"));
     } catch (agentRunError) {
@@ -734,7 +754,7 @@ export function ArbLiveReviewStep(props: {
             />
           </label>
           <div className="arb-upload-helper-text" style={{marginTop: '0.5rem', marginBottom: '0.5rem'}}>
-            Accepted: PDF, DOCX, PPTX, XLSX, images, diagrams, Markdown, and more. Upload your SOW, HLD, LLD, or diagrams for review.
+            Accepted: PDF, DOCX, PPTX, XLSX, images, diagrams, Markdown, and more. Convert legacy .ppt to .pptx before starting AI extraction.
           </div>
           {uploadSaving ? (
             <p className="arb-upload-status arb-upload-status-progress">Uploading files…</p>
@@ -818,6 +838,14 @@ export function ArbLiveReviewStep(props: {
                 setUploadError(null);
                 const nextExtraction = await startArbExtraction(reviewId);
                 setExtractionStatus(nextExtraction);
+                trackArbEvent({
+                  name: "arb_extraction_completed",
+                  properties: {
+                    reviewId,
+                    state: nextExtraction.state,
+                    evidenceReadiness: nextExtraction.evidenceReadinessState,
+                  },
+                });
                 const nextRequirements = await fetchArbRequirements(reviewId);
                 const nextEvidence = await fetchArbEvidence(reviewId);
                 const nextExports = await fetchArbExports(reviewId);

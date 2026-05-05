@@ -117,7 +117,7 @@ export function ServicesDirectory({ index }: { index: ServiceIndex }) {
           {filteredServices.map((service) => (
             <article key={service.slug} className="svc-card">
               <div className="svc-card-head">
-                <h3 className="svc-card-name">{service.service}</h3>
+                <h2 className="svc-card-name">{service.service}</h2>
                 {service.categories[0] ? (
                   <span className="svc-card-cat">{service.categories[0]}</span>
                 ) : null}

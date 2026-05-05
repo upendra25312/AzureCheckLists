@@ -30,7 +30,7 @@ const mockScorecard = {
       weight: 20,
       score: 12,
       reason: "Security rationale scaffold.",
-      linkedFindings: ["find-001"]
+      linkedFindings: ["demo-review-find-001"]
     }
   ],
   reviewerOverride: null
@@ -112,17 +112,68 @@ test.describe("ARB live review routes", () => {
     page
   }) => {
     await page.route("**/api/arb/reviews/demo-review", async (route) => {
+      await route.fulfill({ json: { review: mockReview } });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/uploads", async (route) => {
+      if (route.request().method() === "POST") {
+        await route.fulfill({
+          json: {
+            files: [
+              {
+                fileId: "upload-1",
+                fileName: "contoso-architecture.pdf",
+                logicalCategory: "design_doc",
+                sizeBytes: 1234567,
+                extractionStatus: "Pending",
+                supportedTextExtraction: true
+              },
+              {
+                fileId: "upload-2",
+                fileName: "network-diagram.png",
+                logicalCategory: "diagram",
+                sizeBytes: 5678,
+                extractionStatus: "Pending",
+                supportedTextExtraction: false
+              }
+            ],
+            addedCount: 2,
+            evidenceReadinessState: "Ready with Gaps"
+          }
+        });
+        return;
+      }
+      await route.fulfill({ json: { files: [], extraction: null } });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/exports", async (route) => {
+      await route.fulfill({ json: { exports: [] } });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/extract", async (route) => {
       await route.fulfill({
         json: {
-          review: mockReview
+          extraction: {
+            state: "Completed",
+            evidenceReadinessState: "Ready with Gaps",
+            completedSteps: ["Extraction"]
+          }
         }
       });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/requirements", async (route) => {
+      await route.fulfill({ json: { requirements: [] } });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/evidence", async (route) => {
+      await route.fulfill({ json: { evidence: [] } });
     });
 
     await page.goto("/arb/demo-review/upload");
 
     await expect(page.getByRole("heading", { name: "Upload Review Package" })).toBeVisible();
-    await page.getByLabel("Upload review package files").setInputFiles([
+    await page.getByLabel("Upload architecture review documents").setInputFiles([
       {
         name: "contoso-architecture.pdf",
         mimeType: "application/pdf",
@@ -137,27 +188,21 @@ test.describe("ARB live review routes", () => {
 
     await expect(page.getByText("contoso-architecture.pdf")).toBeVisible();
     await expect(page.getByText("network-diagram.png")).toBeVisible();
-    await expect(page.getByText("Files staged for extraction")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Mark package ready for extraction" })).toBeDisabled();
+    await expect(page.getByText("2 files uploaded — ready to start analysis")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Start analysis →" })).toBeDisabled();
 
     await page.getByLabel("Confirm uploaded files can be used for review extraction").check();
-    await expect(page.getByRole("button", { name: "Mark package ready for extraction" })).toBeEnabled();
-    await page.getByRole("button", { name: "Mark package ready for extraction" }).click();
+    await expect(page.getByRole("button", { name: "Start analysis →" })).toBeEnabled();
+    await page.getByRole("button", { name: "Start analysis →" }).click();
 
     await expect(
-      page.getByText(
-        "Package staged locally for extraction. Blob-backed upload and document processing will connect in the next backend slice."
-      )
+      page.getByText("Extraction complete — ready for framework assessment")
     ).toBeVisible();
   });
 
   test("updates a persisted finding from the findings page", async ({ page }) => {
     await page.route("**/api/arb/reviews/demo-review", async (route) => {
-      await route.fulfill({
-        json: {
-          review: mockReview
-        }
-      });
+      await route.fulfill({ json: { review: mockReview } });
     });
 
     await page.route("**/api/arb/reviews/demo-review/findings", async (route) => {
@@ -166,6 +211,12 @@ test.describe("ARB live review routes", () => {
           reviewId: mockReview.reviewId,
           findings: mockFindings
         }
+      });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({
+        json: { scorecard: null }
       });
     });
 
@@ -263,38 +314,33 @@ test.describe("ARB live review routes", () => {
     await page.goto("/arb/demo-review/findings");
 
     await expect(page.getByRole("heading", { name: "Review Findings" })).toBeVisible();
-    await page.getByLabel(/Status for Sample ARB Review: boundary control pattern not yet explicit/i).selectOption("Closed");
-    await page.getByLabel(/Owner for Sample ARB Review: boundary control pattern not yet explicit/i).fill("Security Lead");
-    await page.getByLabel(/Due date for Sample ARB Review: boundary control pattern not yet explicit/i).fill("2026-04-20");
-    await page.getByLabel(/Reviewer note for Sample ARB Review: boundary control pattern not yet explicit/i).fill("Boundary controls documented in the revised design.");
-    await page.getByLabel(/Critical blocker for Sample ARB Review: boundary control pattern not yet explicit/i).check();
+    await page.getByLabel("Status").selectOption("Closed");
+    await page.getByLabel("Owner").first().fill("Security Lead");
+    await page.getByLabel("Due date").first().fill("2026-04-20");
+    await page.getByLabel("Reviewer note").fill("Boundary controls documented in the revised design.");
+    await page.getByLabel("Critical blocker").check();
     await page.getByRole("button", { name: "Save finding" }).click();
-    await page.getByRole("button", { name: "Create action" }).click();
-    await page.getByLabel(/Status for Document a clear ingress and boundary protection pattern before final approval./i).selectOption("Closed");
-    await page.getByLabel(/Due date for Document a clear ingress and boundary protection pattern before final approval./i).fill("2026-04-22");
-    await page.getByLabel(/Closure notes for Document a clear ingress and boundary protection pattern before final approval./i).fill("Ingress controls verified.");
-    await page.getByLabel(/Reviewer verification required for Document a clear ingress and boundary protection pattern before final approval./i).uncheck();
+    await page.getByRole("button", { name: "Create Remediation Action" }).click();
+    await page.getByLabel("Action status").selectOption("Closed");
+    await page.getByLabel("Due date").nth(1).fill("2026-04-22");
+    await page.getByLabel("Closure notes").fill("Ingress controls verified.");
+    await page.getByLabel("Reviewer verification required").uncheck();
     await page.getByRole("button", { name: "Save action" }).click();
 
-    await expect(page.getByLabel(/Status for Sample ARB Review: boundary control pattern not yet explicit/i)).toHaveValue("Closed");
-    await expect(page.getByLabel(/Owner for Sample ARB Review: boundary control pattern not yet explicit/i)).toHaveValue("Security Lead");
-    await expect(page.getByLabel(/Reviewer note for Sample ARB Review: boundary control pattern not yet explicit/i)).toHaveValue("Boundary controls documented in the revised design.");
-    await expect(page.getByLabel(/Critical blocker for Sample ARB Review: boundary control pattern not yet explicit/i)).toBeChecked();
-    await expect(page.getByText("Open actions: 0")).toBeVisible();
-    await expect(page.getByLabel(/Status for Document a clear ingress and boundary protection pattern before final approval./i)).toHaveValue("Closed");
-    await expect(page.getByLabel(/Due date for Document a clear ingress and boundary protection pattern before final approval./i)).toHaveValue("2026-04-22");
-    await expect(page.getByLabel(/Closure notes for Document a clear ingress and boundary protection pattern before final approval./i)).toHaveValue("Ingress controls verified.");
-    await expect(page.getByLabel(/Reviewer verification required for Document a clear ingress and boundary protection pattern before final approval./i)).not.toBeChecked();
-    await expect(page.getByRole("button", { name: "Action created" })).toBeDisabled();
+    await expect(page.getByLabel("Status").first()).toHaveValue("Closed");
+    await expect(page.getByLabel("Owner").first()).toHaveValue("Security Lead");
+    await expect(page.getByLabel("Reviewer note")).toHaveValue("Boundary controls documented in the revised design.");
+    await expect(page.getByLabel("Critical blocker")).toBeChecked();
+    await expect(page.getByText("0 open actions")).toBeVisible();
+    await expect(page.getByLabel("Action status")).toHaveValue("Closed");
+    await expect(page.getByLabel("Due date").nth(1)).toHaveValue("2026-04-22");
+    await expect(page.getByLabel("Closure notes")).toHaveValue("Ingress controls verified.");
+    await expect(page.getByLabel("Reviewer verification required")).not.toBeChecked();
   });
 
   test("loads the scorecard route from the live stub APIs", async ({ page }) => {
     await page.route("**/api/arb/reviews/demo-review", async (route) => {
-      await route.fulfill({
-        json: {
-          review: mockReview
-        }
-      });
+      await route.fulfill({ json: { review: mockReview } });
     });
 
     await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
@@ -302,6 +348,15 @@ test.describe("ARB live review routes", () => {
         json: {
           reviewId: mockReview.reviewId,
           scorecard: mockScorecard
+        }
+      });
+    });
+
+    await page.route("**/api/arb/reviews/demo-review/findings", async (route) => {
+      await route.fulfill({
+        json: {
+          reviewId: mockReview.reviewId,
+          findings: mockFindings
         }
       });
     });
@@ -315,6 +370,10 @@ test.describe("ARB live review routes", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/exports", async (route) => {
+      await route.fulfill({ json: { exports: [] } });
+    });
+
     await page.goto("/arb/demo-review/scorecard");
 
     await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
@@ -322,16 +381,20 @@ test.describe("ARB live review routes", () => {
     await expect(page.getByText("Review ID: demo-review")).toBeVisible();
     await expect(page.getByText("Workflow State").first()).toBeVisible();
     await expect(page.getByText("Review In Progress").first()).toBeVisible();
-    await expect(page.getByText("Know whether this review is ready for sign-off.")).toBeVisible();
-    await expect(page.locator(".arb-score-hero-value strong")).toHaveText("78");
-    await expect(page.locator(".arb-score-recommendation")).toHaveText("Needs Revision");
-    await expect(page.locator(".arb-score-hero-list")).toContainText("Ready with Gaps");
+    await expect(
+      page.getByText("Review the weighted rationale, open conditions, and recommendation before final sign-off.")
+    ).toBeVisible();
+    await expect(page.getByText("78").first()).toBeVisible();
+    await expect(page.getByText("Needs Revision").first()).toBeVisible();
+    await expect(page.getByText("Ready with Gaps").first()).toBeVisible();
     await expect(page.getByText("Requirements Coverage")).toBeVisible();
     await expect(page.getByText("80% (16/20)")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Security" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Security/ })).toBeVisible();
     await expect(page.getByText("60% (12/20)")).toBeVisible();
-    await expect(page.getByText("find-001")).toBeVisible();
-    const conditionsTable = page.locator(".arb-conditions-table");
+    await expect(
+      page.getByText("Sample ARB Review: boundary control pattern not yet explicit")
+    ).toBeVisible();
+    const conditionsTable = page.getByRole("table");
     await expect(conditionsTable).toContainText("Assign a documented ingress owner before final approval.");
     await expect(conditionsTable).toContainText("Platform Lead");
     await expect(conditionsTable).toContainText("2026-04-24");
@@ -340,11 +403,7 @@ test.describe("ARB live review routes", () => {
 
   test("records a decision through the live stub API", async ({ page }) => {
     await page.route("**/api/arb/reviews/demo-review", async (route) => {
-      await route.fulfill({
-        json: {
-          review: mockReview
-        }
-      });
+      await route.fulfill({ json: { review: mockReview } });
     });
 
     await page.route("**/api/arb/reviews/demo-review/decision", async (route) => {
@@ -392,11 +451,21 @@ test.describe("ARB live review routes", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: { scorecard: null } });
+    });
+
     await page.goto("/arb/demo-review/decision");
 
-    await expect(page.getByText("Open actions: 0")).toBeVisible();
-    await expect(page.getByText("Blocked actions: 0")).toBeVisible();
-    await expect(page.getByText("Reviewer verification required: 0")).toBeVisible();
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Open actions" }).locator("strong")
+    ).toHaveText("0");
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Blocked actions" }).locator("strong")
+    ).toHaveText("0");
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Needs verification" }).locator("strong")
+    ).toHaveText("0");
     await expect(page.getByText("No open actions remain for this review.")).toBeVisible();
     await page.getByLabel("Final decision").selectOption("Approved");
     await page
@@ -414,11 +483,7 @@ test.describe("ARB live review routes", () => {
 
   test("blocks decision submission while blocked or verification-required actions remain open", async ({ page }) => {
     await page.route("**/api/arb/reviews/demo-review", async (route) => {
-      await route.fulfill({
-        json: {
-          review: mockReview
-        }
-      });
+      await route.fulfill({ json: { review: mockReview } });
     });
 
     await page.route("**/api/arb/reviews/demo-review/decision", async (route) => {
@@ -444,11 +509,21 @@ test.describe("ARB live review routes", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: { scorecard: null } });
+    });
+
     await page.goto("/arb/demo-review/decision");
 
-    await expect(page.getByText("Open actions: 1")).toBeVisible();
-    await expect(page.getByText("Blocked actions: 1")).toBeVisible();
-    await expect(page.getByText("Reviewer verification required: 1")).toBeVisible();
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Open actions" }).locator("strong")
+    ).toHaveText("1");
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Blocked actions" }).locator("strong")
+    ).toHaveText("1");
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Needs verification" }).locator("strong")
+    ).toHaveText("1");
     await expect(
       page.getByText("Blocked actions remain. Resolve or reclassify blocked remediation items before recording a final decision.")
     ).toBeVisible();
@@ -491,9 +566,15 @@ test.describe("ARB live review routes", () => {
       });
     });
 
+    await page.route("**/api/arb/reviews/demo-review/scorecard", async (route) => {
+      await route.fulfill({ json: { scorecard: null } });
+    });
+
     await page.goto("/arb/demo-review/decision");
 
-    await expect(page.getByText("Open actions: 0")).toBeVisible();
+    await expect(
+      page.locator(".future-card").filter({ hasText: "Open actions" }).locator("strong")
+    ).toHaveText("0");
     await expect(page.getByText("No open actions remain for this review.")).toBeVisible();
     await expect(page.getByLabel("Final decision")).toHaveValue("Approved");
     await expect(page.getByLabel("Decision rationale")).toHaveValue(

@@ -1,15 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-const signedInPrincipal = [
-  {
-    clientPrincipal: {
-      identityProvider: "aad",
-      userId: "user-1",
-      userDetails: "test-user@example.com",
-      userRoles: ["anonymous", "authenticated"]
-    }
+const signedInPrincipal = {
+  clientPrincipal: {
+    identityProvider: "aad",
+    userId: "user-1",
+    userDetails: "test-user@example.com",
+    userRoles: ["anonymous", "authenticated"]
   }
-];
+};
 
 const projectReviewLibraryPayload = {
   user: {
@@ -111,15 +109,14 @@ test.describe("board surface styling smoke", () => {
 
     await page.goto("/my-project-reviews");
 
-    await expect(page.getByRole("heading", { name: "Resume the Azure project reviews you already saved." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start, resume, and manage saved Azure reviews." })).toBeVisible();
     await expect(page.locator(".library-command-panel")).toBeVisible();
-    await expect(page.locator(".library-state-card")).toHaveCount(2);
+    await expect(page.locator(".library-state-card").first()).toBeVisible();
     await expect(page.getByRole("searchbox")).toBeVisible();
     await expect(page.getByRole("combobox").nth(0)).toBeVisible();
     await expect(page.getByRole("combobox").nth(1)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Contoso platform review" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Open this review" })).toBeVisible();
-    await expect(page.locator(".library-review-stat")).toHaveCount(3);
+    await expect(page.getByText("Contoso platform review")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open review" })).toBeVisible();
   });
 
   test("keeps the saved review library readable on mobile width", async ({ page }) => {
@@ -137,7 +134,7 @@ test.describe("board surface styling smoke", () => {
 
     await expect(page.locator(".library-command-panel")).toBeVisible();
     await expect(page.getByRole("searchbox")).toBeVisible();
-    await expect(page.locator(".library-review-card")).toBeVisible();
+    await expect(page.locator(".library-state-card").first()).toBeVisible();
     await expect(page.getByText("Signed in with Microsoft. The active saved review is review-001.")).toBeVisible();
   });
 
@@ -154,10 +151,10 @@ test.describe("board surface styling smoke", () => {
 
     await page.goto("/data-health");
 
-    await expect(page.getByRole("heading", { name: "See when availability and pricing were last refreshed." })).toBeVisible();
-    await expect(page.getByText("Backend status", { exact: true })).toBeVisible();
-    await expect(page.getByText("Function App", { exact: true })).toBeVisible();
-    await expect(page.getByText("Availability cache", { exact: true })).toBeVisible();
-    await expect(page.getByText("Pricing cache", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "See source freshness, service status, and fallback posture." })).toBeVisible();
+    await expect(page.getByText("Product status", { exact: true })).toBeVisible();
+    await expect(page.getByText("Dedicated Azure Function App", { exact: true })).toBeVisible();
+    await expect(page.getByText("Availability freshness", { exact: true })).toBeVisible();
+    await expect(page.getByText("Pricing freshness", { exact: true })).toBeVisible();
   });
 });

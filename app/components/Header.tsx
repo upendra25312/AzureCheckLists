@@ -12,7 +12,10 @@ export default function Header() {
     <header className="page-header-home">
       <div className="home-header-main">
         <Link href="/" className="home-brand-link" aria-label="Azure Review Assistant Home">
-          <img src="/logo.png" alt="" className="home-brand-logo" />
+          <picture>
+            <source srcSet="/logo.webp" type="image/webp" />
+            <img src="/logo.png" alt="" className="home-brand-logo" width={32} height={32} decoding="async" fetchPriority="high" />
+          </picture>
           <span className="home-brand-name">Azure Review Assistant</span>
         </Link>
         <nav className="home-link-nav" aria-label="Main navigation">

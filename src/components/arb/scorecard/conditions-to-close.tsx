@@ -15,7 +15,7 @@ export function ConditionsToClose({ actions }: ConditionsToCloseProps) {
       <p style={{ margin: "0 0 8px", fontWeight: 700, fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--brand)" }}>
         Conditions to Close
       </p>
-      <table className={styles.conditionsTable} role="table">
+      <table className={`arb-conditions-table ${styles.conditionsTable}`} role="table">
         <thead>
           <tr role="row">
             <th role="columnheader">Action</th>

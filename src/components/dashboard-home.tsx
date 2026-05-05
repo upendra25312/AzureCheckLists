@@ -138,7 +138,7 @@ export function DashboardHome({
             <div className="bento-preview-list">
               {previewFindings.map((f) => (
                 <Link
-                  key={f.guid}
+                  key={`${f.guid}_${f.technologySlug}`}
                   href={getFindingHref(f)}
                   className="bento-preview-row"
                 >

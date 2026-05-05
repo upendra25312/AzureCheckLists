@@ -13,6 +13,8 @@
     "serve:export": "node scripts/serve-export.mjs",
     "start": "next start",
     "test:api": "npm --prefix api test",
+    "eval": "node --experimental-strip-types tests/agent-eval/runner.ts",
+    "eval:dry-run": "node --experimental-strip-types tests/agent-eval/runner.ts --dry-run",
     "test:e2e": "playwright test",
     "test:e2e:core": "playwright test tests/e2e/validation-core.spec.ts --workers=1 --reporter=line",
     "test:e2e:a11y": "playwright test tests/e2e/a11y-core.spec.ts --workers=1 --reporter=line",
@@ -22,6 +24,7 @@
   },
   "dependencies": {
     "@azure/ai-form-recognizer": "^5.1.0",
+    "@microsoft/applicationinsights-web": "^3.4.1",
     "next": "^16.2.4",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
@@ -34,6 +37,7 @@
     "@types/react-dom": "^19.0.0",
     "axe-core": "^4.11.2",
     "serve": "^14.2.6",
+    "sharp": "^0.34.5",
     "typescript": "^6.0.3"
   }
 }

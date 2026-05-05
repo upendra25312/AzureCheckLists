@@ -137,15 +137,16 @@ test.describe("review workspace board shell", () => {
 
     await expect(page.locator(".review-command-panel")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "START A STRUCTURED PROJECT REVIEW" })
+      page.getByRole("heading", {
+        name: "Run a guided Azure review with scope, pricing, findings, evidence, and export in one place."
+      })
     ).toBeVisible();
-    await expect(page.locator(".review-command-metric")).toHaveCount(4);
-    await expect(page.locator(".review-stage-preview-card")).toHaveCount(3);
+    await expect(page.locator(".review-command-metric").first()).toBeVisible();
     await expect(page.locator(".review-progress-card")).toBeVisible();
     await expect(page.locator("#project-review-setup.board-stage-panel")).toBeVisible();
     await expect(
       page.getByRole("heading", {
-        name: "Create or activate the project review that should receive notes."
+        name: "Set up the review basics before you scope services."
       })
     ).toBeVisible();
   });
@@ -155,10 +156,9 @@ test.describe("review workspace board shell", () => {
     await page.goto("/review-package");
 
     await expect(page.locator(".review-command-panel")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Open setup stage" })).toBeVisible();
-    await expect(page.locator(".review-stage-preview-card").first()).toBeVisible();
+    await expect(page.locator(".board-stage-panel").first()).toBeVisible();
 
-    await page.getByRole("link", { name: "Open stage" }).first().click();
+    await page.locator("a[href='#project-review-setup']").first().click();
     await expect(page).toHaveURL(/#project-review-setup$/);
     await expect(page.locator(".review-progress-card")).toBeVisible();
   });

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { createArbReview, listArbReviews, uploadArbFiles } from "@/arb/api";
 import { getArbStepHref } from "@/arb/routes";
 import type { ArbReviewSummary } from "@/arb/types";
-import { SUPPORTED_ARB_UPLOAD_EXTENSIONS } from "@/components/arb/upload-extensions";
+import { SUPPORTED_ARB_ANALYZE_EXTENSIONS } from "@/components/arb/upload-extensions";
 import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
 import { trackArbEvent } from "@/lib/telemetry";
 
@@ -47,12 +47,18 @@ export default function HomeClientSection() {
   const [analysisSummary, setAnalysisSummary] = useState<string | null>(null);
   const [pendingFiles, setPendingFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pageViewTrackedRef = useRef(false);
   const getStartedHref = signedIn ? "/arb" : buildPrimaryLoginUrl("/arb");
 
   useEffect(() => {
     let active = true;
     if (!resolved) {
       return () => { active = false; };
+    }
+
+    if (!pageViewTrackedRef.current) {
+      trackArbEvent({ name: "arb_page_view", properties: { page: "home" } });
+      pageViewTrackedRef.current = true;
     }
     if (!principal) {
       setLatestReview(null);
@@ -171,7 +177,7 @@ export default function HomeClientSection() {
               </span>
               <span>Upload Architecture Docs</span>
               <input id="file-upload" ref={fileInputRef} type="file" multiple
-                accept={SUPPORTED_ARB_UPLOAD_EXTENSIONS.join(",")}
+                accept={SUPPORTED_ARB_ANALYZE_EXTENSIONS.join(",")}
                 className="hero-upload-input" aria-label="Upload architecture review documents"
                 disabled={uploading} style={{ display: "none" }}
                 onChange={(e) => { void handleFiles(e.target.files); e.currentTarget.value = ""; }}
@@ -196,7 +202,7 @@ export default function HomeClientSection() {
                 <p className="hero-upload-sub arb-upload-helper">
                   or <span className="hero-upload-link">click to browse</span>
                   <br />
-                  <span className="arb-upload-helper-text">PDF · DOCX · PPTX · XLSX · Images · IaC · Notebooks · Archives</span>
+                  <span className="arb-upload-helper-text">PDF · DOCX · PPTX · XLSX · TXT · HTML · Images</span>
                 </p>
                 {analysisError && <p className="arb-upload-error">{analysisError}</p>}
                 {analysisSummary && (
@@ -216,6 +222,20 @@ export default function HomeClientSection() {
                 {uploadError && <p className="arb-upload-error">{uploadError}</p>}
               </>
             )}
+          </div>
+        )}
+
+        {/* Guest explainer - unauthenticated visitors */}
+        {resolved && !signedIn && (
+          <div className="hero-guest-explainer">
+            <h2 className="hero-guest-title">What is the ARB?</h2>
+            <p className="hero-guest-body">
+              The Architecture Review Board validates cloud designs against the Azure Well-Architected
+              Framework before production - ensuring security, reliability, and cost efficiency.
+            </p>
+            <a href={getStartedHref} className="impact-btn impact-btn-primary">
+              Sign in to get started
+            </a>
           </div>
         )}
 
@@ -415,7 +435,7 @@ export default function HomeClientSection() {
                 </svg>
               ),
               title: "Upload your design pack",
-              desc: "PDF, DOCX, PPTX, diagrams, IaC, notebooks — drag and drop or browse.",
+              desc: "PDF, DOCX, PPTX, diagrams, IaC, notebooks — drag and drop or browse. Convert legacy .ppt first.",
             },
             {
               n: "02",
@@ -465,17 +485,17 @@ export default function HomeClientSection() {
       </section>
 
       <div className="home-cta-strip-actions">
-        <a href={getStartedHref} className="impact-btn impact-btn-primary hero-cta-primary">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          Get Started
-        </a>
-        <a href="/demo" className="impact-btn hero-cta-secondary">
+        <a href="/demo" className="impact-btn impact-btn-primary hero-cta-primary">
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{marginRight:6}}>
             <path d="M5 3l6 4.5L5 12V3z" fill="currentColor"/>
           </svg>
           View Live Demo
+        </a>
+        <a href={getStartedHref} className="impact-btn hero-cta-secondary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{marginRight:7}}>
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Get Started
         </a>
       </div>
     </main>

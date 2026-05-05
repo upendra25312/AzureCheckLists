@@ -20,6 +20,10 @@
 
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -584,12 +588,25 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  // Filter to a single case if --case was specified
+  let casesToRun = allCases;
+  if (targetCaseId) {
+    casesToRun = allCases.filter((c) => c.id === targetCaseId);
+    if (casesToRun.length === 0) {
+      console.error(
+        `[error] No case with id '${targetCaseId}' found in cases.json. ` +
+          `Available: ${allCases.map((c) => c.id).join(", ")}`
+      );
+      process.exit(1);
+    }
+  }
+
   if (isDryRun) {
     // Dry-run: check fixture files exist
     const fixturesDir = path.resolve(__dirname, "fixtures");
     const missingFixtures: string[] = [];
 
-    for (const c of allCases) {
+    for (const c of casesToRun) {
       const fixturePath = path.join(fixturesDir, c.fixture);
       if (!fs.existsSync(fixturePath)) {
         missingFixtures.push(`  [${c.id}] ${c.fixture}`);
@@ -609,19 +626,6 @@ async function main(): Promise<void> {
 
     console.log("[dry-run] Validation complete — no API calls made.");
     process.exit(0);
-  }
-
-  // Filter to a single case if --case was specified
-  let casesToRun = allCases;
-  if (targetCaseId) {
-    casesToRun = allCases.filter((c) => c.id === targetCaseId);
-    if (casesToRun.length === 0) {
-      console.error(
-        `[error] No case with id '${targetCaseId}' found in cases.json. ` +
-          `Available: ${allCases.map((c) => c.id).join(", ")}`
-      );
-      process.exit(1);
-    }
   }
 
   const fixturesDir = path.resolve(__dirname, "fixtures");

@@ -27,9 +27,9 @@ test.describe("shared auth session", () => {
 
     await page.goto("/");
 
-    await expect(page.getByText("Drop your SOW or design doc here")).toBeVisible();
+    await expect(page.getByText("Drop your HLD, SOW, or design pack here")).toBeVisible();
     await expect(page.getByText("octocat", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "GitHub", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);
     expect(authRequestCount).toBe(1);
   });
 });
