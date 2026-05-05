@@ -736,7 +736,7 @@ test.describe("cloud-backed project review flows", () => {
     await page.getByRole("button", { name: "Delete permanently" }).click();
     await page.getByRole("button", { name: "Confirm permanent delete" }).click();
     await expect(
-      page.getByRole("heading", { name: "Save your first project review from the main workspace." })
+      page.getByRole("heading", { name: "Your saved review queue will appear here after the first sync." })
     ).toBeVisible();
 
     await page.goto("/review-package");
