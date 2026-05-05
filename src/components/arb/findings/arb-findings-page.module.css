@@ -265,6 +265,37 @@
   font-size: 0.85rem;
 }
 
+/* ── Confidence badge (in list + detail header) ──────────────────── */
+.confidenceBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.confidenceHigh   { background: #059669; }
+.confidenceMedium { background: #B45309; }
+.confidenceLow    { background: #D92B2B; }
+
+/* ── Low-coverage warning banner ─────────────────────────────────── */
+.lowCoverageBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #FEF3C7;
+  border: 1px solid #D97706;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  color: #92400E;
+  line-height: 1.5;
+}
+
 /* ── Full-width shell override ───────────────────────────────────── */
 .fullWidthShell {
   grid-template-columns: 1fr;
