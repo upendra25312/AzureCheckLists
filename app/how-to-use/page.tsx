@@ -17,7 +17,7 @@ export default function HowToUsePage() {
               <p className="eyebrow">Docs</p>
               <h1 className="review-command-title">Understand the product, the workflows, and the outputs without reading internal product language.</h1>
               <p className="review-command-summary">
-                Azure Review Assistant helps teams start a review, inspect Azure guidance, work from
+                Rackspace Cloud Architecture Review Intelligence helps teams start a review, inspect Azure guidance, work from
                 findings and evidence, and export a usable review pack. These docs explain what the
                 product is for, what sign-in unlocks, and how to read the outputs.
               </p>
@@ -133,7 +133,7 @@ export default function HowToUsePage() {
           <article className="trace-card">
             <strong>What this is</strong>
             <p>
-              A review assistant for Azure architects that helps structure scope, findings,
+              An internal review intelligence product for Azure architects that helps structure scope, findings,
               evidence, pricing context, and exports.
             </p>
           </article>

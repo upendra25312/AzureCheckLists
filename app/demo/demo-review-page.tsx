@@ -73,7 +73,7 @@ const DEMO_FINDINGS = [
     findingStatement: "The Azure OpenAI instance is reachable directly over its public endpoint from any authenticated caller. No APIM gateway, rate-limit policy, or per-consumer quota is defined.",
     whyItMatters: "Direct endpoint exposure allows a single compromised API key to exhaust the provisioned throughput unit (PTU) budget in minutes. For a financial-services workload this constitutes both a cost and an availability risk.",
     recommendation: "Route all OpenAI traffic through APIM. Apply a rate-limit-by-key policy (e.g. 60 RPM per consumer). Enable diagnostic logging to Application Insights.",
-    evidenceBasis: "Extracted from Contoso_HLD_v2.1.pdf — section 6, AI integration.",
+    evidenceBasis: "Extracted from Contoso_HLD_v2.1.pdf - section 6, model service integration.",
     criticalBlocker: true,
     status: "Open",
     owner: null,
@@ -139,7 +139,7 @@ const DEMO_DOMAIN_SCORES = [
   { domain: "Operational Excellence", score: 75, weight: 15, reason: "IaC present (Bicep), CI/CD wired. Resource lock gap is low severity." },
   { domain: "Cost Optimization",      score: 83, weight: 10, reason: "Appropriate SKUs. Reserved instances planned. Minor gap: no APIM cost cap on OpenAI." },
   { domain: "Performance Efficiency", score: 88, weight:  8, reason: "Auto-scale configured. CDN in place. Load test results attached." },
-  { domain: "AI Readiness",           score: 70, weight:  5, reason: "Azure OpenAI integrated but lacking throttling and content filter configuration." },
+  { domain: "Model Service Readiness", score: 70, weight:  5, reason: "Azure OpenAI integrated but lacking throttling and content filter configuration." },
   { domain: "Sustainability",         score: 85, weight:  2, reason: "UK South has high renewable energy mix. No over-provisioned SKUs identified." },
 ];
 
@@ -214,7 +214,7 @@ function OverviewTab({ onTab }: { onTab: (t: StepKey) => void }) {
       <div style={{ background: "#FFF7ED", border: "1px solid #FED7AA", borderRadius: 10, padding: "16px 20px" }}>
         <p style={{ margin: "0 0 8px", fontSize: "0.82rem", fontWeight: 700, color: "#92400E", letterSpacing: "0.06em", textTransform: "uppercase" }}>Assessment summary</p>
         <p style={{ margin: 0, fontSize: "0.92rem", color: "#374151", lineHeight: 1.7 }}>
-          Contoso Financial Services — Azure Landing Zone review is in progress. AI recommendation: <strong>Needs Revision</strong>.
+          Contoso Financial Services — Azure Landing Zone review is in progress. Review recommendation: <strong>Needs Revision</strong>.
           Evidence readiness: <em>Ready with Gaps</em>. Overall score: <strong>72/100</strong>.
           Security (58) and Reliability (65) domains are below the 70-point approval threshold.
           {" "}<strong>{blockers} critical blockers</strong> must be resolved — no NSG on the application subnet and Azure OpenAI exposed without APIM throttling — before final sign-off.
@@ -460,7 +460,7 @@ function DecisionTab() {
         <p style={{ margin: "0 0 16px", fontSize: "0.82rem", fontWeight: 700, color: "#6B7280", letterSpacing: "0.06em", textTransform: "uppercase" }}>Decision record</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           {[
-            ["AI Recommendation",  "Needs Revision"],
+            ["Review Recommendation",  "Needs Revision"],
             ["Reviewer Decision",  "Pending — awaiting blocker resolution"],
             ["Reviewer",           DEMO_REVIEW.assignedReviewer],
             ["Reviewer Role",      "Senior Cloud Architect"],
@@ -491,7 +491,7 @@ function DecisionTab() {
           ))}
         </div>
         <p style={{ margin: "14px 0 0", fontSize: "0.85rem", color: "#4B5563", fontStyle: "italic", lineHeight: 1.6 }}>
-          The AI assessment provides a draft recommendation. The final decision, rationale, and any conditional approvals are recorded by the human reviewer and are immutable once submitted.
+          The structured assessment provides a draft recommendation. The final decision, rationale, and any conditional approvals are recorded by the human reviewer and are immutable once submitted.
         </p>
       </div>
     </div>
@@ -624,7 +624,7 @@ export function DemoReviewPage() {
           <section style={{ padding: "20px", borderRadius: "8px", border: "1px solid #E5E7EB", background: "#FFFFFF" }}>
             <p style={{ margin: "0 0 12px", color: "#111827", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>Assessment summary</p>
             <p style={{ color: "#374151", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>
-              {DEMO_REVIEW.projectName} review is in progress. AI recommendation: Needs Revision.
+              {DEMO_REVIEW.projectName} review is in progress. Review recommendation: Needs Revision.
               Evidence readiness: Ready with Gaps. Overall score: 72/100.
               Security and Reliability are below the 70-point threshold. 2 critical blockers must be resolved.
             </p>

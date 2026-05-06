@@ -11,7 +11,7 @@ export function HomepageReviewInitializer() {
           Review Azure designs faster with traceable checks, region fit, pricing context, and exportable review packs.
         </h1>
         <p className="dashboard-hero-summary">
-          Azure Review Assistant helps teams start a standard review quickly, step up into ARB-grade rigor when needed,
+          Rackspace Cloud Architecture Review Intelligence helps teams start a standard review quickly, step up into ARB-grade rigor when needed,
           and leave with outputs that are usable outside the product.
         </p>
 

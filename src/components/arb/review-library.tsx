@@ -248,7 +248,7 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
   if (!principal) {
     return (
       <div className="arb-signin-hero arb-session-diagnostics">
-        <img src="/logo.png" alt="Azure Review Assistant" className="arb-signin-mark" />
+        <img src="/logo.png" alt="Rackspace Cloud Architecture Review Intelligence" className="arb-signin-mark" />
         <p className="arb-signin-kicker">Architecture review mode</p>
         <h1 className="arb-signin-headline">
           Upload your design documents and get a framework-validated architecture review in minutes.
@@ -372,7 +372,7 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
             Optional but recommended. If you select files here, the new review opens with those files already staged and ready for analysis.
           </p>
           <p className="microcopy">
-            Accepted: PDF, Word, PowerPoint (.ppt or .pptx), Excel, diagrams, images, Markdown, text, IaC, and archive files. Convert legacy .ppt to .pptx for AI extraction.
+            Accepted: PDF, Word, PowerPoint (.ppt or .pptx), Excel, diagrams, images, Markdown, text, IaC, and archive files. Convert legacy .ppt to .pptx for review extraction.
           </p>
           {selectedFiles.length > 0 ? (
             <div className="arb-selected-files">

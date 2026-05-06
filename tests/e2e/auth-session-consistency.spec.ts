@@ -27,7 +27,7 @@ test.describe("shared auth session", () => {
 
     await page.goto("/");
 
-    await expect(page.getByText("Drop your HLD, SOW, or design pack here")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Start Azure Review" }).first()).toHaveAttribute("href", "/arb");
     await expect(page.getByText("octocat", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Sign in" })).toHaveCount(0);
     expect(authRequestCount).toBe(1);
