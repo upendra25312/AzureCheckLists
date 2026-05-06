@@ -14,8 +14,10 @@ const adminPrincipal = {
   }
 };
 
+const SITE_BRAND = "Rackspace Cloud Architecture Review Intelligence";
+
 async function expectSharedShell(page: Page, activeLabels: string[]) {
-  await expect(page.getByRole("link", { name: "Azure Review Assistant", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: SITE_BRAND, exact: true })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Primary sections" });
   const navLinks = nav.getByRole("link");
   await expect(navLinks).toHaveCount(3);
@@ -44,7 +46,7 @@ test.describe("shared app shell", () => {
     });
   });
 
-  test("renders the shared Azure Review Assistant shell on public workflow routes", async ({ page }) => {
+  test("renders the shared review intelligence shell on public workflow routes", async ({ page }) => {
     await page.goto("/arb");
     await expectSharedShell(page, ["Architecture Review"]);
     await expectHeaderSignInLink(page);
@@ -71,7 +73,7 @@ test.describe("shared app shell", () => {
 
     await page.goto("/admin/copilot");
 
-    await expect(page.getByRole("link", { name: "Azure Review Assistant", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: SITE_BRAND, exact: true })).toBeVisible();
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
     await expect(navLinks).toHaveCount(3);
     await expect(page.getByText("admin@contoso.com", { exact: true }).first()).toBeVisible();
@@ -88,7 +90,7 @@ test.describe("shared app shell", () => {
   test("keeps keyboard focus visible through the shared shell navigation", async ({ page }) => {
     await page.goto("/services");
 
-    const brandLink = page.getByRole("link", { name: "Azure Review Assistant", exact: true });
+    const brandLink = page.getByRole("link", { name: SITE_BRAND, exact: true });
     const archReviewLink = page.getByRole("link", { name: "Architecture Review", exact: true });
 
     await page.keyboard.press("Tab");

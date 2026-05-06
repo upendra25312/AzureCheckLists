@@ -11,7 +11,7 @@ const signedInPayload = {
   }
 } as const;
 
-test.describe("homepage Get Started CTA", () => {
+test.describe("homepage Start Azure Review CTA", () => {
   test("routes anonymous users to SWA login with /arb redirect", async ({ page }) => {
     await page.route("**/.auth/me", async (route) => {
       await route.fulfill({ json: anonymousPayload });
@@ -19,9 +19,9 @@ test.describe("homepage Get Started CTA", () => {
 
     await page.goto("/");
 
-    const getStartedLink = page.getByRole("link", { name: "Get Started", exact: true }).first();
-    await expect(getStartedLink).toBeVisible();
-    await expect(getStartedLink).toHaveAttribute(
+    const startAzureReviewLink = page.getByRole("link", { name: "Start Azure Review", exact: true }).first();
+    await expect(startAzureReviewLink).toBeVisible();
+    await expect(startAzureReviewLink).toHaveAttribute(
       "href",
       /\/\.auth\/login\/aad\?post_login_redirect_uri=.*%2Farb/
     );
@@ -34,8 +34,8 @@ test.describe("homepage Get Started CTA", () => {
 
     await page.goto("/");
 
-    const getStartedLink = page.getByRole("link", { name: "Get Started", exact: true }).first();
-    await expect(getStartedLink).toBeVisible();
-    await expect(getStartedLink).toHaveAttribute("href", "/arb");
+    const startAzureReviewLink = page.getByRole("link", { name: "Start Azure Review", exact: true }).first();
+    await expect(startAzureReviewLink).toBeVisible();
+    await expect(startAzureReviewLink).toHaveAttribute("href", "/arb");
   });
 });
