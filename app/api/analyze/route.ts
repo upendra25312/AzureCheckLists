@@ -90,7 +90,7 @@ export async function POST(request: Request) {
 
     if (fileExtension === ".ppt" || LEGACY_POWERPOINT_MIME_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "Legacy .ppt files are not supported for AI summary extraction. Convert the deck to .pptx and try again." },
+        { error: "Legacy .ppt files are not supported for review summary extraction. Convert the deck to .pptx and try again." },
         { status: 415 },
       );
     }

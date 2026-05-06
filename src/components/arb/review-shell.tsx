@@ -112,7 +112,7 @@ export function ArbReviewShell(props: {
   const postureActionHint = getPostureActionHint(review);
   const recommendationValue = review.finalDecision ?? review.recommendation ?? "Pending";
 
-  // Generate a derived summary when the AI model doesn't provide one
+  // Generate a derived summary when model-backed review output does not provide one.
   const derivedSummary = reviewSummary || (
     review.workflowState !== "Draft" && review.recommendation
       ? `${review.projectName} review is ${review.workflowState.toLowerCase()}. Recommendation: ${review.recommendation}. Evidence readiness: ${review.evidenceReadinessState}.${review.overallScore != null ? ` Overall score: ${review.overallScore}/100.` : ""}`

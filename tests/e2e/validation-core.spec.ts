@@ -97,8 +97,11 @@ test.describe("core validation requirements", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Architecture Review Board\nassessments, simplified."
+        name: "Rackspace Cloud Architecture Review Intelligence"
       })
+    ).toBeVisible();
+    await expect(
+      page.getByText("Azure review track available today. AWS and Google Cloud tracks planned for future expansion.")
     ).toBeVisible();
 
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
@@ -107,7 +110,7 @@ test.describe("core validation requirements", () => {
     await expect(navLinks.nth(1)).toHaveText("Service Explorer");
     await expect(navLinks.nth(2)).toHaveText("Demo");
 
-    await expect(page.getByText("Get Started", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Start Azure Review" }).first()).toBeVisible();
   });
 
   test("service explorer uses Open service view for anonymous users", async ({ page }) => {

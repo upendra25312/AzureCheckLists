@@ -49,8 +49,8 @@
   <path d="M55 84 L72 56 L89 84 Z" fill="#0078D4" opacity="0.85"/>
   <path d="M63 84 L80 63 L97 84 Z" fill="#50B3FF" opacity="0.5"/>
 
-  <text x="108" y="76" font-size="22" font-weight="700" fill="#0078D4" letter-spacing="-0.3">Azure Review Assistant</text>
-  <text x="108" y="100" font-size="15" fill="#6B7280">AI-powered architecture reviews · board-ready findings in minutes</text>
+  <text x="108" y="76" font-size="22" font-weight="700" fill="#0078D4" letter-spacing="-0.3">Rackspace Cloud Architecture Review Intelligence</text>
+  <text x="108" y="100" font-size="15" fill="#6B7280">Evidence-backed architecture reviews · board-ready findings in minutes</text>
 
   <!-- ── CARD 1 – Documents ── -->
   <g filter="url(#card-shadow)">
@@ -112,16 +112,16 @@
   <line x1="358" y1="305" x2="400" y2="305" stroke="#0078D4" stroke-width="2.5" stroke-dasharray="5 4"/>
   <polygon points="397,298 412,305 397,312" fill="#0078D4"/>
 
-  <!-- ── CARD 2 – AI Agent (highlighted) ── -->
+  <!-- ── CARD 2 - Review Intelligence (highlighted) ── -->
   <g filter="url(#ai-shadow)">
     <rect x="420" y="112" width="360" height="386" rx="16" fill="url(#ai-card-bg)"/>
   </g>
 
-  <!-- Decorative circles on AI card -->
+  <!-- Decorative circles on review card -->
   <circle cx="600" cy="250" r="160" fill="white" opacity="0.03"/>
   <circle cx="600" cy="250" r="120" fill="white" opacity="0.03"/>
 
-  <!-- AI Spark / brain icon -->
+  <!-- Review intelligence icon -->
   <circle cx="600" cy="198" r="38" fill="white" opacity="0.12"/>
   <!-- Star burst -->
   <path d="M600 172 L604 188 L620 192 L604 196 L600 212 L596 196 L580 192 L596 188 Z" fill="white"/>
@@ -136,7 +136,7 @@
   <line x1="600" y1="234" x2="600" y2="224" stroke="white" stroke-width="1.5" opacity="0.4"/>
   <line x1="564" y1="198" x2="574" y2="198" stroke="white" stroke-width="1.5" opacity="0.4"/>
 
-  <text x="600" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="white">AI Review Agent</text>
+  <text x="600" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="white">Review Intelligence</text>
   <text x="600" y="285" text-anchor="middle" font-size="13" fill="rgba(255,255,255,0.82)">Reads your documents end-to-end</text>
   <text x="600" y="305" text-anchor="middle" font-size="13" fill="rgba(255,255,255,0.82)">Checks 11 Azure frameworks in one pass</text>
   <text x="600" y="325" text-anchor="middle" font-size="13" fill="rgba(255,255,255,0.82)">Grounded in live Microsoft Learn docs</text>
@@ -228,6 +228,6 @@
 
   <!-- ── FOOTER ── -->
   <line x1="60" y1="540" x2="1140" y2="540" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="600" y="573" text-anchor="middle" font-size="14" fill="#9CA3AF" letter-spacing="0.2">Upload · AI review · Board-ready pack — Azure Review Assistant</text>
+  <text x="600" y="573" text-anchor="middle" font-size="14" fill="#9CA3AF" letter-spacing="0.2">Upload · Structured analysis · Board-ready pack - Rackspace internal use</text>
   <text x="600" y="596" text-anchor="middle" font-size="12" fill="#BFD9F5">jolly-sea-014792b10.6.azurestaticapps.net</text>
 </svg>

@@ -1,3 +1,3 @@
-export const SITE_NAME = "Azure Review Assistant";
+export const SITE_NAME = "Rackspace Cloud Architecture Review Intelligence";
 export const SITE_DESCRIPTION =
-  "Structured Azure architecture reviews with traceable findings, evidence-linked scoring, and exportable review packages.";
+  "Internal review intelligence for evidence-backed cloud architecture review preparation, human-approved decisions, and board-ready outputs.";

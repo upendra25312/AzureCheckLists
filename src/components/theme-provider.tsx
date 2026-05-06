@@ -92,17 +92,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           <div className="site-footer-inner">
             {/* Brand + mission */}
             <div className="site-footer-brand">
-              <img src="/logo.png" alt="Azure Review Assistant" className="site-footer-logo" />
-              <span className="site-footer-brand-name">Azure Review Assistant</span>
+              <img src="/logo.png" alt="Rackspace Cloud Architecture Review Intelligence" className="site-footer-logo" />
+              <span className="site-footer-brand-name">Rackspace Cloud Architecture Review Intelligence</span>
               <p className="site-footer-brand-desc">
-                Architecture reviews grounded in Microsoft Well&#8209;Architected, Cloud Adoption Framework, Azure Landing Zone, and Zero Trust.
+                Internal review intelligence grounded in Microsoft Well&#8209;Architected, Cloud Adoption Framework, Azure Landing Zone, and Zero Trust guidance.
               </p>
             </div>
 
             {/* Trust links */}
             <div className="site-footer-links">
               <p className="site-footer-link-group-label">Product</p>
-              <a href="/demo" className="site-footer-link">Live Demo</a>
+              <a href="/demo" className="site-footer-link">Demo Review</a>
               <a href="/arb" className="site-footer-link">Start a Review</a>
               <a href="/services" className="site-footer-link">Service Explorer</a>
             </div>
@@ -119,16 +119,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               <a href="https://github.com/upendra25312/AzureCheckLists/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" className="site-footer-link">Security Policy</a>
               <span className="site-footer-notice">
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" style={{display:"inline",verticalAlign:"-2px",marginRight:4}}><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" strokeWidth="1.2"/><path d="M6.5 4v3.5M6.5 9v.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
-                Files auto-deleted after 7 days
+                Internal Rackspace use only
               </span>
-              <span className="site-footer-notice">Internal tool — Rackspace employees only</span>
+              <span className="site-footer-notice">Human sign-off required for review decisions</span>
             </div>
           </div>
 
           <div className="site-footer-copy">
-            <span>© 2026 Rackspace Technology. Azure Review Assistant v0.1.0.</span>
+            <span>© 2026 Rackspace Technology. Rackspace Cloud Architecture Review Intelligence v0.1.0.</span>
             <span className="site-footer-copy-sep">·</span>
-            <span>Built on Azure Static Web Apps · Azure AI · Microsoft Learn</span>
+            <span>Built on Azure Static Web Apps · Microsoft Learn-backed guidance · Rackspace internal use</span>
           </div>
         </footer>
       </div>

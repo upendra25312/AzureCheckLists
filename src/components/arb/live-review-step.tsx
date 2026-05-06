@@ -754,7 +754,7 @@ export function ArbLiveReviewStep(props: {
             />
           </label>
           <div className="arb-upload-helper-text" style={{marginTop: '0.5rem', marginBottom: '0.5rem'}}>
-            Accepted: PDF, DOCX, PPTX, XLSX, images, diagrams, Markdown, and more. Convert legacy .ppt to .pptx before starting AI extraction.
+            Accepted: PDF, DOCX, PPTX, XLSX, images, diagrams, Markdown, and more. Convert legacy .ppt to .pptx before starting review extraction.
           </div>
           {uploadSaving ? (
             <p className="arb-upload-status arb-upload-status-progress">Uploading files…</p>
