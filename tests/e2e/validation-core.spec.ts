@@ -101,7 +101,7 @@ test.describe("core validation requirements", () => {
       })
     ).toBeVisible();
     await expect(
-      page.getByText("Azure review track available today. AWS and Google Cloud tracks planned for future expansion.")
+      page.getByText("Azure Architecture Review Intelligence is available today. AWS and Google Cloud review tracks are planned for future expansion.")
     ).toBeVisible();
 
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");

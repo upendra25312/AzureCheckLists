@@ -95,7 +95,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               <img src="/logo.png" alt="Rackspace Cloud Architecture Review Intelligence" className="site-footer-logo" />
               <span className="site-footer-brand-name">Rackspace Cloud Architecture Review Intelligence</span>
               <p className="site-footer-brand-desc">
-                Internal review intelligence grounded in Microsoft Well&#8209;Architected, Cloud Adoption Framework, Azure Landing Zone, and Zero Trust guidance.
+                Internal review intelligence for evidence-backed cloud architecture reviews. Azure Architecture Review Intelligence is available today, aligned to Microsoft Well&#8209;Architected, Cloud Adoption Framework, Azure Landing Zone, and Zero Trust guidance. AWS and Google Cloud review tracks are planned for future expansion.
               </p>
             </div>
 

@@ -165,7 +165,7 @@ export default function HomeClientSection() {
             human-approved decisions, and board-ready outputs.
           </p>
           <p className="review-status-line">
-            Azure review track available today. AWS and Google Cloud tracks planned for future expansion.
+            Azure Architecture Review Intelligence is available today. AWS and Google Cloud review tracks are planned for future expansion.
           </p>
           <div className="review-hero-actions" aria-label="Primary actions">
             <a href={getStartedHref} className="review-btn review-btn-primary">Start Azure Review</a>
