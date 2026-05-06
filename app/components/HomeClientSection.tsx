@@ -169,7 +169,7 @@ export default function HomeClientSection() {
           </p>
           <div className="review-hero-actions" aria-label="Primary actions">
             <a href={getStartedHref} className="review-btn review-btn-primary">Start Azure Review</a>
-            <a href="/services" className="review-btn review-btn-secondary">Explore Service Baselines</a>
+            <a href="/services" className="review-btn review-btn-secondary">Explore Azure Service Baselines</a>
             <a href="/demo" className="review-text-link">View Demo Review</a>
           </div>
           {signedIn && latestReview && (
@@ -306,7 +306,7 @@ export default function HomeClientSection() {
         <div className="review-section-head">
           <p className="review-eyebrow">Azure baseline examples</p>
           <h2 id="baselines-title">Azure service baselines available today</h2>
-          <p>The service baseline model is designed so AWS and Google Cloud service baselines can be added later.</p>
+          <p>Service Explorer currently contains Azure service baselines only. AWS and Google Cloud service baselines are planned for future expansion.</p>
         </div>
         <div className="review-service-grid">
           {azureServices.map(([name, href]) => (
@@ -322,7 +322,7 @@ export default function HomeClientSection() {
         <h2 id="final-cta-title">Make every cloud architecture review more consistent, evidence-based, and easier to defend.</h2>
         <div className="review-hero-actions">
           <a href={getStartedHref} className="review-btn review-btn-primary">Start Azure Review</a>
-          <a href="/services" className="review-btn review-btn-secondary">Open Service Explorer</a>
+          <a href="/services" className="review-btn review-btn-secondary">Open Azure Service Explorer</a>
         </div>
       </section>
     </main>

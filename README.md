@@ -44,7 +44,7 @@ Shows a complete Contoso Financial Services — Azure Landing Zone review with s
 - **Evidence-linked findings** — every finding references the specific framework principle and a `learn.microsoft.com` URL
 - **Human-led decisions** — reviewer accepts, overrides, or rejects each finding; the tool never decides
 - **Export formats** — CSV, HTML, Markdown (board-ready scorecard pack)
-- **Service Explorer** — browse 100+ Azure services for instant WAF findings, no sign-in needed
+- **Azure Service Explorer** — browse 100+ Azure services for instant WAF findings, no sign-in needed
 - **Public demo** — full ARB workflow demonstrable without an account
 
 ---
@@ -113,7 +113,7 @@ AzureCheckLists/
 ├── app/                    # Next.js 16 app router pages
 │   ├── arb/                # ARB review workflow routes
 │   ├── demo/               # Public demo (no auth)
-│   └── services/           # Service Explorer
+│   └── services/           # Azure Service Explorer
 ├── src/
 │   ├── components/         # React components
 │   │   └── arb/            # ARB-specific components (findings, scorecard, evidence…)

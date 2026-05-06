@@ -21,7 +21,7 @@ export default function ExplorerAuthCta() {
   return (
     <span
       className="chip"
-      title="The Service Explorer is fully usable without signing in. Sign in is only required for the ARB review workflow."
+      title="The Azure Service Explorer is fully usable without signing in. Sign in is only required for the ARB review workflow."
       aria-label="No sign-in required to use the explorer"
     >
       No sign-in required

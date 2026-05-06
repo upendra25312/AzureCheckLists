@@ -20,7 +20,7 @@ export default function Header() {
         </Link>
         <nav className="home-link-nav" aria-label="Main navigation">
           <Link href="/arb" className="home-link-nav-item">Architecture Review</Link>
-          <Link href="/services" className="home-link-nav-item">Service Explorer</Link>
+          <Link href="/services" className="home-link-nav-item">Azure Service Explorer</Link>
           <Link href={"/demo" as Route} className="home-link-nav-item">Demo</Link>
         </nav>
       </div>

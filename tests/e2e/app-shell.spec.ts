@@ -22,7 +22,7 @@ async function expectSharedShell(page: Page, activeLabels: string[]) {
   const navLinks = nav.getByRole("link");
   await expect(navLinks).toHaveCount(3);
   await expect(navLinks.nth(0)).toHaveText("Architecture Review");
-  await expect(navLinks.nth(1)).toHaveText("Service Explorer");
+  await expect(navLinks.nth(1)).toHaveText("Azure Service Explorer");
   await expect(navLinks.nth(2)).toHaveText("Demo");
 
   for (const label of activeLabels) {
@@ -52,7 +52,7 @@ test.describe("shared app shell", () => {
     await expectHeaderSignInLink(page);
 
     await page.goto("/services");
-    await expectSharedShell(page, ["Service Explorer"]);
+    await expectSharedShell(page, ["Azure Service Explorer"]);
     await expectHeaderSignInLink(page);
 
     await page.goto("/decision-center", { waitUntil: "domcontentloaded" });

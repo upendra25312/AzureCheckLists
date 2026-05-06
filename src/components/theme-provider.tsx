@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     href: "/services" as Route,
-    label: "Service Explorer",
+    label: "Azure Service Explorer",
     matchPrefixes: ["/services", "/technologies"],
   },
   {
@@ -104,7 +104,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
               <p className="site-footer-link-group-label">Product</p>
               <a href="/demo" className="site-footer-link">Demo Review</a>
               <a href="/arb" className="site-footer-link">Start a Review</a>
-              <a href="/services" className="site-footer-link">Service Explorer</a>
+              <a href="/services" className="site-footer-link">Azure Service Explorer</a>
             </div>
 
             <div className="site-footer-links">

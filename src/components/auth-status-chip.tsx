@@ -50,7 +50,7 @@ export function AuthStatusChip() {
               Architecture Review
             </Link>
             <Link href="/services" className="secondary-button">
-              Service Explorer
+              Azure Service Explorer
             </Link>
             <a href={buildLogoutUrl("/")} className="ghost-button">
               Sign out

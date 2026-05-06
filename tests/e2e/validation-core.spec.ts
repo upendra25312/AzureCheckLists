@@ -86,7 +86,7 @@ const pricingResponse = {
 } as const;
 
 test.describe("core validation requirements", () => {
-  test("homepage keeps anonymous nav to Architecture Review and Service Explorer", async ({
+  test("homepage keeps anonymous nav to Architecture Review and Azure Service Explorer", async ({
     page
   }) => {
     await page.route("**/.auth/me", async (route) => {
@@ -107,7 +107,7 @@ test.describe("core validation requirements", () => {
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
     await expect(navLinks).toHaveCount(3);
     await expect(navLinks.nth(0)).toHaveText("Architecture Review");
-    await expect(navLinks.nth(1)).toHaveText("Service Explorer");
+    await expect(navLinks.nth(1)).toHaveText("Azure Service Explorer");
     await expect(navLinks.nth(2)).toHaveText("Demo");
 
     await expect(page.getByRole("link", { name: "Start Azure Review" }).first()).toBeVisible();
