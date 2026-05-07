@@ -32,7 +32,7 @@ for (const { width, height } of VIEWPORTS) {
     }));
     expect(
       overflow.scrollWidth,
-      `Horizontal overflow at viewport ${window}: scrollWidth=${overflow.scrollWidth} clientWidth=${overflow.clientWidth}`,
+      `Horizontal overflow at viewport ${width}x${height}: scrollWidth=${overflow.scrollWidth} clientWidth=${overflow.clientWidth}`,
     ).toBeLessThanOrEqual(overflow.clientWidth);
 
     // Every heading must also not overflow its container.
