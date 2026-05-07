@@ -11845,3 +11845,149 @@ button.chip:disabled:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 2
+   PlatformValueCards + WorkflowDiagram
+   (appended — see design.md § components for rationale)
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Value cards (Req 2.1–2.4, 3.5) ── */
+.review-value-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.review-value-card:hover {
+  border-color: #c8102e;
+  box-shadow: 0 6px 22px rgba(200, 16, 46, 0.08);
+  transform: translateY(-1px);
+}
+
+.review-value-card h3 {
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.review-value-card p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.55;
+  font-size: 0.94rem;
+}
+
+.review-card-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--rxt-red);
+  flex: 0 0 auto;
+}
+
+/* ── Workflow diagram (Req 3.1–3.6) ── */
+.review-workflow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-workflow-grid .review-workflow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 14px;
+  row-gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid #dbe5ee;
+  border-right: 1px solid #dbe5ee;
+  border-radius: 10px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.review-workflow-step-number {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--rxt-red-dim);
+  color: var(--rxt-red);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+}
+
+.review-workflow-step-icon {
+  grid-column: 2;
+  grid-row: 1;
+  width: 22px;
+  height: 22px;
+  color: var(--rxt-red);
+}
+
+.review-workflow-step h3 {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.review-workflow-step p {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.review-workflow-connector {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  flex: 0 0 auto;
+}
+
+.review-workflow-connector svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1024px) {
+  .review-workflow-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .review-workflow-grid .review-workflow-step {
+    border-radius: 10px;
+    border: 1px solid #dbe5ee;
+    margin: 0 4px;
+  }
+
+  .review-workflow-connector {
+    display: inline-flex;
+  }
+
+  /* When connectors are used as siblings we still keep numbered cards readable */
+}

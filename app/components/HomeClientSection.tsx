@@ -8,10 +8,12 @@ import type { ArbReviewSummary } from "@/arb/types";
 import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
 import { trackArbEvent } from "@/lib/telemetry";
 import HeroSection from "./home/HeroSection";
+import PlatformValueCards from "./home/PlatformValueCards";
+import WorkflowDiagram from "./home/WorkflowDiagram";
 
 /**
  * ────────────────────────────────────────────────────────────────────────────
- * Homepage orchestrator (Product-Grade Homepage Redesign — Increment 1).
+ * Homepage orchestrator (Product-Grade Homepage Redesign).
  *
  * Owns the session + resume-review state and composes the page.  New section
  * components live under ./home/.  Increments 2–6 replace more of the legacy
@@ -19,34 +21,6 @@ import HeroSection from "./home/HeroSection";
  * Playwright contracts stay green at every increment boundary.
  * ────────────────────────────────────────────────────────────────────────────
  */
-
-const valueCards = [
-  {
-    title: "Evidence-backed review preparation",
-    body: "Helps Rackspace teams analyse uploaded design evidence and surface risks, gaps, and review observations.",
-  },
-  {
-    title: "Framework-aligned architecture checks",
-    body: "The Azure track aligns findings to Azure Well-Architected Framework, Microsoft Cloud Adoption Framework, Azure Landing Zone principles, Zero Trust, and Microsoft Learn-backed guidance.",
-    chips: ["AWS Well-Architected planned", "Google Cloud Architecture Framework planned"],
-  },
-  {
-    title: "Human-led governance",
-    body: "Findings remain architect-reviewed with accept, reject, override, reviewer notes, and final sign-off controls.",
-  },
-  {
-    title: "Board-ready outputs",
-    body: "Produces structured outputs for review boards, delivery teams, and leadership reporting. Current exports include Markdown, HTML, and CSV.",
-  },
-];
-
-const workflowSteps = [
-  ["01", "Upload architecture evidence", "Submit HLDs, SOWs, diagrams, spreadsheets, and supporting review artifacts."],
-  ["02", "Analyse against review baselines", "Compare evidence with Azure review baselines and source-backed guidance."],
-  ["03", "Review findings and confidence", "Inspect evidence-linked findings, severity, reviewer context, and confidence where available."],
-  ["04", "Accept, reject, or override", "Keep architects in control of findings, rationale, notes, and final judgement."],
-  ["05", "Export review-ready output", "Prepare structured review packages for boards, delivery teams, and leadership follow-up."],
-];
 
 const reviewTracks = [
   {
@@ -180,56 +154,22 @@ export default function HomeClientSection() {
         resumeLabel={latestReview?.projectName ?? null}
         resumeStatus={latestReview?.workflowState ?? null}
       />
+      <PlatformValueCards />
+      <WorkflowDiagram />
       <LegacyHomeTail getStartedHref={getStartedHref} />
     </main>
   );
 }
 
 // ────────────────────────────────────────────────────────────────────────────
-// LegacyHomeTail — verbatim carry-over of the pre-redesign JSX blocks that
-// Increments 2–6 will replace section by section.  Not exported; lives in the
-// same module so the orchestrator can drop it in one edit when it is empty.
+// LegacyHomeTail — remaining pre-redesign JSX blocks that later increments
+// will replace section by section.  Not exported; lives in the same module so
+// the orchestrator can drop it in one edit when it is empty.
 // ────────────────────────────────────────────────────────────────────────────
 
 function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
   return (
     <>
-      <section className="review-section" aria-labelledby="platform-does-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Platform role</p>
-          <h2 id="platform-does-title">What the platform does</h2>
-        </div>
-        <div className="review-card-grid review-card-grid-4">
-          {valueCards.map((card) => (
-            <article key={card.title} className="review-card">
-              <h3>{card.title}</h3>
-              <p>{card.body}</p>
-              {card.chips && (
-                <div className="review-chip-row">
-                  {card.chips.map((chip) => <span key={chip} className="review-chip review-chip-muted">{chip}</span>)}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="review-section" aria-labelledby="workflow-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Review workflow</p>
-          <h2 id="workflow-title">From evidence to review decision</h2>
-        </div>
-        <div className="review-workflow">
-          {workflowSteps.map(([step, title, body]) => (
-            <article key={step} className="review-workflow-step">
-              <span>{step}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="review-section" aria-labelledby="tracks-title">
         <div className="review-section-head">
           <p className="review-eyebrow">Current and future tracks</p>

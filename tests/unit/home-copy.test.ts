@@ -123,3 +123,32 @@ describe("HOME_COPY.hero — Property P9: Hyperbole and Endorsement Absence", ()
     );
   });
 });
+
+/**
+ * Validates: Requirements 2.3
+ * Validates: Property P2 (Card Description Word Ceilings — platform values ≤ 18 words)
+ */
+describe("HOME_COPY.platformValues — Property P2: ≤ 18 words per card body", () => {
+  const cards = HOME_COPY.platformValues;
+
+  it("each platform value card body has ≤ 18 whitespace-separated words (deterministic)", () => {
+    for (const card of cards) {
+      const wordCount = card.body.trim().split(/\s+/).filter(Boolean).length;
+      expect(
+        wordCount,
+        `Card "${card.title}" body exceeds 18 words: "${card.body}" (${wordCount} words)`,
+      ).toBeLessThanOrEqual(18);
+    }
+  });
+
+  it("fast-check: randomly selecting any card's body always yields wordCount ≤ 18", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: cards.length - 1 }), (index) => {
+        const body = cards[index].body;
+        const wordCount = body.trim().split(/\s+/).filter(Boolean).length;
+        expect(wordCount).toBeLessThanOrEqual(18);
+      }),
+      { numRuns: 200 },
+    );
+  });
+});

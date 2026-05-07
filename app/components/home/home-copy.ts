@@ -26,6 +26,66 @@ export const HOME_COPY = {
       "Export-ready outputs",
     ] as const,
   },
+
+  /**
+   * "What the platform does" — exactly four cards in documented order.
+   * Each body MUST remain ≤ 18 whitespace-separated words (Req 2.3, Property P2).
+   */
+  platformValues: [
+    {
+      title: "Evidence-backed Review",
+      body: "Upload architecture documents and generate traceable findings.",
+    },
+    {
+      title: "Framework-Aligned Checks",
+      body: "Map findings to Well-Architected, Cloud Adoption Framework, Landing Zone, and security controls.",
+    },
+    {
+      title: "Human-Led Governance",
+      body: "Architects review, approve, reject, or override recommendations.",
+    },
+    {
+      title: "Board-Ready Outputs",
+      body: "Export executive summaries, findings registers, and decision packs.",
+    },
+  ] as const,
+
+  /**
+   * "How it works" — six sequential workflow steps (Req 3.1–3.2).
+   * Each explanation is a single line.
+   */
+  workflow: [
+    {
+      number: "01",
+      label: "Upload Evidence",
+      explanation: "Submit HLDs, SOWs, diagrams, and supporting artifacts.",
+    },
+    {
+      number: "02",
+      label: "Analyze Against Frameworks",
+      explanation: "Compare evidence with CAF, WAF, and Landing Zone baselines.",
+    },
+    {
+      number: "03",
+      label: "Generate Findings",
+      explanation: "Surface evidence-linked risks, gaps, and review observations.",
+    },
+    {
+      number: "04",
+      label: "Architect Review",
+      explanation: "Accept, reject, override, or annotate each finding.",
+    },
+    {
+      number: "05",
+      label: "Approve Decisions",
+      explanation: "Capture final sign-off with reviewer rationale.",
+    },
+    {
+      number: "06",
+      label: "Export Board Pack",
+      explanation: "Produce executive summary, risk register, and decision log.",
+    },
+  ] as const,
 } as const;
 
 export type HomeCopy = typeof HOME_COPY;
