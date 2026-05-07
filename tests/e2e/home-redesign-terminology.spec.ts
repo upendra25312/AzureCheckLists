@@ -29,8 +29,8 @@ const HYPERBOLE_PHRASES = [
 ] as const;
 
 async function readMainText(page: import("@playwright/test").Page): Promise<string> {
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("load");
   const text = await page.locator("main").innerText();
   return text ?? "";
 }
