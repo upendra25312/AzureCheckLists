@@ -86,6 +86,44 @@ export const HOME_COPY = {
       explanation: "Produce executive summary, risk register, and decision log.",
     },
   ] as const,
+
+  /**
+   * "See the Review Cockpit" — section heading and tile labels (Req 4).
+   */
+  cockpit: {
+    sectionTitle: "See the Review Cockpit",
+    tileLabels: {
+      score: "Review score",
+      severity: "Findings by severity",
+      confidence: "Evidence confidence",
+      waf: "WAF pillar status",
+      caf: "CAF design area coverage",
+      heatmap: "Risk heatmap",
+      decisions: "Reviewer decisions",
+      status: "Overall status",
+      risks: "Open risks",
+      exports: "Export controls",
+    },
+    exportDisabledNote:
+      "Sample preview. Open a review to enable exports.",
+    exportFormats: ["PDF", "Word", "Excel"] as const,
+    overallStatus: "In Review",
+  },
+
+  /**
+   * Sample architecture finding card (Req 5.3 — literal defaults).
+   */
+  sampleFinding: {
+    sectionTitle: "Evidence-linked finding example",
+    title: "Public access is enabled on a storage account",
+    severity: "High",
+    affectedService: "Azure Storage Account",
+    frameworkMapping: "Security / Governance / Policy",
+    evidenceSource: "Uploaded design document",
+    recommendation: "Use private endpoint",
+    reviewerDecision: "Accepted",
+    exportStatus: "Included in board pack",
+  },
 } as const;
 
 export type HomeCopy = typeof HOME_COPY;

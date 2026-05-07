@@ -10,6 +10,8 @@ import { trackArbEvent } from "@/lib/telemetry";
 import HeroSection from "./home/HeroSection";
 import PlatformValueCards from "./home/PlatformValueCards";
 import WorkflowDiagram from "./home/WorkflowDiagram";
+import ReviewCockpitPreview from "./home/ReviewCockpitPreview";
+import SampleFindingCard from "./home/SampleFindingCard";
 
 /**
  * ────────────────────────────────────────────────────────────────────────────
@@ -47,20 +49,6 @@ const reviewTracks = [
   },
 ];
 
-const decisionOutcomes = [
-  ["Approved", "Architecture evidence supports review approval."],
-  ["Approved with Conditions", "Architecture can proceed with specific conditions or actions to close."],
-  ["Needs Revision", "Important design gaps must be corrected before approval."],
-  ["Not Ready for Review", "Evidence is incomplete or major blockers prevent a meaningful review."],
-];
-
-const audienceCards = [
-  ["Cloud Architect", "Helps prepare structured findings, evidence-backed observations, and defensible review decisions."],
-  ["Security Architect", "Helps identify identity, network, encryption, private access, monitoring, and Zero Trust gaps."],
-  ["Project Manager", "Helps track review status, conditions to close, blockers, owners, and follow-up actions."],
-  ["Practice Lead", "Helps improve review consistency, reusable patterns, and architecture governance quality."],
-];
-
 const governancePoints = [
   "Internal Rackspace use only",
   "Human sign-off required",
@@ -69,18 +57,6 @@ const governancePoints = [
   "Finding confidence where implemented",
   "Explicit limitations and reviewer control",
   "No replacement for architecture judgement",
-];
-
-const azureServices = [
-  ["API Management", "/services/api-management"],
-  ["Application Gateway", "/services/azure-application-gateway"],
-  ["Azure Firewall", "/services/azure-firewall"],
-  ["AKS", "/services/azure-kubernetes-service-aks"],
-  ["Key Vault", "/services/azure-key-vault"],
-  ["Private DNS", "/services/azure-private-dns"],
-  ["Azure AI Foundry", "/services/azure-ai-foundry"],
-  ["Azure OpenAI", "/services/azure-openai"],
-  ["Azure Monitor", "/services/azure-monitor"],
 ];
 
 function getActiveStep(review: ArbReviewSummary): number {
@@ -156,6 +132,8 @@ export default function HomeClientSection() {
       />
       <PlatformValueCards />
       <WorkflowDiagram />
+      <ReviewCockpitPreview />
+      <SampleFindingCard />
       <LegacyHomeTail getStartedHref={getStartedHref} />
     </main>
   );
@@ -196,37 +174,6 @@ function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
         </div>
       </section>
 
-      <section className="review-section" aria-labelledby="outcomes-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Decision model</p>
-          <h2 id="outcomes-title">Review decision outcomes</h2>
-        </div>
-        <div className="review-card-grid review-card-grid-4">
-          {decisionOutcomes.map(([title, body]) => (
-            <article key={title} className="review-outcome-card">
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="review-section" aria-labelledby="teams-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Rackspace delivery roles</p>
-          <h2 id="teams-title">Built for Rackspace cloud delivery teams</h2>
-          <p>Pre-sales and alliance teams can use review outputs to support better solution shaping and client-ready narratives.</p>
-        </div>
-        <div className="review-card-grid review-card-grid-4">
-          {audienceCards.map(([title, body]) => (
-            <article key={title} className="review-card">
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="review-section review-governance-section" aria-labelledby="governance-title">
         <div className="review-section-head">
           <p className="review-eyebrow">Trust and governance</p>
@@ -238,22 +185,6 @@ function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
               <span aria-hidden="true" />
               <p>{point}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="review-section" aria-labelledby="baselines-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Azure baseline examples</p>
-          <h2 id="baselines-title">Azure service baselines available today</h2>
-          <p>Service Explorer currently contains Azure service baselines only. AWS and Google Cloud service baselines are planned for future expansion.</p>
-        </div>
-        <div className="review-service-grid">
-          {azureServices.map(([name, href]) => (
-            <a key={name} href={href} className="review-service-card">
-              <span>{name}</span>
-              <small>Open baseline</small>
-            </a>
           ))}
         </div>
       </section>

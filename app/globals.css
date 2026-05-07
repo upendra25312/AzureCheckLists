@@ -11991,3 +11991,323 @@ button.chip:disabled:hover {
 
   /* When connectors are used as siblings we still keep numbered cards readable */
 }
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 3
+   ReviewCockpitPreview + SampleFindingCard + SeverityBadge
+   ═══════════════════════════════════════════════════════ */
+
+/* ── New Critical severity tier (Req 5.4) ── */
+.sev-badge--critical {
+  border-left-color: var(--sev-critical);
+  background: var(--sev-critical-bg);
+  color: var(--sev-critical);
+}
+
+.sev-badge .sev-badge-glyph {
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  flex: 0 0 auto;
+}
+
+/* ── Review cockpit (Req 4.1–4.4) ── */
+.review-cockpit {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 14px;
+  background: var(--cockpit-surface);
+  color: #0f172a;
+}
+
+.review-cockpit-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.review-cockpit-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.review-cockpit-tile-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin: 0;
+}
+
+.review-cockpit-tile-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.review-cockpit-tile-sub {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0;
+}
+
+.review-cockpit-tile--score {
+  grid-column: span 3;
+  align-items: center;
+  text-align: center;
+}
+
+.review-cockpit-tile--severity { grid-column: span 5; }
+.review-cockpit-tile--confidence { grid-column: span 4; }
+.review-cockpit-tile--waf { grid-column: span 6; }
+.review-cockpit-tile--caf { grid-column: span 6; }
+.review-cockpit-tile--heatmap { grid-column: span 7; }
+.review-cockpit-tile--decisions { grid-column: span 5; }
+.review-cockpit-tile--status { grid-column: span 4; }
+.review-cockpit-tile--risks { grid-column: span 4; }
+.review-cockpit-tile--exports { grid-column: span 4; }
+
+.review-cockpit-score-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-cockpit-score-ring svg { width: 72px; height: 72px; }
+
+.review-cockpit-sev-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-sev-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  background: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.review-cockpit-sev-cell strong {
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.review-cockpit-sev-cell--critical { border-left-color: var(--sev-critical); }
+.review-cockpit-sev-cell--high     { border-left-color: var(--sev-high); }
+.review-cockpit-sev-cell--medium   { border-left-color: var(--sev-medium); }
+.review-cockpit-sev-cell--low      { border-left-color: var(--sev-low); }
+
+.review-cockpit-pillar-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.review-cockpit-pillar-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.review-cockpit-pillar-status--aligned { color: #166534; }
+.review-cockpit-pillar-status--partial { color: #8a4b08; }
+.review-cockpit-pillar-status--at-risk { color: #991b1b; }
+
+.review-cockpit-caf-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.review-cockpit-caf-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--heatmap-1);
+  justify-self: end;
+}
+
+.review-cockpit-caf-dot--covered { background: var(--heatmap-3); }
+.review-cockpit-caf-dot--partial { background: var(--heatmap-2); }
+.review-cockpit-caf-dot--gap     { background: #e5e7eb; border: 1px solid var(--border-md); }
+
+.review-cockpit-heatmap {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.review-cockpit-heatmap-corner,
+.review-cockpit-heatmap-row-label,
+.review-cockpit-heatmap-col-label {
+  padding: 4px 6px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.review-cockpit-heatmap-col-label { text-align: center; }
+
+.review-cockpit-heatmap-cell {
+  min-height: 26px;
+  border-radius: 4px;
+}
+
+.review-cockpit-heatmap-cell--0 { background: var(--heatmap-0); }
+.review-cockpit-heatmap-cell--1 { background: var(--heatmap-1); }
+.review-cockpit-heatmap-cell--2 { background: var(--heatmap-2); }
+.review-cockpit-heatmap-cell--3 { background: var(--heatmap-3); }
+
+.review-cockpit-decisions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-decisions div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.review-cockpit-decisions strong {
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.review-cockpit-export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.review-cockpit-export-controls button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-md);
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.review-cockpit-export-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.74;
+}
+
+.review-cockpit-export-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .review-cockpit-grid { grid-template-columns: 1fr; }
+  .review-cockpit-grid > * { grid-column: 1 / -1 !important; }
+  .review-cockpit-pillar-row { grid-template-columns: repeat(2, 1fr); }
+  .review-cockpit-heatmap { grid-template-columns: auto repeat(5, minmax(36px, 1fr)); font-size: 0.7rem; }
+}
+
+/* ── Sample finding card (Req 5.1–5.4) ── */
+.review-finding-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.review-finding-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.review-finding-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.review-finding-card dl {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.review-finding-field {
+  display: contents;
+}
+
+.review-finding-field-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.review-finding-field-value {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .review-finding-card dl {
+    grid-template-columns: 1fr;
+  }
+  .review-finding-field-label {
+    margin-top: 4px;
+  }
+}
