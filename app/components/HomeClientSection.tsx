@@ -302,6 +302,34 @@ export default function HomeClientSection() {
         </div>
       </section>
 
+      <section className="review-section review-partners-section" aria-labelledby="partners-title">
+        <div className="review-section-head">
+          <p className="review-eyebrow">Strategic cloud partnerships</p>
+          <h2 id="partners-title">Multi-cloud review intelligence</h2>
+          <p>Aligned to the architecture frameworks of the world&apos;s leading cloud providers.</p>
+        </div>
+        <div className="review-partners-grid">
+          <div className="review-partner-card review-partner-card-active">
+            <span className="review-partner-icon">☁️</span>
+            <strong>Microsoft Azure</strong>
+            <span className="review-status-badge review-status-badge-live">Available</span>
+            <p>Well-Architected Framework, Cloud Adoption Framework, Landing Zones, Zero Trust</p>
+          </div>
+          <div className="review-partner-card review-partner-card-planned">
+            <span className="review-partner-icon">☁️</span>
+            <strong>Amazon Web Services</strong>
+            <span className="review-status-badge review-status-badge-planned">Planned</span>
+            <p>AWS Well-Architected Framework, AWS service baselines</p>
+          </div>
+          <div className="review-partner-card review-partner-card-planned">
+            <span className="review-partner-icon">☁️</span>
+            <strong>Google Cloud</strong>
+            <span className="review-status-badge review-status-badge-planned">Planned</span>
+            <p>Google Cloud Architecture Framework, GCP service baselines</p>
+          </div>
+        </div>
+      </section>
+
       <section className="review-section" aria-labelledby="baselines-title">
         <div className="review-section-head">
           <p className="review-eyebrow">Azure baseline examples</p>

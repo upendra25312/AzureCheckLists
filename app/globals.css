@@ -256,6 +256,14 @@ pre {
 .home-brand-logo {
   width: 32px;
   height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.home-brand-wordmark {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
 }
 
 .home-brand-name {
@@ -424,8 +432,8 @@ pre {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  object-fit: contain;
-  border-radius: 6px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .topbar-brand-name {
@@ -594,6 +602,18 @@ pre {
   height: 36px;
   border-radius: 8px;
   object-fit: contain;
+}
+
+.site-footer-logo-wordmark {
+  width: auto;
+  height: 24px;
+  border-radius: 0;
+}
+
+.site-footer-legal {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  margin: 8px 0 0;
 }
 
 .site-footer-brand-name {
@@ -11169,10 +11189,22 @@ button.chip:disabled:hover {
   border: 1px solid #bbebcb;
 }
 
+.review-hero .review-status-badge-live {
+  background: rgba(22, 101, 52, 0.2);
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.3);
+}
+
 .review-status-badge-planned {
   background: #f1f5f9;
   color: #64748b;
   border: 1px solid #dbe3ec;
+}
+
+.review-hero .review-status-badge-planned {
+  background: rgba(100, 116, 139, 0.2);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.3);
 }
 
 .review-panel-flow {
@@ -11377,7 +11409,7 @@ button.chip:disabled:hover {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #0078d4;
+  background: #C8102E;
 }
 
 .review-governance-point p {
@@ -11408,6 +11440,56 @@ button.chip:disabled:hover {
 .review-service-card small {
   color: #64748b;
   font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PARTNER LOGOS SECTION
+   ═══════════════════════════════════════════════════════ */
+.review-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.review-partner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.review-partner-card-active {
+  border-color: rgba(200, 16, 46, 0.2);
+  background: linear-gradient(135deg, #ffffff 60%, rgba(200, 16, 46, 0.04));
+}
+
+.review-partner-card-planned {
+  opacity: 0.75;
+}
+
+.review-partner-icon {
+  font-size: 1.5rem;
+}
+
+.review-partner-card strong {
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.review-partner-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .review-partners-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .review-final-cta {

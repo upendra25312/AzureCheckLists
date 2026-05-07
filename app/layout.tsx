@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   icons: {
     icon: [
+      { url: "/favicon-rxt.svg", type: "image/svg+xml" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/logo.png", sizes: "any" }
     ],
@@ -56,7 +57,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Preload the header logo (LCP candidate on every page) */}
-        <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/rackspace-logo-red.png" as="image" type="image/png" />
       </head>
       <body className={inter.variable}>
         <ThemeProvider>{children}</ThemeProvider>

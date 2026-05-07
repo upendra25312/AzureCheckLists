@@ -248,7 +248,7 @@ export function ArbReviewLibrary(props: { focus?: ArbReviewLibraryFocus }) {
   if (!principal) {
     return (
       <div className="arb-signin-hero arb-session-diagnostics">
-        <img src="/logo.png" alt="Rackspace Cloud Architecture Review Intelligence" className="arb-signin-mark" />
+        <img src="/rackspace-icon.jpg" alt="Rackspace Technology" className="arb-signin-mark" />
         <p className="arb-signin-kicker">Architecture review mode</p>
         <h1 className="arb-signin-headline">
           Upload your design documents and get a framework-validated architecture review in minutes.
