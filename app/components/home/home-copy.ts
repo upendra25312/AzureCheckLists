@@ -124,6 +124,122 @@ export const HOME_COPY = {
     reviewerDecision: "Accepted",
     exportStatus: "Included in board pack",
   },
+
+  /**
+   * "Aligned to Enterprise Cloud Review Frameworks" — framework alignment
+   * section headings (Req 6).  List items are exported as standalone
+   * `as const` arrays below so Property P3 is a compile-time invariant.
+   */
+  framework: {
+    sectionTitle: "Aligned to Enterprise Cloud Review Frameworks",
+    cafHeading: "Microsoft Cloud Adoption Framework design areas",
+    wafHeading: "Azure Well-Architected Framework pillars",
+    alzHeading: "Azure Landing Zone alignment",
+  },
+
+  /**
+   * "Cloud Review Tracks" — section heading and planned-badge copy (Req 7).
+   */
+  tracks: {
+    sectionTitle: "Cloud Review Tracks",
+    availableBadge: "Available Today",
+    plannedBadge: "Planned",
+  },
 } as const;
 
 export type HomeCopy = typeof HOME_COPY;
+
+/**
+ * Microsoft Cloud Adoption Framework design areas (Req 6.2).
+ */
+export const CAF_DESIGN_AREAS = [
+  "Identity and access",
+  "Resource organization",
+  "Network topology",
+  "Security",
+  "Management",
+  "Governance",
+  "Platform automation and DevOps",
+] as const;
+
+/**
+ * The five official Azure Well-Architected Framework pillars (Req 6.3,
+ * Property P3).  Any extended review domain (Sustainability / Experience)
+ * MUST appear under a separate "Extended Review Domains" heading — never
+ * under the WAF pillar heading.
+ */
+export const WAF_PILLARS = [
+  "Reliability",
+  "Security",
+  "Cost Optimization",
+  "Operational Excellence",
+  "Performance Efficiency",
+] as const;
+
+/**
+ * Azure Landing Zone alignment components (Req 6.5).
+ */
+export const AZURE_LANDING_ZONE_COMPONENTS = [
+  "Management groups",
+  "Subscription organisation",
+  "Platform landing zones",
+  "Application landing zones",
+  "Hub-and-spoke networking",
+  "Private connectivity",
+  "Policy guardrails",
+  "Monitoring and logging",
+  "Security baseline",
+  "Automation and DevOps",
+] as const;
+
+/**
+ * Cloud Review Tracks (Req 7).  Order is Azure, AWS, Google Cloud.
+ * Azure has an `href`; AWS and GCP do not (they are non-interactive
+ * planned cards, Req 7.7).
+ */
+export interface CloudTrack {
+  readonly name: "Azure" | "AWS" | "Google Cloud";
+  readonly status: "Available Today" | "Planned";
+  readonly frameworkTags: ReadonlyArray<string>;
+  readonly logo: "/cloud-azure.svg" | "/cloud-aws.png" | "/cloud-gcp.svg";
+  readonly logoAlt: string;
+  readonly href?: "/arb";
+}
+
+export const TRACKS: ReadonlyArray<CloudTrack> = [
+  {
+    name: "Azure",
+    status: "Available Today",
+    frameworkTags: [
+      "CAF",
+      "WAF",
+      "Azure Landing Zone",
+      "Azure Architecture Center",
+    ],
+    logo: "/cloud-azure.svg",
+    logoAlt: "Microsoft Azure logo",
+    href: "/arb",
+  },
+  {
+    name: "AWS",
+    status: "Planned",
+    frameworkTags: [
+      "AWS Well-Architected Framework",
+      "AWS Landing Zone",
+      "AWS Control Tower",
+    ],
+    logo: "/cloud-aws.png",
+    logoAlt: "Amazon Web Services logo",
+  },
+  {
+    name: "Google Cloud",
+    status: "Planned",
+    frameworkTags: [
+      "Google Cloud Architecture Framework",
+      "Google Cloud Landing Zone",
+      "Google Cloud Security Foundations",
+    ],
+    logo: "/cloud-gcp.svg",
+    logoAlt: "Google Cloud logo",
+  },
+];

@@ -12,6 +12,8 @@ import PlatformValueCards from "./home/PlatformValueCards";
 import WorkflowDiagram from "./home/WorkflowDiagram";
 import ReviewCockpitPreview from "./home/ReviewCockpitPreview";
 import SampleFindingCard from "./home/SampleFindingCard";
+import FrameworkAlignment from "./home/FrameworkAlignment";
+import CloudReviewTracks from "./home/CloudReviewTracks";
 
 /**
  * ────────────────────────────────────────────────────────────────────────────
@@ -23,31 +25,6 @@ import SampleFindingCard from "./home/SampleFindingCard";
  * Playwright contracts stay green at every increment boundary.
  * ────────────────────────────────────────────────────────────────────────────
  */
-
-const reviewTracks = [
-  {
-    name: "Azure",
-    status: "Available today",
-    body: "Azure architecture review intelligence aligned to Azure Well-Architected Framework, Microsoft Cloud Adoption Framework, Azure Landing Zone principles, Zero Trust, and Microsoft Learn-backed guidance.",
-    href: "/arb",
-    available: true,
-    logo: "/cloud-azure.svg",
-  },
-  {
-    name: "AWS",
-    status: "Planned",
-    body: "Future review track intended for AWS Well-Architected and AWS service baseline alignment.",
-    available: false,
-    logo: "/cloud-aws.png",
-  },
-  {
-    name: "Google Cloud",
-    status: "Planned",
-    body: "Future review track intended for Google Cloud Architecture Framework and Google Cloud service baseline alignment.",
-    available: false,
-    logo: "/cloud-gcp.svg",
-  },
-];
 
 const governancePoints = [
   "Internal Rackspace use only",
@@ -134,6 +111,8 @@ export default function HomeClientSection() {
       <WorkflowDiagram />
       <ReviewCockpitPreview />
       <SampleFindingCard />
+      <FrameworkAlignment />
+      <CloudReviewTracks />
       <LegacyHomeTail getStartedHref={getStartedHref} />
     </main>
   );
@@ -148,32 +127,6 @@ export default function HomeClientSection() {
 function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
   return (
     <>
-      <section className="review-section" aria-labelledby="tracks-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Current and future tracks</p>
-          <h2 id="tracks-title">Review tracks</h2>
-        </div>
-        <div className="review-card-grid review-card-grid-3">
-          {reviewTracks.map((track) => {
-            const content = (
-              <>
-                <div className="review-track-head">
-                  <img src={track.logo} alt={`${track.name} logo`} className="review-track-logo" />
-                  <span className={`review-status-badge${track.available ? " review-status-badge-live" : " review-status-badge-planned"}`}>{track.status}</span>
-                </div>
-                <h3>{track.name}</h3>
-                <p>{track.body}</p>
-              </>
-            );
-            return track.href ? (
-              <a key={track.name} href={track.href} className="review-card review-track-card review-track-card-live">{content}</a>
-            ) : (
-              <article key={track.name} className="review-card review-track-card review-track-card-planned" aria-disabled="true">{content}</article>
-            );
-          })}
-        </div>
-      </section>
-
       <section className="review-section review-governance-section" aria-labelledby="governance-title">
         <div className="review-section-head">
           <p className="review-eyebrow">Trust and governance</p>
