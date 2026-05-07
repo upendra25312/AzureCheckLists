@@ -11933,6 +11933,13 @@ button.chip:disabled:hover {
   font-size: 0.92rem;
 }
 
+/* Override legacy .review-workflow-step span color (which sets #0078d4) */
+.review-workflow-step span.review-workflow-step-number {
+  color: var(--rxt-red);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
 .review-workflow-step-icon {
   grid-column: 2;
   grid-row: 1;
