@@ -177,6 +177,75 @@ export const HOME_COPY = {
       cicdIac: "CI/CD with IaC",
     },
   },
+
+  /**
+   * "From Technical Findings to Board-Ready Decisions" — report pack
+   * preview (Req 9).  The six sections and five formats below are the
+   * exact ordered tuples referenced by Req 9.2 / 9.3.
+   */
+  reportPack: {
+    sectionTitle: "From Technical Findings to Board-Ready Decisions",
+    subheading: "Preview the structure of a review output bundle.",
+    sectionsHeading: "Report sections",
+    formatsHeading: "Export formats",
+    note: "Each section is assembled from reviewer-approved findings and exported on demand.",
+    sections: [
+      "Executive Summary",
+      "Risk Register",
+      "Findings Register",
+      "Architecture Decision Log",
+      "Framework Alignment Summary",
+      "Evidence Traceability",
+    ] as const,
+    formats: ["PDF", "Word", "Excel", "Markdown", "HTML"] as const,
+  },
+
+  /**
+   * "Trust and Governance" — exactly five tiles, fixed order (Req 10.2).
+   * Each description is ≤ 20 whitespace-separated words (Req 10.3,
+   * Property P2).  No compliance-certification or perfect-accuracy
+   * claims (Req 10.4).
+   */
+  trust: {
+    sectionTitle: "Trust and Governance",
+    tiles: [
+      {
+        label: "Permission-aware",
+        description:
+          "Reviews respect the signed-in user's role and visibility across projects, findings, and exports.",
+      },
+      {
+        label: "Evidence-linked",
+        description:
+          "Every finding cites the uploaded document or artifact that supports the observation.",
+      },
+      {
+        label: "Human-reviewed",
+        description:
+          "Architects accept, reject, or override every finding before a decision is recorded.",
+      },
+      {
+        label: "Export-controlled",
+        description:
+          "Export actions surface reviewer intent and capture the version of the reviewed evidence.",
+      },
+      {
+        label: "Enterprise-ready",
+        description:
+          "Integrates with existing architecture frameworks, review practices, and internal governance processes.",
+      },
+    ] as const,
+  },
+
+  /**
+   * Final call-to-action section copy (Req 11).
+   */
+  finalCta: {
+    heading:
+      "Make every cloud architecture review more consistent, evidence-based, and easier to defend.",
+    primaryCta: "Start Azure Review",
+    secondaryCta: "View Sample Review",
+  },
 } as const;
 
 export type HomeCopy = typeof HOME_COPY;

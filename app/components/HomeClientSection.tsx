@@ -15,27 +15,19 @@ import SampleFindingCard from "./home/SampleFindingCard";
 import FrameworkAlignment from "./home/FrameworkAlignment";
 import CloudReviewTracks from "./home/CloudReviewTracks";
 import LandingZoneDiagram from "./home/LandingZoneDiagram";
+import ReportPackPreview from "./home/ReportPackPreview";
+import TrustTiles from "./home/TrustTiles";
+import FinalCtaSection from "./home/FinalCtaSection";
 
 /**
  * ────────────────────────────────────────────────────────────────────────────
  * Homepage orchestrator (Product-Grade Homepage Redesign).
  *
- * Owns the session + resume-review state and composes the page.  New section
- * components live under ./home/.  Increments 2–6 replace more of the legacy
- * tail block-by-block until it is empty; the tail stays rendered so the
- * Playwright contracts stay green at every increment boundary.
+ * Owns the session + resume-review state and composes the page from the
+ * new per-section components under ./home/.  After Increment 6 the legacy
+ * tail is fully retired; the homepage is 100% new components.
  * ────────────────────────────────────────────────────────────────────────────
  */
-
-const governancePoints = [
-  "Internal Rackspace use only",
-  "Human sign-off required",
-  "Findings support review preparation, not automatic approval",
-  "Source-backed guidance",
-  "Finding confidence where implemented",
-  "Explicit limitations and reviewer control",
-  "No replacement for architecture judgement",
-];
 
 function getActiveStep(review: ArbReviewSummary): number {
   const s = review.workflowState;
@@ -115,42 +107,9 @@ export default function HomeClientSection() {
       <FrameworkAlignment />
       <CloudReviewTracks />
       <LandingZoneDiagram />
-      <LegacyHomeTail getStartedHref={getStartedHref} />
+      <ReportPackPreview />
+      <TrustTiles />
+      <FinalCtaSection getStartedHref={getStartedHref} />
     </main>
-  );
-}
-
-// ────────────────────────────────────────────────────────────────────────────
-// LegacyHomeTail — remaining pre-redesign JSX blocks that later increments
-// will replace section by section.  Not exported; lives in the same module so
-// the orchestrator can drop it in one edit when it is empty.
-// ────────────────────────────────────────────────────────────────────────────
-
-function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
-  return (
-    <>
-      <section className="review-section review-governance-section" aria-labelledby="governance-title">
-        <div className="review-section-head">
-          <p className="review-eyebrow">Trust and governance</p>
-          <h2 id="governance-title">Designed for governed internal use</h2>
-        </div>
-        <div className="review-governance-grid">
-          {governancePoints.map((point) => (
-            <div key={point} className="review-governance-point">
-              <span aria-hidden="true" />
-              <p>{point}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="review-final-cta" aria-labelledby="final-cta-title">
-        <h2 id="final-cta-title">Make every cloud architecture review more consistent, evidence-based, and easier to defend.</h2>
-        <div className="review-hero-actions">
-          <a href={getStartedHref} className="review-btn review-btn-primary">Start Azure Review</a>
-          <a href="/services" className="review-btn review-btn-secondary">Open Azure Service Explorer</a>
-        </div>
-      </section>
-    </>
   );
 }

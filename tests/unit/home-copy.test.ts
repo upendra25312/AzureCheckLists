@@ -152,3 +152,42 @@ describe("HOME_COPY.platformValues — Property P2: ≤ 18 words per card body",
     );
   });
 });
+
+/**
+ * Validates: Requirements 10.3, 13.3
+ * Validates: Property P2 (Card Description Word Ceilings — trust tiles ≤ 20 words)
+ */
+describe("HOME_COPY.trust.tiles — Property P2: ≤ 20 words per tile description", () => {
+  const tiles = HOME_COPY.trust.tiles;
+
+  it("there are exactly five trust tiles in the documented order", () => {
+    expect(tiles.map((t) => t.label)).toEqual([
+      "Permission-aware",
+      "Evidence-linked",
+      "Human-reviewed",
+      "Export-controlled",
+      "Enterprise-ready",
+    ]);
+  });
+
+  it("each trust tile description has ≤ 20 whitespace-separated words (deterministic)", () => {
+    for (const tile of tiles) {
+      const wordCount = tile.description.trim().split(/\s+/).filter(Boolean).length;
+      expect(
+        wordCount,
+        `Trust tile "${tile.label}" description exceeds 20 words: "${tile.description}" (${wordCount} words)`,
+      ).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it("fast-check: randomly selecting any trust tile description always yields wordCount ≤ 20", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: tiles.length - 1 }), (index) => {
+        const description = tiles[index].description;
+        const wordCount = description.trim().split(/\s+/).filter(Boolean).length;
+        expect(wordCount).toBeLessThanOrEqual(20);
+      }),
+      { numRuns: 200 },
+    );
+  });
+});
