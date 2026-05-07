@@ -12429,3 +12429,82 @@ button.chip:disabled:hover {
   background: rgba(100, 116, 139, 0.14);
   color: #475569;
 }
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Increment 5 — LandingZoneDiagram                                            */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+.review-lz-frame {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px clamp(12px, 2vw, 28px);
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.review-lz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  font-family: var(--font-body);
+}
+
+.review-lz-svg text {
+  fill: var(--lz-stroke);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.review-lz-svg .review-lz-node rect {
+  fill: var(--lz-fill-soft);
+  stroke: var(--lz-stroke);
+  stroke-width: 1.25;
+}
+
+.review-lz-svg .review-lz-node--accent rect {
+  fill: var(--lz-fill-accent);
+}
+
+.review-lz-svg .review-lz-node--container rect {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke-dasharray: 4 3;
+}
+
+.review-lz-svg .review-lz-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-lz-svg .review-lz-tag {
+  font-size: 12px;
+  font-weight: 500;
+  fill: #475569;
+}
+
+.review-lz-svg line,
+.review-lz-svg path.review-lz-edge {
+  stroke: var(--lz-stroke);
+  stroke-width: 1.25;
+  fill: none;
+}
+
+@media (max-width: 767px) {
+  .review-lz-frame {
+    padding: 16px 10px;
+  }
+  .review-lz-svg text {
+    font-size: 20px;
+  }
+  .review-lz-svg .review-lz-label {
+    font-size: 18px;
+  }
+  .review-lz-svg .review-lz-tag {
+    font-size: 16px;
+  }
+}

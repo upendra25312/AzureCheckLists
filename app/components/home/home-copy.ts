@@ -145,6 +145,38 @@ export const HOME_COPY = {
     availableBadge: "Available Today",
     plannedBadge: "Planned",
   },
+
+  /**
+   * "Built for Enterprise Architecture Reviews" — landing-zone diagram
+   * section (Req 8).  Node names are the labelled <g> elements inside the
+   * SVG; the diagram aria-label and the SVG title/desc deliver the
+   * accessible name and description (Req 8.2, 8.4).
+   */
+  landingZone: {
+    sectionTitle: "Built for Enterprise Architecture Reviews",
+    diagramAriaLabel:
+      "Azure Landing Zone reference topology diagram showing tenant, Entra ID, management groups, platform and application subscriptions, hub-and-spoke network, shared services, and governance building blocks.",
+    svgTitle: "Azure Landing Zone reference topology",
+    svgDesc:
+      "Diagram of a tenant containing Entra ID, management groups, platform and application landing zone subscriptions, a hub-and-spoke network with Azure Firewall and Private DNS Resolver, private endpoints for workloads, Azure Monitor and Log Analytics, Backup and DR, Policy guardrails, and CI/CD with infrastructure as code.",
+    nodes: {
+      tenant: "Tenant",
+      entraId: "Entra ID",
+      managementGroups: "Management groups",
+      platformSubscriptions: "Platform subscriptions",
+      applicationLandingZones: "Application landing zones",
+      hubNetwork: "Hub network",
+      spokeNetwork: "Spoke network",
+      azureFirewall: "Azure Firewall",
+      privateDnsResolver: "Private DNS Resolver",
+      privateEndpoints: "Private Endpoints",
+      azureMonitor: "Azure Monitor",
+      logAnalytics: "Log Analytics",
+      backupAndDr: "Backup and DR",
+      policyGuardrails: "Policy guardrails",
+      cicdIac: "CI/CD with IaC",
+    },
+  },
 } as const;
 
 export type HomeCopy = typeof HOME_COPY;

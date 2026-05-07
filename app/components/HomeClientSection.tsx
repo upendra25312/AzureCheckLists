@@ -14,6 +14,7 @@ import ReviewCockpitPreview from "./home/ReviewCockpitPreview";
 import SampleFindingCard from "./home/SampleFindingCard";
 import FrameworkAlignment from "./home/FrameworkAlignment";
 import CloudReviewTracks from "./home/CloudReviewTracks";
+import LandingZoneDiagram from "./home/LandingZoneDiagram";
 
 /**
  * ────────────────────────────────────────────────────────────────────────────
@@ -113,6 +114,7 @@ export default function HomeClientSection() {
       <SampleFindingCard />
       <FrameworkAlignment />
       <CloudReviewTracks />
+      <LandingZoneDiagram />
       <LegacyHomeTail getStartedHref={getStartedHref} />
     </main>
   );
