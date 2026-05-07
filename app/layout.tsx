@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 const SITE_URL = "https://jolly-sea-014792b10.6.azurestaticapps.net";
 
@@ -51,7 +58,7 @@ export default function RootLayout({
         {/* Preload the header logo (LCP candidate on every page) */}
         <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
       </head>
-      <body>
+      <body className={inter.variable}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

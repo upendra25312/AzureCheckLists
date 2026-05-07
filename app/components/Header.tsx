@@ -16,7 +16,8 @@ export default function Header() {
             <source srcSet="/logo.webp" type="image/webp" />
             <img src="/logo.png" alt="" className="home-brand-logo" width={32} height={32} decoding="async" fetchPriority="high" />
           </picture>
-          <span className="home-brand-name">Cloud Architecture Review Intelligence</span>
+          <span className="home-brand-name">Rackspace Technology</span>
+          <span className="home-brand-badge">Internal</span>
         </Link>
         <nav className="home-link-nav" aria-label="Main navigation">
           <Link href="/arb" className="home-link-nav-item">Architecture Review</Link>
