@@ -11196,9 +11196,9 @@ button.chip:disabled:hover {
 }
 
 .review-status-badge-planned {
-  background: #f1f5f9;
-  color: #64748b;
-  border: 1px solid #dbe3ec;
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 
 .review-hero .review-status-badge-planned {
@@ -11467,7 +11467,16 @@ button.chip:disabled:hover {
 }
 
 .review-partner-card-planned {
-  opacity: 0.75;
+  background: #f8fafc;
+  border-color: #dbe3ec;
+}
+
+.review-partner-card-planned strong {
+  color: #475569;
+}
+
+.review-partner-card-planned p {
+  color: #475569;
 }
 
 .review-partner-icon {
