@@ -12,15 +12,12 @@ export default function Header() {
     <header className="page-header-home">
       <div className="home-header-main">
         <Link href="/" className="home-brand-link" aria-label="Rackspace Cloud Architecture Review Intelligence Home">
-          <picture>
-            <source srcSet="/logo.webp" type="image/webp" />
-            <img src="/logo.png" alt="" className="home-brand-logo" width={32} height={32} decoding="async" fetchPriority="high" />
-          </picture>
-          <span className="home-brand-name">Cloud Architecture Review Intelligence</span>
+          <img src="/rackspace-logo-red.png" alt="Rackspace Technology" className="home-brand-wordmark" height={28} decoding="async" fetchPriority="high" />
+          <span className="home-brand-badge">Internal</span>
         </Link>
         <nav className="home-link-nav" aria-label="Main navigation">
           <Link href="/arb" className="home-link-nav-item">Architecture Review</Link>
-          <Link href="/services" className="home-link-nav-item">Service Explorer</Link>
+          <Link href="/services" className="home-link-nav-item">Azure Service Explorer</Link>
           <Link href={"/demo" as Route} className="home-link-nav-item">Demo</Link>
         </nav>
       </div>
