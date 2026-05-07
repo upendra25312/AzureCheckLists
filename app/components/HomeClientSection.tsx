@@ -7,6 +7,18 @@ import { getArbStepHref } from "@/arb/routes";
 import type { ArbReviewSummary } from "@/arb/types";
 import { buildPrimaryLoginUrl } from "@/lib/review-cloud";
 import { trackArbEvent } from "@/lib/telemetry";
+import HeroSection from "./home/HeroSection";
+
+/**
+ * ────────────────────────────────────────────────────────────────────────────
+ * Homepage orchestrator (Product-Grade Homepage Redesign — Increment 1).
+ *
+ * Owns the session + resume-review state and composes the page.  New section
+ * components live under ./home/.  Increments 2–6 replace more of the legacy
+ * tail block-by-block until it is empty; the tail stays rendered so the
+ * Playwright contracts stay green at every increment boundary.
+ * ────────────────────────────────────────────────────────────────────────────
+ */
 
 const valueCards = [
   {
@@ -157,49 +169,31 @@ export default function HomeClientSection() {
     return () => { active = false; };
   }, [principal, resolved]);
 
+  const resumeLink =
+    signedIn && latestReview && hasValidReviewId(latestReview) ? getStepHref(latestReview) : null;
+
   return (
     <main className="review-intel-home">
-      <section className="review-hero" aria-labelledby="home-hero-title">
-        <div className="review-hero-copy">
-          <p className="review-eyebrow">Rackspace internal cloud governance</p>
-          <h1 id="home-hero-title">Rackspace Cloud Architecture Review Intelligence</h1>
-          <p className="review-hero-sub">
-            Internal review intelligence for turning cloud architecture evidence into structured findings,
-            human-approved decisions, and board-ready outputs.
-          </p>
-          <p className="review-status-line">
-            Azure Architecture Review Intelligence is available today. AWS and Google Cloud review tracks are planned for future expansion.
-          </p>
-          <div className="review-hero-actions" aria-label="Primary actions">
-            <a href={getStartedHref} className="review-btn review-btn-primary">Start Azure Review</a>
-            <a href="/services" className="review-btn review-btn-secondary">Explore Azure Service Baselines</a>
-            <a href="/demo" className="review-text-link">View Demo Review</a>
-          </div>
-          {signedIn && latestReview && (
-            <a href={getStepHref(latestReview)} className="review-resume-card">
-              <span>Continue latest review</span>
-              <strong>{latestReview.projectName}</strong>
-              <small>{latestReview.workflowState}</small>
-            </a>
-          )}
-        </div>
-        <div className="review-hero-panel" aria-label="Review governance summary">
-          <div className="review-panel-head">
-            <span className="review-status-badge review-status-badge-live">Azure available today</span>
-            <span className="review-panel-kicker">Reviewer controlled</span>
-          </div>
-          <div className="review-panel-flow">
-            {["Evidence", "Findings", "Decision", "Board output"].map((label) => (
-              <span key={label}>{label}</span>
-            ))}
-          </div>
-          <div className="review-panel-callout">
-            <strong>Human architects retain final authority.</strong>
-            <p>Structured analysis supports review preparation and decision records; it does not approve architecture automatically.</p>
-          </div>
-        </div>
-      </section>
+      <HeroSection
+        getStartedHref={getStartedHref}
+        resumeLink={resumeLink}
+        resumeLabel={latestReview?.projectName ?? null}
+        resumeStatus={latestReview?.workflowState ?? null}
+      />
+      <LegacyHomeTail getStartedHref={getStartedHref} />
+    </main>
+  );
+}
 
+// ────────────────────────────────────────────────────────────────────────────
+// LegacyHomeTail — verbatim carry-over of the pre-redesign JSX blocks that
+// Increments 2–6 will replace section by section.  Not exported; lives in the
+// same module so the orchestrator can drop it in one edit when it is empty.
+// ────────────────────────────────────────────────────────────────────────────
+
+function LegacyHomeTail({ getStartedHref }: { getStartedHref: string }) {
+  return (
+    <>
       <section className="review-section" aria-labelledby="platform-does-title">
         <div className="review-section-head">
           <p className="review-eyebrow">Platform role</p>
@@ -331,6 +325,6 @@ export default function HomeClientSection() {
           <a href="/services" className="review-btn review-btn-secondary">Open Azure Service Explorer</a>
         </div>
       </section>
-    </main>
+    </>
   );
 }

@@ -11606,3 +11606,242 @@ button.chip:disabled:hover {
     justify-content: center;
   }
 }
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 1 tokens
+   (appended — see design.md § "New tokens added to :root")
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Severity tiers */
+  --sev-critical:     #7F1D1D;
+  --sev-critical-bg:  #FEE2E2;
+  --sev-high:         #991B1B;
+  --sev-high-bg:      #FDEEEE;
+  --sev-medium:       #8A4B08;
+  --sev-medium-bg:    #FCF3EA;
+  --sev-low:          #166534;
+  --sev-low-bg:       #EDF7F0;
+
+  /* Heatmap tints */
+  --heatmap-0: #F1F5F9;
+  --heatmap-1: #CFE2F3;
+  --heatmap-2: #8EC3E6;
+  --heatmap-3: #3A7BBF;
+
+  /* Report Pack preview */
+  --report-paper:        #FAF9F6;
+  --report-paper-border: #E6E3DB;
+
+  /* Review cockpit */
+  --cockpit-surface:        #FFFFFF;
+  --cockpit-accent-live:    #16A34A;
+  --cockpit-accent-planned: #64748B;
+
+  /* Landing zone diagram */
+  --lz-stroke:      #475569;
+  --lz-fill-soft:   #EEF2F6;
+  --lz-fill-accent: #DBEAFE;
+}
+
+/* ── Hero kicker + trust chip row (Req 1.2, 1.7) ── */
+.review-hero-kicker {
+  max-width: 780px;
+  margin: 0;
+  color: #e2e8f0;
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.review-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ── Fluid typography clamps for new headings (Req 17.4) ── */
+.review-intel-home h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.review-intel-home h3 {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.25;
+}
+
+/* ── Hero dashboard mockup (Req 1.8, 1.9, 15.1) ── */
+.review-hero-mockup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  min-height: 320px;
+}
+
+.review-hero-mockup-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.review-hero-mockup-score-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-hero-mockup-score-label strong {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  line-height: 1.1;
+}
+
+.review-hero-mockup-score-label small {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-severity {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.review-hero-mockup-severity-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid transparent;
+}
+
+.review-hero-mockup-severity-tile span {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-severity-tile strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.review-hero-mockup-severity-tile--critical { border-left-color: #FCA5A5; }
+.review-hero-mockup-severity-tile--high     { border-left-color: #F87171; }
+.review-hero-mockup-severity-tile--medium   { border-left-color: #F59E0B; }
+.review-hero-mockup-severity-tile--low      { border-left-color: #86EFAC; }
+
+.review-hero-mockup-pillars {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-hero-mockup-pillar-tile {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  text-align: center;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-hero-mockup-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.10);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #bbf7d0;
+  font-size: 0.82rem;
+}
+
+.review-hero-mockup-status small {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-status strong {
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.review-hero-mockup-caf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(58, 123, 191, 0.18);
+  border: 1px solid rgba(58, 123, 191, 0.45);
+  color: #dbeafe;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .review-hero-mockup {
+    grid-template-columns: 1fr;
+  }
+
+  .review-hero-mockup-severity,
+  .review-hero-mockup-pillars {
+    grid-column: 1;
+  }
+
+  .review-hero-mockup-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
