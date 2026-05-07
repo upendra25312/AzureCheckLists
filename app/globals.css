@@ -11368,6 +11368,27 @@ button.chip:disabled:hover {
   gap: 12px;
 }
 
+.review-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.review-track-logo {
+  height: 28px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.review-track-card-planned .review-track-logo {
+  filter: grayscale(40%);
+  opacity: 0.85;
+}
+
 .review-track-card-live:hover,
 .review-service-card:hover {
   border-color: #e8a0aa;
@@ -11376,12 +11397,12 @@ button.chip:disabled:hover {
 
 .review-track-card-planned {
   background: #f8fafc;
-  color: #64748b;
+  color: #475569;
 }
 
 .review-track-card-planned h3,
 .review-track-card-planned p {
-  color: #64748b;
+  color: #475569;
 }
 
 .review-outcome-card {
