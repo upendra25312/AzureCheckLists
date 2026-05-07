@@ -80,3 +80,180 @@ test.describe("homepage redesign — Property P4: no emoji in tracks + framework
     );
   });
 });
+
+/**
+ * Validates: Requirements 6.3, 6.4
+ * Validates: Property P3 (Official WAF Pillar Closure)
+ */
+test.describe("homepage redesign — Property P3: WAF pillar closure", () => {
+  test("the WAF pillar list equals exactly the 5 official pillars", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const wafHeading = page.getByRole("heading", {
+      level: 3,
+      name: /Azure Well-Architected Framework pillars/i,
+    });
+    await expect(wafHeading).toBeVisible();
+
+    // Find the <ul> that follows the heading in DOM order.
+    const ul = wafHeading.locator("xpath=following-sibling::ul[1]");
+    const items = (await ul.locator("li").allInnerTexts()).map((t) => t.trim());
+
+    expect(new Set(items)).toEqual(
+      new Set([
+        "Reliability",
+        "Security",
+        "Cost Optimization",
+        "Operational Excellence",
+        "Performance Efficiency",
+      ]),
+    );
+    expect(items).toHaveLength(5);
+  });
+});
+
+/**
+ * Validates: Requirements 16.3
+ * Validates: Property P6 (Heading Hierarchy Integrity)
+ */
+test.describe("homepage redesign — Property P6: heading hierarchy integrity", () => {
+  test("exactly one <h1>; no heading level step > 1 between adjacent headings", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const levels = await page.$$eval("main h1, main h2, main h3, main h4, main h5, main h6", (nodes) =>
+      nodes.map((n) => Number((n.tagName || "").replace(/^H/i, ""))),
+    );
+    expect(levels.filter((l) => l === 1)).toHaveLength(1);
+    expect(levels[0]).toBe(1);
+    for (let i = 1; i < levels.length; i++) {
+      const diff = levels[i] - levels[i - 1];
+      expect(
+        diff <= 1,
+        `Heading level jump from h${levels[i - 1]} to h${levels[i]} at index ${i}`,
+      ).toBe(true);
+    }
+  });
+});
+
+/**
+ * Validates: Requirements 7.5, 8.4, 16.4
+ * Validates: Property P7 (Image Alt Text Completeness)
+ */
+test.describe("homepage redesign — Property P7: image alt text completeness", () => {
+  test("every <img> has a non-empty alt", async ({ page }) => {
+    await page.goto("/");
+    const offenders = await page.$$eval("main img", (nodes) =>
+      nodes
+        .map((n) => ({
+          src: n.getAttribute("src") ?? "",
+          alt: (n.getAttribute("alt") ?? "").trim(),
+        }))
+        .filter((item) => item.alt.length === 0),
+    );
+    expect(offenders, `Found <img> elements with empty alt: ${JSON.stringify(offenders)}`).toEqual([]);
+  });
+
+  test("every role=img element has a non-empty aria-label or aria-labelledby target", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const offenders = await page.$$eval('main [role="img"]', (nodes) =>
+      nodes
+        .map((n) => {
+          const ariaLabel = (n.getAttribute("aria-label") ?? "").trim();
+          const ariaLabelledby = (n.getAttribute("aria-labelledby") ?? "").trim();
+          let labelledbyText = "";
+          if (ariaLabelledby) {
+            const ids = ariaLabelledby.split(/\s+/);
+            labelledbyText = ids
+              .map((id) => document.getElementById(id)?.textContent ?? "")
+              .join(" ")
+              .trim();
+          }
+          return {
+            outerHTMLSnippet: (n as HTMLElement).outerHTML.slice(0, 120),
+            ariaLabel,
+            labelledbyText,
+          };
+        })
+        .filter((item) => item.ariaLabel.length === 0 && item.labelledbyText.length === 0),
+    );
+    expect(
+      offenders,
+      `Found role="img" elements with empty accessible name: ${JSON.stringify(offenders)}`,
+    ).toEqual([]);
+  });
+});
+
+/**
+ * Validates: Requirements 1.9, 15.1, 15.2
+ * Validates: Property P8 (First-Party Image Sources)
+ */
+test.describe("homepage redesign — Property P8: first-party image sources", () => {
+  test("every <img> src is same-origin or a data: URI", async ({ page, baseURL }) => {
+    await page.goto("/");
+    const origin = new URL(baseURL ?? page.url()).origin;
+    const offenders = await page.$$eval(
+      "main img",
+      (nodes, pageOrigin) =>
+        nodes
+          .map((n) => {
+            const img = n as HTMLImageElement;
+            return { src: img.src ?? "" };
+          })
+          .filter(({ src }) => {
+            if (!src) return true;
+            if (src.startsWith("data:")) return false;
+            try {
+              const u = new URL(src);
+              return u.origin !== pageOrigin;
+            } catch {
+              // relative URL (no origin) — allowed
+              return false;
+            }
+          }),
+      origin,
+    );
+    expect(
+      offenders,
+      `Found <img> elements sourced from a third-party origin: ${JSON.stringify(offenders)}`,
+    ).toEqual([]);
+  });
+});
+
+/**
+ * Validates: Requirements 16.5, 16.6
+ * Validates: Property P11 (Focus Indicator Integrity)
+ */
+test.describe("homepage redesign — Property P11: focus indicator integrity", () => {
+  test("every focusable element in <main> shows a visible outline when focused", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const handles = await page
+      .locator(
+        'main a[href], main button, main input:not([type="hidden"]), main select, main textarea, main summary, main [tabindex]:not([tabindex="-1"])',
+      )
+      .elementHandles();
+
+    // Guard: at least the two hero CTAs and the final CTA should exist.
+    expect(handles.length).toBeGreaterThan(0);
+
+    for (const handle of handles) {
+      await handle.focus();
+      const result = await handle.evaluate((el) => {
+        const cs = getComputedStyle(el as HTMLElement);
+        return {
+          outlineStyle: cs.outlineStyle,
+          outlineWidth: parseFloat(cs.outlineWidth || "0"),
+        };
+      });
+      expect(
+        result.outlineStyle !== "none" && result.outlineWidth > 0,
+        `Focusable element lacks a visible focus ring: ${JSON.stringify(result)}`,
+      ).toBe(true);
+    }
+  });
+});
