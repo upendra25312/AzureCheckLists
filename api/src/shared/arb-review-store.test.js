@@ -511,6 +511,7 @@ test("starting extraction produces requirements and evidence from text files", a
     );
     assert.equal(review.workflowState, "Review In Progress");
     assert.equal(review.evidenceReadinessState, "Ready with Gaps");
+    assert.equal(extraction.extractionConfidencePercent, 100);
     assert.equal(extraction.fileStatuses.every((file) => file.extractionStatus === "Completed"), true);
   } finally {
     cleanup();

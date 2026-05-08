@@ -844,6 +844,7 @@ export function ArbLiveReviewStep(props: {
                     reviewId,
                     state: nextExtraction.state,
                     evidenceReadiness: nextExtraction.evidenceReadinessState,
+                    extractionConfidencePercent: String(nextExtraction.extractionConfidencePercent),
                   },
                 });
                 const nextRequirements = await fetchArbRequirements(reviewId);
@@ -892,7 +893,7 @@ export function ArbLiveReviewStep(props: {
             </p>
           ) : extractionStatus ? (
             <p className="arb-upload-status arb-upload-status-progress">
-              Status: {extractionStatus.state} · Evidence readiness: {extractionStatus.evidenceReadinessState}
+              Status: {extractionStatus.state} · Evidence readiness: {extractionStatus.evidenceReadinessState} · Extraction confidence: {extractionStatus.extractionConfidencePercent}%
             </p>
           ) : null}
         </section>
