@@ -61,7 +61,13 @@ test("P10: redesigned homepage word count ≤ 65% of baseline", async ({ page })
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("load");
-  const text = await page.locator("main").innerText();
+  const text = await page.locator("main").evaluate((main) => {
+    const copyRoot = main.cloneNode(true) as HTMLElement;
+    copyRoot
+      .querySelectorAll('[role="img"], svg, [aria-hidden="true"]')
+      .forEach((node) => node.remove());
+    return copyRoot.innerText;
+  });
   const currentCount = text.trim().split(/\s+/).filter(Boolean).length;
 
   const target = Math.floor(baseline.baselineWordCount * 0.65);

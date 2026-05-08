@@ -13,8 +13,8 @@ export const HOME_COPY = {
     eyebrow: "Rackspace internal cloud governance",
     title: "Cloud Architecture Review Intelligence",
     kicker:
-      "Evidence-backed architecture reviews for Azure today, AWS and Google Cloud next.",
-    sub: "The platform helps architects convert uploaded evidence into structured findings, framework mappings, review decisions, and executive-ready outputs.",
+      "Evidence-backed Azure reviews today, AWS and Google Cloud next.",
+    sub: "Turn uploaded evidence into findings, framework mappings, decisions, and export-ready outputs.",
     primaryCta: "Start Azure Review",
     secondaryCta: "View Sample Review",
     tertiaryCta: "Explore Review Framework",
@@ -38,7 +38,7 @@ export const HOME_COPY = {
     },
     {
       title: "Framework-Aligned Checks",
-      body: "Map findings to Well-Architected, Cloud Adoption Framework, Landing Zone, and security controls.",
+      body: "Map findings to WAF, CAF, Landing Zone, and security controls.",
     },
     {
       title: "Human-Led Governance",
@@ -58,32 +58,32 @@ export const HOME_COPY = {
     {
       number: "01",
       label: "Upload Evidence",
-      explanation: "Submit HLDs, SOWs, diagrams, and supporting artifacts.",
+      explanation: "Submit HLDs, SOWs, diagrams, and artifacts.",
     },
     {
       number: "02",
       label: "Analyze Against Frameworks",
-      explanation: "Compare evidence with CAF, WAF, and Landing Zone baselines.",
+      explanation: "Compare evidence with CAF, WAF, and Landing Zone.",
     },
     {
       number: "03",
       label: "Generate Findings",
-      explanation: "Surface evidence-linked risks, gaps, and review observations.",
+      explanation: "Surface evidence-linked risks and gaps.",
     },
     {
       number: "04",
       label: "Architect Review",
-      explanation: "Accept, reject, override, or annotate each finding.",
+      explanation: "Accept, reject, override, or annotate findings.",
     },
     {
       number: "05",
       label: "Approve Decisions",
-      explanation: "Capture final sign-off with reviewer rationale.",
+      explanation: "Capture sign-off with reviewer rationale.",
     },
     {
       number: "06",
       label: "Export Board Pack",
-      explanation: "Produce executive summary, risk register, and decision log.",
+      explanation: "Produce summaries, risks, and decision logs.",
     },
   ] as const,
 
@@ -212,27 +212,27 @@ export const HOME_COPY = {
       {
         label: "Permission-aware",
         description:
-          "Reviews respect the signed-in user's role and visibility across projects, findings, and exports.",
+          "Respects user roles across projects, findings, and exports.",
       },
       {
         label: "Evidence-linked",
         description:
-          "Every finding cites the uploaded document or artifact that supports the observation.",
+          "Findings cite the supporting document or artifact.",
       },
       {
         label: "Human-reviewed",
         description:
-          "Architects accept, reject, or override every finding before a decision is recorded.",
+          "Architects approve each finding before decisions are recorded.",
       },
       {
         label: "Export-controlled",
         description:
-          "Export actions surface reviewer intent and capture the version of the reviewed evidence.",
+          "Exports capture reviewer intent and evidence version.",
       },
       {
         label: "Enterprise-ready",
         description:
-          "Integrates with existing architecture frameworks, review practices, and internal governance processes.",
+          "Fits existing frameworks, review practices, and governance.",
       },
     ] as const,
   },
@@ -242,7 +242,7 @@ export const HOME_COPY = {
    */
   finalCta: {
     heading:
-      "Make every cloud architecture review more consistent, evidence-based, and easier to defend.",
+      "Make every cloud architecture review consistent, evidence-based, and defensible.",
     primaryCta: "Start Azure Review",
     secondaryCta: "View Sample Review",
   },

@@ -30,9 +30,26 @@ for (const { width, height } of VIEWPORTS) {
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
     }));
+    const overflowingElements = await page.$$eval("*", (nodes) =>
+      nodes
+        .map((node) => {
+          const el = node as HTMLElement;
+          const rect = el.getBoundingClientRect();
+          return {
+            tag: el.tagName.toLowerCase(),
+            className: String(el.className || ""),
+            text: (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 60),
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+          };
+        })
+        .filter((item) => item.right > document.documentElement.clientWidth + 1 || item.left < -1)
+        .slice(0, 8),
+    );
     expect(
       overflow.scrollWidth,
-      `Horizontal overflow at viewport ${width}x${height}: scrollWidth=${overflow.scrollWidth} clientWidth=${overflow.clientWidth}`,
+      `Horizontal overflow at viewport ${width}x${height}: scrollWidth=${overflow.scrollWidth} clientWidth=${overflow.clientWidth}; offenders=${JSON.stringify(overflowingElements)}`,
     ).toBeLessThanOrEqual(overflow.clientWidth);
 
     // Every heading must also not overflow its container.

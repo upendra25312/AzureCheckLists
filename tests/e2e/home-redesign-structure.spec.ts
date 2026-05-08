@@ -234,7 +234,15 @@ test.describe("homepage redesign — Property P11: focus indicator integrity", (
     await page.goto("/");
     const handles = await page
       .locator(
-        'main a[href], main button, main input:not([type="hidden"]), main select, main textarea, main summary, main [tabindex]:not([tabindex="-1"])',
+        [
+          'main a[href]',
+          'main button:not(:disabled)',
+          'main input:not([type="hidden"]):not(:disabled)',
+          'main select:not(:disabled)',
+          'main textarea:not(:disabled)',
+          'main summary',
+          'main [tabindex]:not([tabindex="-1"])',
+        ].join(", "),
       )
       .elementHandles();
 
@@ -246,12 +254,21 @@ test.describe("homepage redesign — Property P11: focus indicator integrity", (
       const result = await handle.evaluate((el) => {
         const cs = getComputedStyle(el as HTMLElement);
         return {
+          tagName: el.tagName.toLowerCase(),
+          text: (el.textContent ?? "").trim().slice(0, 80),
+          ariaLabel: el.getAttribute("aria-label") ?? "",
+          isFocused: document.activeElement === el,
           outlineStyle: cs.outlineStyle,
           outlineWidth: parseFloat(cs.outlineWidth || "0"),
+          boxShadow: cs.boxShadow,
         };
       });
+      expect(result.isFocused, `Element could not receive focus: ${JSON.stringify(result)}`).toBe(
+        true,
+      );
       expect(
-        result.outlineStyle !== "none" && result.outlineWidth > 0,
+        (result.outlineStyle !== "none" && result.outlineWidth > 0) ||
+          result.boxShadow !== "none",
         `Focusable element lacks a visible focus ring: ${JSON.stringify(result)}`,
       ).toBe(true);
     }

@@ -718,11 +718,20 @@ pre {
 
 @media (max-width: 1024px) {
   .topbar-inner {
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .topbar-cmd {
     display: none;
+  }
+
+  .topbar-brand-name {
+    display: none;
+  }
+
+  .topbar-nav {
+    justify-content: flex-end;
+    min-width: 0;
   }
 
   .site-footer-grid {
@@ -731,10 +740,6 @@ pre {
 }
 
 @media (max-width: 680px) {
-  .topbar-brand-name {
-    display: none;
-  }
-
   .topbar-nav-item span:not(.topbar-nav-badge) {
     display: none;
   }

@@ -102,7 +102,7 @@ test.describe("core validation requirements", () => {
       })
     ).toBeVisible();
     await expect(
-      page.getByText("Evidence-backed architecture reviews for Azure today, AWS and Google Cloud next.")
+      page.getByText("Evidence-backed Azure reviews today, AWS and Google Cloud next.")
     ).toBeVisible();
 
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");
