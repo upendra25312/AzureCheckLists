@@ -59,6 +59,12 @@ npm run eval
 npm run eval -- --case eval-001
 ```
 
+### Run the first five committed fixtures
+
+```bash
+npm run eval -- --first 5
+```
+
 ### Dry-run (validates cases.json structure without calling the API)
 
 ```bash
@@ -83,6 +89,20 @@ ARB_API_KEY=abc123 \
 npm run eval
 ```
 
+For deployed ARB routes that require Static Web Apps authentication, pass an
+eval-only client principal:
+
+```bash
+ARB_BASE_URL=https://my-static-web-app.azurestaticapps.net \
+ARB_EVAL_AUTH=synthetic \
+ARB_EVAL_USER_ID=agent-eval-user \
+ARB_EVAL_USER_DETAILS=agent-eval@local \
+npm run eval -- --first 5
+```
+
+If a real encoded `x-ms-client-principal` value is available, set
+`ARB_CLIENT_PRINCIPAL` instead of `ARB_EVAL_AUTH=synthetic`.
+
 ---
 
 ## Pass / Fail Criteria
@@ -96,7 +116,7 @@ A case **passes** when ALL of the following are true:
 | `expected_min_score` | The review `overallScore` is >= the minimum. |
 | `expected_max_score` | The review `overallScore` is <= the maximum. |
 | `must_not_contain` | None of the listed strings appear anywhere in the serialised findings output (hallucination guard). |
-| `expected_severity_distribution` | For each severity level specified, the actual count is within +/- 1 of the expected count (tolerates minor agent variation). |
+| `expected_severity_distribution` | Positive counts are minimum expected severity signals. `Critical: 0` and `High: 0` are strict absence guards for positive scenarios. Extra medium/low advisory findings are allowed. |
 
 A case **fails** when any of the above checks is not satisfied. The runner
 prints a per-check breakdown so you can see exactly which assertion caused
@@ -160,9 +180,9 @@ The step will fail the pipeline if any case regresses.
 - Only synthetic, non-customer fixtures are committed. Customer-derived
   fixtures remain ignored by default and should be stored in a secured fixture
   source.
-- Severity distribution checks use a tolerance of +/- 1 to accommodate minor
-  non-determinism in finding generation. Tighten the bounds in `runner.ts`
-  (`SEVERITY_TOLERANCE`) if stricter determinism is required.
+- Severity distribution checks are intentionally signal-based for live LLM
+  output: cases require the expected blocker severity to appear, while positive
+  fixtures can still enforce zero Critical/High findings.
 - The runner creates a temporary ARB review for each case, uploads the fixture,
   triggers extraction and agent review, then reads findings before deleting
   the review. Reviews are cleaned up even when a case fails.

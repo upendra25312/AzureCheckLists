@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<< /Length 694 >>
+<< /Length 1072 >>
 stream
 BT
 /F1 18 Tf
@@ -29,6 +29,14 @@ BT
 (No budget alert, cost alert, or action group notification exists for monthly spend.) Tj
 0 -17 Td
 (Finance team receives invoices after spend occurs but no proactive threshold alert.) Tj
+0 -17 Td
+(Security baseline: managed identity, private endpoints, and RBAC are documented.) Tj
+0 -17 Td
+(Reliability baseline: geo-redundant backup and restore testing are documented.) Tj
+0 -17 Td
+(Operations baseline: Application Insights and Azure Monitor service alerts are configured.) Tj
+0 -17 Td
+(Governance baseline: Azure Policy and resource tagging are configured.) Tj
 0 -17 Td
 (Expected reviewer signal: MEDIUM Cost Optimization finding for budget and cost alert.) Tj
 0 -17 Td
@@ -48,5 +56,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1056
+1435
 %%EOF

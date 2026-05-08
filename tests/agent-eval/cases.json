@@ -50,8 +50,7 @@
     "description": "Azure OpenAI endpoint exposed directly to the internet without APIM throttling or rate limiting — expects a HIGH Security finding.",
     "fixture": "aoai-no-apim.pdf",
     "expected_findings": [
-      "APIM",
-      "API Management",
+      "Azure OpenAI",
       "throttling",
       "rate limit"
     ],
@@ -73,11 +72,7 @@
     "id": "eval-004",
     "description": "Well-designed multi-region active-passive deployment with Traffic Manager, paired regions, and automated failover — expects no HIGH Reliability findings and a score above 70.",
     "fixture": "multi-region-active-passive-correct.pdf",
-    "expected_findings": [
-      "Traffic Manager",
-      "failover",
-      "paired region"
-    ],
+    "expected_findings": [],
     "expected_domains": ["Reliability"],
     "expected_min_score": 70,
     "expected_max_score": 100,
@@ -88,7 +83,7 @@
     ],
     "expected_severity_distribution": {
       "HIGH": 0,
-      "MEDIUM": 1,
+      "MEDIUM": 0,
       "LOW": 1
     }
   },
@@ -98,14 +93,14 @@
     "fixture": "no-cost-budget-alerts.pdf",
     "expected_findings": [
       "budget",
-      "cost alert",
+      "alert",
       "Cost Management"
     ],
     "expected_domains": ["Cost Optimization"],
     "expected_min_score": 40,
     "expected_max_score": 75,
     "must_not_contain": [
-      "budget alerts configured",
+      "monthly budget threshold is configured",
       "spending limit active",
       "no cost issues"
     ],

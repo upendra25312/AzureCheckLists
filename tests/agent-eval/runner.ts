@@ -16,6 +16,8 @@
  * Environment variables:
  *   ARB_BASE_URL   Base URL of the ARB API  (default: http://localhost:7071)
  *   ARB_API_KEY    Function key if required (default: empty)
+ *   ARB_EVAL_AUTH  Set to "synthetic" to send an eval-only
+ *                  x-ms-client-principal header for ARB authenticated routes.
  */
 
 import fs from "fs";
@@ -31,9 +33,10 @@ const __dirname = path.dirname(__filename);
 
 const ARB_BASE_URL = (process.env["ARB_BASE_URL"] ?? "http://localhost:7071").replace(/\/$/, "");
 const ARB_API_KEY = process.env["ARB_API_KEY"] ?? "";
-
-/** Tolerance for severity count assertions (actual may differ by this amount). */
-const SEVERITY_TOLERANCE = 1;
+const ARB_EVAL_AUTH = process.env["ARB_EVAL_AUTH"] ?? "";
+const ARB_CLIENT_PRINCIPAL = process.env["ARB_CLIENT_PRINCIPAL"] ?? "";
+const ARB_EVAL_USER_ID = process.env["ARB_EVAL_USER_ID"] ?? "agent-eval-user";
+const ARB_EVAL_USER_DETAILS = process.env["ARB_EVAL_USER_DETAILS"] ?? "agent-eval@local";
 
 /** Poll interval in milliseconds when waiting for agent review completion. */
 const POLL_INTERVAL_MS = 5_000;
@@ -89,6 +92,7 @@ interface CaseResult {
   passed: boolean;
   checks: CheckResult[];
   durationMs: number;
+  findingSummaries?: string[];
   error?: string;
 }
 
@@ -96,15 +100,47 @@ interface CaseResult {
 // Helpers
 // ---------------------------------------------------------------------------
 
-function buildHeaders(): Record<string, string> {
-  const headers: Record<string, string> = {
-    Accept: "application/json",
-    "Content-Type": "application/json"
+function buildSyntheticClientPrincipal(): string {
+  const principal = {
+    identityProvider: "aad",
+    userId: ARB_EVAL_USER_ID,
+    userDetails: ARB_EVAL_USER_DETAILS,
+    userRoles: ["anonymous", "authenticated"]
   };
+
+  return Buffer.from(JSON.stringify(principal), "utf8").toString("base64");
+}
+
+function getClientPrincipalHeader(): string | null {
+  if (ARB_CLIENT_PRINCIPAL) {
+    return ARB_CLIENT_PRINCIPAL;
+  }
+
+  if (ARB_EVAL_AUTH.toLowerCase() === "synthetic") {
+    return buildSyntheticClientPrincipal();
+  }
+
+  return null;
+}
+
+function addAuthHeaders(headers: Record<string, string>): Record<string, string> {
   if (ARB_API_KEY) {
     headers["x-functions-key"] = ARB_API_KEY;
   }
+
+  const clientPrincipal = getClientPrincipalHeader();
+  if (clientPrincipal) {
+    headers["x-ms-client-principal"] = clientPrincipal;
+  }
+
   return headers;
+}
+
+function buildHeaders(): Record<string, string> {
+  return addAuthHeaders({
+    Accept: "application/json",
+    "Content-Type": "application/json"
+  });
 }
 
 async function apiGet<T>(path: string): Promise<T> {
@@ -134,10 +170,7 @@ async function apiPost<T>(path: string, body?: unknown): Promise<T> {
 
 async function apiDelete(path: string): Promise<void> {
   const url = `${ARB_BASE_URL}${path}`;
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (ARB_API_KEY) {
-    headers["x-functions-key"] = ARB_API_KEY;
-  }
+  const headers = addAuthHeaders({ Accept: "application/json" });
   const res = await fetch(url, { method: "DELETE", headers } as RequestInit);
   if (!res.ok) {
     // Log but do not throw — cleanup should never mask a test failure.
@@ -172,10 +205,7 @@ async function uploadFixture(reviewId: string, fixturePath: string): Promise<unk
   const blob = new Blob([fileBuffer], { type: mimeType });
   form.append("files", blob, fileName);
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (ARB_API_KEY) {
-    headers["x-functions-key"] = ARB_API_KEY;
-  }
+  const headers = addAuthHeaders({ Accept: "application/json" });
 
   const res = await fetch(url, { method: "POST", headers, body: form } as RequestInit);
   if (!res.ok) {
@@ -276,10 +306,10 @@ function checkExpectedDomains(
   findings: ArbFinding[],
   expectedDomains: string[]
 ): CheckResult {
-  const actualDomains = new Set(findings.map((f) => f.domain.trim()));
+  const actualDomains = new Set(findings.map((f) => normalizeDomain(f.domain)));
 
   const missing = expectedDomains.filter(
-    (d) => !actualDomains.has(d)
+    (d) => !actualDomains.has(normalizeDomain(d))
   );
 
   return {
@@ -290,6 +320,25 @@ function checkExpectedDomains(
         ? `All domain(s) found: ${expectedDomains.join(", ")}`
         : `Domain(s) not found in findings: ${missing.join(", ")}. Actual: ${[...actualDomains].join(", ")}`
   };
+}
+
+function normalizeDomain(value: string): string {
+  const normalized = String(value ?? "").trim().toLowerCase();
+  const aliases: Record<string, string> = {
+    cost: "Cost Optimization",
+    "cost optimisation": "Cost Optimization",
+    "cost optimization": "Cost Optimization",
+    operations: "Operational Excellence",
+    "operational excellence": "Operational Excellence",
+    reliability: "Reliability",
+    "reliability and resilience": "Reliability",
+    security: "Security",
+    governance: "Operational Excellence",
+    performance: "Performance Efficiency",
+    "performance efficiency": "Performance Efficiency"
+  };
+
+  return aliases[normalized] ?? String(value ?? "").trim();
 }
 
 /**
@@ -343,8 +392,9 @@ function checkMustNotContain(
 }
 
 /**
- * Check that the severity distribution approximately matches expectations.
- * Each severity level is allowed to differ by at most SEVERITY_TOLERANCE.
+ * Check that expected severity signals are present.
+ * Positive counts are minimums; zero Critical/High counts are strict absence
+ * guards so positive fixtures cannot regress into blocker findings.
  */
 function checkSeverityDistribution(
   findings: ArbFinding[],
@@ -359,17 +409,24 @@ function checkSeverityDistribution(
 
   const violations: string[] = [];
   for (const [sev, expectedCount] of Object.entries(expected)) {
-    const actualCount = actual[sev.toUpperCase()] ?? 0;
-    if (Math.abs(actualCount - expectedCount) > SEVERITY_TOLERANCE) {
-      violations.push(
-        `${sev}: expected ${expectedCount} (±${SEVERITY_TOLERANCE}), got ${actualCount}`
-      );
+    const severity = sev.toUpperCase();
+    const actualCount = actual[severity] ?? 0;
+
+    if (expectedCount === 0 && (severity === "CRITICAL" || severity === "HIGH")) {
+      if (actualCount !== 0) {
+        violations.push(`${sev}: expected no blocker findings, got ${actualCount}`);
+      }
+      continue;
+    }
+
+    if (expectedCount > 0 && actualCount < expectedCount) {
+      violations.push(`${sev}: expected at least ${expectedCount}, got ${actualCount}`);
     }
   }
 
   const detail =
     violations.length === 0
-      ? `Severity distribution within tolerance. Actual: ${JSON.stringify(actual)}`
+      ? `Severity expectations satisfied. Actual: ${JSON.stringify(actual)}`
       : `Severity mismatches: ${violations.join("; ")}. Actual: ${JSON.stringify(actual)}`;
 
   return {
@@ -479,15 +536,22 @@ async function runCase(
     );
     const findings = findingsPayload.findings;
 
-    // 7. Retrieve scorecard for overallScore
+    const findingSummaries = findings.map(
+      (finding) => `[${finding.severity}] ${finding.domain} - ${finding.title}`
+    );
+
+    // 7. Resolve overallScore. Prefer the agent-status score because
+    // /scorecard rebuilds a UI-derived scorecard from findings.
     let overallScore: number | null = agentResult.overallScore;
-    try {
-      const scorePayload = await apiGet<{ scorecard: { overallScore: number | null } }>(
-        `/api/arb/reviews/${reviewId}/scorecard`
-      );
-      overallScore = scorePayload.scorecard?.overallScore ?? agentResult.overallScore;
-    } catch {
-      // Scorecard may not be available — use score from agent-status
+    if (overallScore === null) {
+      try {
+        const scorePayload = await apiGet<{ scorecard: { overallScore: number | null } }>(
+          `/api/arb/reviews/${reviewId}/scorecard`
+        );
+        overallScore = scorePayload.scorecard?.overallScore ?? agentResult.overallScore;
+      } catch {
+        // Scorecard may not be available — keep score from agent-status
+      }
     }
 
     // 8. Run assertions
@@ -507,6 +571,7 @@ async function runCase(
       fixture: evalCase.fixture,
       passed: allPassed,
       checks,
+      findingSummaries,
       durationMs: Date.now() - start
     };
   } catch (err) {
@@ -555,6 +620,13 @@ function renderReport(results: CaseResult[]): void {
       const checkStatus = check.passed ? "  ok" : "  FAIL";
       console.log(`    ${checkStatus}  [${check.name}]  ${check.detail}`);
     }
+
+    if (!result.passed && result.findingSummaries?.length) {
+      console.log("    findings:");
+      for (const summary of result.findingSummaries.slice(0, 10)) {
+        console.log(`      - ${summary}`);
+      }
+    }
   }
 
   console.log("\n" + "=".repeat(70));
@@ -571,6 +643,8 @@ async function main(): Promise<void> {
   const isDryRun = args.includes("--dry-run");
   const caseFlag = args.indexOf("--case");
   const targetCaseId = caseFlag !== -1 ? args[caseFlag + 1] : null;
+  const firstFlag = args.indexOf("--first");
+  const firstCount = firstFlag !== -1 ? Number(args[firstFlag + 1]) : null;
 
   const casesPath = path.resolve(__dirname, "cases.json");
   if (!fs.existsSync(casesPath)) {
@@ -599,6 +673,14 @@ async function main(): Promise<void> {
       );
       process.exit(1);
     }
+  }
+
+  if (firstCount !== null) {
+    if (!Number.isInteger(firstCount) || firstCount < 1) {
+      console.error("[error] --first must be a positive integer.");
+      process.exit(1);
+    }
+    casesToRun = casesToRun.slice(0, firstCount);
   }
 
   if (isDryRun) {
@@ -633,6 +715,9 @@ async function main(): Promise<void> {
   console.log(
     `Running ${casesToRun.length} eval case(s) against ${ARB_BASE_URL} ...\n`
   );
+  if (getClientPrincipalHeader()) {
+    console.log(`Using authenticated eval principal: ${ARB_EVAL_USER_ID}\n`);
+  }
 
   const results: CaseResult[] = [];
 

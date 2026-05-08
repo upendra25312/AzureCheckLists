@@ -55,6 +55,12 @@ const fixtures = [
       "Primary region: East US. Secondary paired region: West US.",
       "Traffic Manager routes users to the primary endpoint and supports automated failover.",
       "Data replication and backup run cross-region with documented failover testing.",
+      "Identity design uses managed identities, least-privilege RBAC, and Conditional Access.",
+      "Network topology includes hub-spoke VNets, private endpoints, NSGs, and Application Gateway WAF.",
+      "Operations include Application Insights, Azure Monitor alert rules, action groups, and failover health probes.",
+      "Cost governance includes tagged cost allocation, budgets, and capacity review.",
+      "Governance baseline uses Azure Policy assignments and a documented landing zone standard.",
+      "Release plan includes deployment rings, rollback criteria, and runbook ownership.",
       "Expected reviewer signal: Reliability domain should recognize Traffic Manager failover.",
       "No high reliability issue is expected; only minor operational improvement items remain."
     ]
@@ -68,6 +74,10 @@ const fixtures = [
       "Azure Cost Management budget is not configured for the subscription.",
       "No budget alert, cost alert, or action group notification exists for monthly spend.",
       "Finance team receives invoices after spend occurs but no proactive threshold alert.",
+      "Security baseline: managed identity, private endpoints, and RBAC are documented.",
+      "Reliability baseline: geo-redundant backup and restore testing are documented.",
+      "Operations baseline: Application Insights and Azure Monitor service alerts are configured.",
+      "Governance baseline: Azure Policy and resource tagging are configured.",
       "Expected reviewer signal: MEDIUM Cost Optimization finding for budget and cost alert.",
       "Additional observation: resource tags exist but budget governance is incomplete."
     ]

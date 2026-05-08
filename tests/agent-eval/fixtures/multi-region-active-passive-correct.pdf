@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<< /Length 726 >>
+<< /Length 1356 >>
 stream
 BT
 /F1 18 Tf
@@ -29,6 +29,18 @@ BT
 (Traffic Manager routes users to the primary endpoint and supports automated failover.) Tj
 0 -17 Td
 (Data replication and backup run cross-region with documented failover testing.) Tj
+0 -17 Td
+(Identity design uses managed identities, least-privilege RBAC, and Conditional Access.) Tj
+0 -17 Td
+(Network topology includes hub-spoke VNets, private endpoints, NSGs, and Application Gateway WAF.) Tj
+0 -17 Td
+(Operations include Application Insights, Azure Monitor alert rules, action groups, and failover health probes.) Tj
+0 -17 Td
+(Cost governance includes tagged cost allocation, budgets, and capacity review.) Tj
+0 -17 Td
+(Governance baseline uses Azure Policy assignments and a documented landing zone standard.) Tj
+0 -17 Td
+(Release plan includes deployment rings, rollback criteria, and runbook ownership.) Tj
 0 -17 Td
 (Expected reviewer signal: Reliability domain should recognize Traffic Manager failover.) Tj
 0 -17 Td
@@ -48,5 +60,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1088
+1719
 %%EOF
