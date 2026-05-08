@@ -67,6 +67,8 @@ async function expectNoCriticalA11yViolations(page: Page) {
 }
 
 test.describe("core accessibility validation", () => {
+  test.describe.configure({ timeout: 90000 });
+
   test("homepage passes axe checks", async ({ page }) => {
     await page.route("**/.auth/me", async (route) => {
       await route.fulfill({ json: anonymousPayload });

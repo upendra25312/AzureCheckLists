@@ -1,0 +1,7 @@
+{
+  "capturedAt": "2026-05-07T11:52:49.696Z",
+  "url": "https://jolly-sea-014792b10.6.azurestaticapps.net/",
+  "baselineWordCount": 563,
+  "gitCommit": "792318bc18c893da0e1868cd411788aecdbf6489",
+  "note": "Captured from rendered DOM innerText of <main>. See rollback.md for the baseline SHA."
+}

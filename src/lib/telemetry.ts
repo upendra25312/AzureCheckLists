@@ -41,7 +41,8 @@ export type ArbEvent =
   | { name: "arb_signin_initiated"; properties?: { from?: string } }
   | { name: "arb_page_view"; properties?: { page?: string } }
   | { name: "arb_service_selected"; properties?: { service?: string } }
-  | { name: "arb_error_captured"; properties?: { error?: string; context?: string } };
+  | { name: "arb_error_captured"; properties?: { error?: string; context?: string } }
+  | { name: "arb_home_cta_click"; properties: { cta: "start_azure_review" | "view_sample_review"; location?: string } };
 
 export function trackArbEvent(event: ArbEvent): void {
   const ai = getAppInsights();

@@ -718,11 +718,20 @@ pre {
 
 @media (max-width: 1024px) {
   .topbar-inner {
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .topbar-cmd {
     display: none;
+  }
+
+  .topbar-brand-name {
+    display: none;
+  }
+
+  .topbar-nav {
+    justify-content: flex-end;
+    min-width: 0;
   }
 
   .site-footer-grid {
@@ -731,10 +740,6 @@ pre {
 }
 
 @media (max-width: 680px) {
-  .topbar-brand-name {
-    display: none;
-  }
-
   .topbar-nav-item span:not(.topbar-nav-badge) {
     display: none;
   }
@@ -10990,6 +10995,7 @@ button.chip:disabled:hover {
 .review-hero,
 .review-section,
 .review-final-cta {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
@@ -11605,4 +11611,1088 @@ button.chip:disabled:hover {
   .review-text-link {
     justify-content: center;
   }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 1 tokens
+   (appended — see design.md § "New tokens added to :root")
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Severity tiers */
+  --sev-critical:     #7F1D1D;
+  --sev-critical-bg:  #FEE2E2;
+  --sev-high:         #991B1B;
+  --sev-high-bg:      #FDEEEE;
+  --sev-medium:       #8A4B08;
+  --sev-medium-bg:    #FCF3EA;
+  --sev-low:          #166534;
+  --sev-low-bg:       #EDF7F0;
+
+  /* Heatmap tints */
+  --heatmap-0: #F1F5F9;
+  --heatmap-1: #CFE2F3;
+  --heatmap-2: #8EC3E6;
+  --heatmap-3: #3A7BBF;
+
+  /* Report Pack preview */
+  --report-paper:        #FAF9F6;
+  --report-paper-border: #E6E3DB;
+
+  /* Review cockpit */
+  --cockpit-surface:        #FFFFFF;
+  --cockpit-accent-live:    #16A34A;
+  --cockpit-accent-planned: #64748B;
+
+  /* Landing zone diagram */
+  --lz-stroke:      #475569;
+  --lz-fill-soft:   #EEF2F6;
+  --lz-fill-accent: #DBEAFE;
+}
+
+/* ── Hero kicker + trust chip row (Req 1.2, 1.7) ── */
+.review-hero-kicker {
+  max-width: 780px;
+  margin: 0;
+  color: #e2e8f0;
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.review-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ── Fluid typography clamps for new headings (Req 17.4) ── */
+.review-intel-home h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.review-intel-home h3 {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.25;
+}
+
+/* ── Hero dashboard mockup (Req 1.8, 1.9, 15.1) ── */
+.review-hero-mockup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  min-height: 320px;
+}
+
+.review-hero-mockup-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.review-hero-mockup-score-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-hero-mockup-score-label strong {
+  font-size: 1.05rem;
+  color: #f8fafc;
+  line-height: 1.1;
+}
+
+.review-hero-mockup-score-label small {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-severity {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.review-hero-mockup-severity-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid transparent;
+}
+
+.review-hero-mockup-severity-tile span {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-severity-tile strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.review-hero-mockup-severity-tile--critical { border-left-color: #FCA5A5; }
+.review-hero-mockup-severity-tile--high     { border-left-color: #F87171; }
+.review-hero-mockup-severity-tile--medium   { border-left-color: #F59E0B; }
+.review-hero-mockup-severity-tile--low      { border-left-color: #86EFAC; }
+
+.review-hero-mockup-pillars {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-hero-mockup-pillar-tile {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  text-align: center;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-hero-mockup-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.10);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #bbf7d0;
+  font-size: 0.82rem;
+}
+
+.review-hero-mockup-status small {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-hero-mockup-status strong {
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.review-hero-mockup-caf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(58, 123, 191, 0.18);
+  border: 1px solid rgba(58, 123, 191, 0.45);
+  color: #dbeafe;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  justify-self: start;
+}
+
+@media (max-width: 860px) {
+  .review-hero-mockup {
+    grid-template-columns: 1fr;
+  }
+
+  .review-hero-mockup-severity,
+  .review-hero-mockup-pillars {
+    grid-column: 1;
+  }
+
+  .review-hero-mockup-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 2
+   PlatformValueCards + WorkflowDiagram
+   (appended — see design.md § components for rationale)
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Value cards (Req 2.1–2.4, 3.5) ── */
+.review-value-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.review-value-card:hover {
+  border-color: #c8102e;
+  box-shadow: 0 6px 22px rgba(200, 16, 46, 0.08);
+  transform: translateY(-1px);
+}
+
+.review-value-card h3 {
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.review-value-card p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.55;
+  font-size: 0.94rem;
+}
+
+.review-card-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--rxt-red);
+  flex: 0 0 auto;
+}
+
+/* ── Workflow diagram (Req 3.1–3.6) ── */
+.review-workflow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-workflow-grid .review-workflow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 14px;
+  row-gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid #dbe5ee;
+  border-right: 1px solid #dbe5ee;
+  border-radius: 10px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.review-workflow-step-number {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--rxt-red-dim);
+  color: var(--rxt-red);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+}
+
+/* Override legacy .review-workflow-step span color (which sets #0078d4) */
+.review-workflow-step span.review-workflow-step-number {
+  color: var(--rxt-red);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+.review-workflow-step-icon {
+  grid-column: 2;
+  grid-row: 1;
+  width: 22px;
+  height: 22px;
+  color: var(--rxt-red);
+}
+
+.review-workflow-step h3 {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.review-workflow-step p {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.review-workflow-connector {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  flex: 0 0 auto;
+}
+
+.review-workflow-connector svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 1024px) {
+  .review-workflow-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .review-workflow-grid .review-workflow-step {
+    border-radius: 10px;
+    border: 1px solid #dbe5ee;
+    margin: 0 4px;
+  }
+
+  .review-workflow-connector {
+    display: inline-flex;
+  }
+
+  /* When connectors are used as siblings we still keep numbered cards readable */
+}
+
+/* ═══════════════════════════════════════════════════════
+   Product-Grade Homepage Redesign — Increment 3
+   ReviewCockpitPreview + SampleFindingCard + SeverityBadge
+   ═══════════════════════════════════════════════════════ */
+
+/* ── New Critical severity tier (Req 5.4) ── */
+.sev-badge--critical {
+  border-left-color: var(--sev-critical);
+  background: var(--sev-critical-bg);
+  color: var(--sev-critical);
+}
+
+.sev-badge .sev-badge-glyph {
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  flex: 0 0 auto;
+}
+
+/* ── Review cockpit (Req 4.1–4.4) ── */
+.review-cockpit {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 14px;
+  background: var(--cockpit-surface);
+  color: #0f172a;
+}
+
+.review-cockpit-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.review-cockpit-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.review-cockpit-tile-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  margin: 0;
+}
+
+.review-cockpit-tile-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.review-cockpit-tile-sub {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0;
+}
+
+.review-cockpit-tile--score {
+  grid-column: span 3;
+  align-items: center;
+  text-align: center;
+}
+
+.review-cockpit-tile--severity { grid-column: span 5; }
+.review-cockpit-tile--confidence { grid-column: span 4; }
+.review-cockpit-tile--waf { grid-column: span 6; }
+.review-cockpit-tile--caf { grid-column: span 6; }
+.review-cockpit-tile--heatmap { grid-column: span 7; }
+.review-cockpit-tile--decisions { grid-column: span 5; }
+.review-cockpit-tile--status { grid-column: span 4; }
+.review-cockpit-tile--risks { grid-column: span 4; }
+.review-cockpit-tile--exports { grid-column: span 4; }
+
+.review-cockpit-score-ring {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-cockpit-score-ring svg { width: 72px; height: 72px; }
+
+.review-cockpit-sev-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-sev-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  background: #f8fafc;
+  font-size: 0.82rem;
+}
+
+.review-cockpit-sev-cell strong {
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.review-cockpit-sev-cell--critical { border-left-color: var(--sev-critical); }
+.review-cockpit-sev-cell--high     { border-left-color: var(--sev-high); }
+.review-cockpit-sev-cell--medium   { border-left-color: var(--sev-medium); }
+.review-cockpit-sev-cell--low      { border-left-color: var(--sev-low); }
+
+.review-cockpit-pillar-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.review-cockpit-pillar-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.review-cockpit-pillar-status--aligned { color: #166534; }
+.review-cockpit-pillar-status--partial { color: #8a4b08; }
+.review-cockpit-pillar-status--at-risk { color: #991b1b; }
+
+.review-cockpit-caf-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.review-cockpit-caf-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--heatmap-1);
+  justify-self: end;
+}
+
+.review-cockpit-caf-dot--covered { background: var(--heatmap-3); }
+.review-cockpit-caf-dot--partial { background: var(--heatmap-2); }
+.review-cockpit-caf-dot--gap     { background: #e5e7eb; border: 1px solid var(--border-md); }
+
+.review-cockpit-heatmap {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.review-cockpit-heatmap-corner,
+.review-cockpit-heatmap-row-label,
+.review-cockpit-heatmap-col-label {
+  padding: 4px 6px;
+  background: transparent;
+  font-weight: 600;
+}
+
+.review-cockpit-heatmap-col-label { text-align: center; }
+
+.review-cockpit-heatmap-cell {
+  min-height: 26px;
+  border-radius: 4px;
+}
+
+.review-cockpit-heatmap-cell--0 { background: var(--heatmap-0); }
+.review-cockpit-heatmap-cell--1 { background: var(--heatmap-1); }
+.review-cockpit-heatmap-cell--2 { background: var(--heatmap-2); }
+.review-cockpit-heatmap-cell--3 { background: var(--heatmap-3); }
+
+.review-cockpit-decisions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.review-cockpit-decisions div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.review-cockpit-decisions strong {
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.review-cockpit-export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.review-cockpit-export-controls button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-md);
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.review-cockpit-export-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.74;
+}
+
+.review-cockpit-export-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .review-cockpit-grid { grid-template-columns: 1fr; }
+  .review-cockpit-grid > * { grid-column: 1 / -1 !important; }
+  .review-cockpit-pillar-row { grid-template-columns: repeat(2, 1fr); }
+  .review-cockpit-heatmap { grid-template-columns: auto repeat(5, minmax(36px, 1fr)); font-size: 0.7rem; }
+}
+
+/* ── Sample finding card (Req 5.1–5.4) ── */
+.review-finding-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #dbe5ee;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.review-finding-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.review-finding-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.review-finding-card dl {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.review-finding-field {
+  display: contents;
+}
+
+.review-finding-field-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.review-finding-field-value {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .review-finding-card dl {
+    grid-template-columns: 1fr;
+  }
+  .review-finding-field-label {
+    margin-top: 4px;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Increment 4 — FrameworkAlignment + CloudReviewTracks                        */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+.review-framework-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .review-framework-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.review-framework-column {
+  padding: 20px 22px;
+  background: var(--surf-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-framework-column h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.review-framework-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-framework-column li {
+  position: relative;
+  padding: 8px 12px 8px 28px;
+  background: var(--surf-1);
+  border-radius: 6px;
+  color: var(--t1);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.review-framework-column li::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--azure-blue);
+  transform: translateY(-50%);
+}
+
+/* Track card inner elements — children of existing .review-track-card-live / -planned.
+   Do NOT redefine the existing class bodies; this adds nested selectors only. */
+.review-track-card-live .review-track-frameworks,
+.review-track-card-planned .review-track-frameworks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.review-track-card-live .review-track-framework-chip,
+.review-track-card-planned .review-track-framework-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surf-1);
+  border: 1px solid var(--border);
+  color: var(--t2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.review-track-card-planned .review-track-framework-chip {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.review-track-card-live .review-track-planned-badge,
+.review-track-card-planned .review-track-planned-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.review-track-card-live .review-track-planned-badge {
+  background: rgba(22, 163, 74, 0.12);
+  color: #166534;
+}
+
+.review-track-card-planned .review-track-planned-badge {
+  background: rgba(100, 116, 139, 0.14);
+  color: #475569;
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Increment 5 — LandingZoneDiagram                                            */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+.review-lz-frame {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px clamp(12px, 2vw, 28px);
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.review-lz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  font-family: var(--font-body);
+}
+
+.review-lz-svg text {
+  fill: var(--lz-stroke);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.review-lz-svg .review-lz-node rect {
+  fill: var(--lz-fill-soft);
+  stroke: var(--lz-stroke);
+  stroke-width: 1.25;
+}
+
+.review-lz-svg .review-lz-node--accent rect {
+  fill: var(--lz-fill-accent);
+}
+
+.review-lz-svg .review-lz-node--container rect {
+  fill: rgba(255, 255, 255, 0.6);
+  stroke-dasharray: 4 3;
+}
+
+.review-lz-svg .review-lz-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-lz-svg .review-lz-tag {
+  font-size: 12px;
+  font-weight: 500;
+  fill: #475569;
+}
+
+.review-lz-svg line,
+.review-lz-svg path.review-lz-edge {
+  stroke: var(--lz-stroke);
+  stroke-width: 1.25;
+  fill: none;
+}
+
+@media (max-width: 767px) {
+  .review-lz-frame {
+    padding: 16px 10px;
+  }
+  .review-lz-svg text {
+    font-size: 20px;
+  }
+  .review-lz-svg .review-lz-label {
+    font-size: 18px;
+  }
+  .review-lz-svg .review-lz-tag {
+    font-size: 16px;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Increment 6 — ReportPackPreview + TrustTiles + FinalCtaSection              */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+.review-report-paper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 28px clamp(16px, 3vw, 32px);
+  background: var(--report-paper, #FAF9F6);
+  border: 1px solid var(--report-paper-border, #E6E3DB);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  position: relative;
+}
+
+.review-report-paper::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(71, 85, 105, 0.2);
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .review-report-paper {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+}
+
+.review-report-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-report-toc li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surf-0);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--t1);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.review-report-toc-index {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--azure-blue);
+  letter-spacing: 0.04em;
+}
+
+.review-report-formats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-report-formats h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--t1);
+}
+
+.review-report-format-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-report-format-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surf-0);
+  border: 1px solid var(--border-md);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--t1);
+  font-weight: 600;
+}
+
+.review-report-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--t2);
+  line-height: 1.45;
+}
+
+.review-trust-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .review-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .review-trust-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.review-trust-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: var(--surf-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.review-trust-tile svg {
+  width: 28px;
+  height: 28px;
+  color: var(--azure-blue);
+}
+
+.review-trust-tile h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--t1);
+  font-weight: 700;
+}
+
+.review-trust-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--t2);
+  line-height: 1.5;
+}
+
+.review-final-cta-v2 {
+  margin-top: 32px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 64px);
+  background: linear-gradient(180deg, var(--rxt-navy) 0%, var(--rxt-charcoal) 100%);
+  color: #f8fafc;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.review-final-cta-v2 h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  max-width: 42ch;
+}
+
+.review-final-cta-v2 .review-hero-actions {
+  margin-top: 8px;
 }

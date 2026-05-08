@@ -97,11 +97,12 @@ test.describe("core validation requirements", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Rackspace Cloud Architecture Review Intelligence"
+        name: "Cloud Architecture Review Intelligence",
+        level: 1
       })
     ).toBeVisible();
     await expect(
-      page.getByText("Azure Architecture Review Intelligence is available today. AWS and Google Cloud review tracks are planned for future expansion.")
+      page.getByText("Evidence-backed Azure reviews today, AWS and Google Cloud next.")
     ).toBeVisible();
 
     const navLinks = page.getByRole("navigation", { name: "Primary sections" }).getByRole("link");

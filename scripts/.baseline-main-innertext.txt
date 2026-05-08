@@ -1,0 +1,150 @@
+RACKSPACE INTERNAL CLOUD GOVERNANCE
+
+Rackspace Cloud Architecture Review Intelligence
+
+Internal review intelligence for turning cloud architecture evidence into structured findings, human-approved decisions, and board-ready outputs.
+
+Azure Architecture Review Intelligence is available today. AWS and Google Cloud review tracks are planned for future expansion.
+
+Start Azure Review
+Explore Azure Service Baselines
+View Demo Review
+
+AZURE AVAILABLE TODAY
+REVIEWER CONTROLLED
+Evidence
+Findings
+Decision
+Board output
+Human architects retain final authority.
+Structured analysis supports review preparation and decision records; it does not approve architecture automatically.
+
+PLATFORM ROLE
+
+What the platform does
+
+Evidence-backed review preparation
+
+Helps Rackspace teams analyse uploaded design evidence and surface risks, gaps, and review observations.
+
+Framework-aligned architecture checks
+
+The Azure track aligns findings to Azure Well-Architected Framework, Microsoft Cloud Adoption Framework, Azure Landing Zone principles, Zero Trust, and Microsoft Learn-backed guidance.
+
+AWS Well-Architected planned
+Google Cloud Architecture Framework planned
+
+Human-led governance
+
+Findings remain architect-reviewed with accept, reject, override, reviewer notes, and final sign-off controls.
+
+Board-ready outputs
+
+Produces structured outputs for review boards, delivery teams, and leadership reporting. Current exports include Markdown, HTML, and CSV.
+
+REVIEW WORKFLOW
+
+From evidence to review decision
+
+01
+Upload architecture evidence
+Submit HLDs, SOWs, diagrams, spreadsheets, and supporting review artifacts.
+
+02
+Analyse against review baselines
+Compare evidence with Azure review baselines and source-backed guidance.
+
+03
+Review findings and confidence
+Inspect evidence-linked findings, severity, reviewer context, and confidence where available.
+
+04
+Accept, reject, or override
+Keep architects in control of findings, rationale, notes, and final judgement.
+
+05
+Export review-ready output
+Prepare structured review packages for boards, delivery teams, and leadership follow-up.
+
+CURRENT AND FUTURE TRACKS
+
+Review tracks
+
+AVAILABLE TODAY
+Azure
+Azure architecture review intelligence aligned to Azure Well-Architected Framework, Microsoft Cloud Adoption Framework, Azure Landing Zone principles, Zero Trust, and Microsoft Learn-backed guidance.
+
+PLANNED
+AWS
+Future review track intended for AWS Well-Architected and AWS service baseline alignment.
+
+PLANNED
+Google Cloud
+Future review track intended for Google Cloud Architecture Framework and Google Cloud service baseline alignment.
+
+DECISION MODEL
+
+Review decision outcomes
+
+Approved
+Architecture evidence supports review approval.
+
+Approved with Conditions
+Architecture can proceed with specific conditions or actions to close.
+
+Needs Revision
+Important design gaps must be corrected before approval.
+
+Not Ready for Review
+Evidence is incomplete or major blockers prevent a meaningful review.
+
+RACKSPACE DELIVERY ROLES
+
+Built for Rackspace cloud delivery teams
+
+Pre-sales and alliance teams can use review outputs to support better solution shaping and client-ready narratives.
+
+Cloud Architect
+Helps prepare structured findings, evidence-backed observations, and defensible review decisions.
+
+Security Architect
+Helps identify identity, network, encryption, private access, monitoring, and Zero Trust gaps.
+
+Project Manager
+Helps track review status, conditions to close, blockers, owners, and follow-up actions.
+
+Practice Lead
+Helps improve review consistency, reusable patterns, and architecture governance quality.
+
+TRUST AND GOVERNANCE
+
+Designed for governed internal use
+
+Internal Rackspace use only
+Human sign-off required
+Findings support review preparation, not automatic approval
+Source-backed guidance
+Finding confidence where implemented
+Explicit limitations and reviewer control
+No replacement for architecture judgement
+
+AZURE BASELINE EXAMPLES
+
+Azure service baselines available today
+
+Service Explorer currently contains Azure service baselines only. AWS and Google Cloud service baselines are planned for future expansion.
+
+API Management Open baseline
+Application Gateway Open baseline
+Azure Firewall Open baseline
+AKS Open baseline
+Key Vault Open baseline
+Private DNS Open baseline
+Azure AI Foundry Open baseline
+Azure OpenAI Open baseline
+Azure Monitor Open baseline
+
+Make every cloud architecture review more consistent, evidence-based, and easier to defend.
+
+Start Azure Review
+Open Azure Service Explorer
