@@ -10995,6 +10995,7 @@ button.chip:disabled:hover {
 .review-hero,
 .review-section,
 .review-final-cta {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
