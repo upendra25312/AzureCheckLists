@@ -362,6 +362,7 @@ function buildDefaultExtractionStatus(review) {
     reviewId: review.reviewId,
     jobId: `${review.reviewId}-extract-001`,
     state: "Not Started",
+    extractionConfidencePercent: 0,
     completedSteps: [],
     failedSteps: [],
     evidenceReadinessState: review.evidenceReadinessState,
@@ -370,6 +371,48 @@ function buildDefaultExtractionStatus(review) {
     lastCompletedAt: null,
     fileStatuses: []
   };
+}
+
+function clampPercent(value) {
+  if (!Number.isFinite(value)) {
+    return 0;
+  }
+
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+function calculateExtractionConfidencePercent({
+  files,
+  requirements,
+  evidence,
+  readiness,
+  extractionErrors
+}) {
+  const fileList = Array.isArray(files) ? files : [];
+
+  if (fileList.length === 0) {
+    return 0;
+  }
+
+  const completedFiles = fileList.filter((file) => file.extractionStatus === "Completed").length;
+  const limitedFiles = fileList.filter((file) => file.extractionStatus === "Limited Evidence").length;
+  const fileExtractionCoverage = (completedFiles + limitedFiles * 0.35) / fileList.length;
+  const completedFileBaseline = Math.max(1, completedFiles);
+  const evidenceDensity = Math.min(1, (Array.isArray(evidence) ? evidence.length : 0) / (completedFileBaseline * 2));
+  const requirementDensity = Math.min(
+    1,
+    (Array.isArray(requirements) ? requirements.length : 0) / completedFileBaseline
+  );
+  const requiredEvidenceScore = readiness?.requiredEvidencePresent ? 1 : 0;
+  const errorScore = Array.isArray(extractionErrors) && extractionErrors.length > 0 ? 0 : 1;
+
+  return clampPercent(
+    fileExtractionCoverage * 55 +
+      evidenceDensity * 20 +
+      requirementDensity * 10 +
+      requiredEvidenceScore * 10 +
+      errorScore * 5
+  );
 }
 
 function buildDefaultRequirements() {
@@ -1522,7 +1565,23 @@ function fromExtractionEntity(entity, review) {
     return buildDefaultExtractionStatus(review);
   }
 
-  return JSON.parse(entity.extractionJson);
+  const extraction = JSON.parse(entity.extractionJson);
+
+  if (typeof extraction.extractionConfidencePercent !== "number") {
+    const fileStatuses = Array.isArray(extraction.fileStatuses) ? extraction.fileStatuses : [];
+    extraction.extractionConfidencePercent = calculateExtractionConfidencePercent({
+      files: fileStatuses,
+      requirements: [],
+      evidence: [],
+      readiness: {
+        requiredEvidencePresent: review.requiredEvidencePresent,
+        recommendedEvidenceCoverage: review.recommendedEvidenceCoverage
+      },
+      extractionErrors: extraction.extractionErrors
+    });
+  }
+
+  return extraction;
 }
 
 function fromRequirementsEntity(entity) {
@@ -2258,6 +2317,13 @@ async function startArbExtraction(principal, reviewId) {
         : "Ready with Gaps"
       : "Insufficient Evidence";
   const extractionState = extractionErrors.length > 0 ? "Completed with Issues" : "Completed";
+  const extractionConfidencePercent = calculateExtractionConfidencePercent({
+    files: nextFiles,
+    requirements: derived.requirements,
+    evidence: derived.evidence,
+    readiness,
+    extractionErrors
+  });
   const findingsEntity = await getEntity(client, reviewId, getRowKey(FINDINGS_ROW_KEY, principal.userId));
   const actionsEntity = await getEntity(client, reviewId, getRowKey(ACTIONS_ROW_KEY, principal.userId));
   const exportsEntity = await getEntity(client, reviewId, getRowKey(EXPORTS_ROW_KEY, principal.userId));
@@ -2281,6 +2347,7 @@ async function startArbExtraction(principal, reviewId) {
     reviewId,
     jobId,
     state: extractionState,
+    extractionConfidencePercent,
     completedSteps: [
       "files-registered",
       "blob-read",

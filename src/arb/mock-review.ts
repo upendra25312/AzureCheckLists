@@ -73,6 +73,7 @@ export function getMockArbUploads(
     reviewId,
    jobId: "mock-job-001",
    state: "Not Started",
+   extractionConfidencePercent: 0,
     completedSteps: [],
    failedSteps: [],
    lastStartedAt: null,

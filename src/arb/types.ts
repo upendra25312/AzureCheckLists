@@ -142,6 +142,7 @@ export interface ArbExtractionStatus {
   reviewId: string;
   jobId: string;
   state: string;
+  extractionConfidencePercent: number;
   completedSteps: string[];
   failedSteps: string[];
   evidenceReadinessState: ArbEvidenceReadiness | string;

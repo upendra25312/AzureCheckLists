@@ -32,7 +32,7 @@ function getAppInsights(): ApplicationInsights | null {
 export type ArbEvent =
   | { name: "arb_review_started"; properties?: Record<string, string | undefined> }
   | { name: "arb_document_uploaded"; properties?: { reviewId?: string; fileCount?: string; totalSizeKb?: string } }
-  | { name: "arb_extraction_completed"; properties?: { reviewId?: string; state?: string; evidenceReadiness?: string } }
+  | { name: "arb_extraction_completed"; properties?: { reviewId?: string; state?: string; evidenceReadiness?: string; extractionConfidencePercent?: string } }
   | { name: "arb_findings_generated"; properties?: { reviewId?: string; findingCount?: string; scorecardScore?: string } }
   | { name: "arb_scorecard_exported"; properties?: { reviewId?: string; format?: string } }
   | { name: "arb_review_completed"; properties?: { score?: string; findings?: string } }
